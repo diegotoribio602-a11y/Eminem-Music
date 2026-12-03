@@ -75,17 +75,25 @@ class EminemRadio(
                 }
             }
             // Secciones de álbumes/sencillos: traer la lista completa por "ver más".
-            if (section.items.any { it is AlbumItem } && section.moreEndpoint != null) {
+            if (section.items.any { it is AlbumItem }) {
+                val moreEndpoint = section.moreEndpoint ?: continue
                 try {
-                    var itemsPage = YouTube.artistItems(section.moreEndpoint).getOrNull()
-                    var guard = 0
-                    while (itemsPage != null && guard < 5) {
-                        for (item in itemsPage.items) {
+                    val firstPage = YouTube.artistItems(moreEndpoint).getOrNull()
+                    if (firstPage != null) {
+                        for (item in firstPage.items) {
                             if (item is AlbumItem) albums[item.playlistId] = item
                         }
-                        val continuation = itemsPage.continuation ?: break
-                        itemsPage = YouTube.artistItemsContinuation(continuation).getOrNull()
-                        guard++
+                        var continuation = firstPage.continuation
+                        var guard = 0
+                        while (continuation != null && guard < 5) {
+                            val contPage =
+                                YouTube.artistItemsContinuation(continuation).getOrNull() ?: break
+                            for (item in contPage.items) {
+                                if (item is AlbumItem) albums[item.playlistId] = item
+                            }
+                            continuation = contPage.continuation
+                            guard++
+                        }
                     }
                 } catch (_: Exception) {
                     // La lista parcial de la portada del artista basta.
