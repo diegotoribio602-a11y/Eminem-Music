@@ -1,0 +1,130 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../coil-compose/3.6.0/coil-compose-3.6.0.module",
+    "group": "io.coil-kt.coil3",
+    "module": "coil-compose",
+    "version": "3.6.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.7.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "androidApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "io.coil-kt.coil3",
+          "module": "coil",
+          "version": {
+            "requires": "3.6.0"
+          }
+        },
+        {
+          "group": "io.coil-kt.coil3",
+          "module": "coil-compose-core",
+          "version": {
+            "requires": "3.6.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "coil-compose.aar",
+          "url": "coil-compose-android-3.6.0.aar",
+          "size": 14004,
+          "sha512": "7dc9e46a40fd24f996bc1216657025ae96c3d6a57c08430c42279cc7973cbe2fbf15dcef20408b3b46eb08a78e162a260861b36f0cc71b13f3dd53115a2b4405",
+          "sha256": "a6a4ab00701931c03d7a7d063fc149a0a2a5efee02a144bcc5bd56f2f29484e6",
+          "sha1": "04ffa303a6df99de2dc62b9d1be9101cd53d1e87",
+          "md5": "081c568a1952ea4bdefc6e80bd687ccd"
+        }
+      ]
+    },
+    {
+      "name": "androidRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "io.coil-kt.coil3",
+          "module": "coil",
+          "version": {
+            "requires": "3.6.0"
+          }
+        },
+        {
+          "group": "io.coil-kt.coil3",
+          "module": "coil-compose-core",
+          "version": {
+            "requires": "3.6.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "coil-compose.aar",
+          "url": "coil-compose-android-3.6.0.aar",
+          "size": 14004,
+          "sha512": "7dc9e46a40fd24f996bc1216657025ae96c3d6a57c08430c42279cc7973cbe2fbf15dcef20408b3b46eb08a78e162a260861b36f0cc71b13f3dd53115a2b4405",
+          "sha256": "a6a4ab00701931c03d7a7d063fc149a0a2a5efee02a144bcc5bd56f2f29484e6",
+          "sha1": "04ffa303a6df99de2dc62b9d1be9101cd53d1e87",
+          "md5": "081c568a1952ea4bdefc6e80bd687ccd"
+        }
+      ]
+    },
+    {
+      "name": "androidSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "files": [
+        {
+          "name": "coil-compose-android-3.6.0-sources.jar",
+          "url": "coil-compose-android-3.6.0-sources.jar",
+          "size": 5476,
+          "sha512": "76f78fc8e21ba26fdfba4d78d66dfc3aa89d029798d19807718b8f4d0c62b7264e903bfc67e45d2cad11dab5ccefffec2fe01e9177edd4c21421fd29b9e20f2d",
+          "sha256": "31174b39d8ac98c986533e3f82cc62a5be244fee3d44dcf00f249e7d1849650a",
+          "sha1": "c0579e5ea19c4eedf6aa44379d0add2f7436ec73",
+          "md5": "a43398b8e04292f126e5158abd6b3267"
+        }
+      ]
+    }
+  ]
+}

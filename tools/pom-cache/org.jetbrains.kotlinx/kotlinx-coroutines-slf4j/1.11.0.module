@@ -1,0 +1,145 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "org.jetbrains.kotlinx",
+    "module": "kotlinx-coroutines-slf4j",
+    "version": "1.11.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.14.4"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-bom",
+          "version": {
+            "requires": "1.11.0"
+          },
+          "attributes": {
+            "org.gradle.category": "platform"
+          },
+          "endorseStrictVersions": true
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.20"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "kotlinx-coroutines-slf4j-1.11.0.jar",
+          "url": "kotlinx-coroutines-slf4j-1.11.0.jar",
+          "size": 4446,
+          "sha512": "08ab4f6624f1b35d3d32413b236b37eb88931d697834a856da74b70cb58c6ca2162d5d2b718c0c96f128d68fe55446071b9861baf39e828dfecac1e8bec0b021",
+          "sha256": "1043471e7d5f99680df3a056cf766276e0fe339e48030dea503fc1c94c33743e",
+          "sha1": "0556153d93573d016dd4e5df37e3d03d07d8d303",
+          "md5": "aa9f8a4e70944e6a49f380574b76480a"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.slf4j",
+          "module": "slf4j-api",
+          "version": {
+            "requires": "1.7.32"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-bom",
+          "version": {
+            "requires": "1.11.0"
+          },
+          "attributes": {
+            "org.gradle.category": "platform"
+          },
+          "endorseStrictVersions": true
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.20"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "kotlinx-coroutines-slf4j-1.11.0.jar",
+          "url": "kotlinx-coroutines-slf4j-1.11.0.jar",
+          "size": 4446,
+          "sha512": "08ab4f6624f1b35d3d32413b236b37eb88931d697834a856da74b70cb58c6ca2162d5d2b718c0c96f128d68fe55446071b9861baf39e828dfecac1e8bec0b021",
+          "sha256": "1043471e7d5f99680df3a056cf766276e0fe339e48030dea503fc1c94c33743e",
+          "sha1": "0556153d93573d016dd4e5df37e3d03d07d8d303",
+          "md5": "aa9f8a4e70944e6a49f380574b76480a"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "kotlinx-coroutines-slf4j-1.11.0-sources.jar",
+          "url": "kotlinx-coroutines-slf4j-1.11.0-sources.jar",
+          "size": 1618,
+          "sha512": "6c31d9ea5ca785e0975c844e96d477f1df90b3d2388dbfb055f3ea15e95d2b264587c689073b72ca319a52d520dd1b35845d649fd0142ba5a3102a801d893656",
+          "sha256": "f83b5f1a9a7aa25b733804a753339e48748edaf9deb76ddc2b2e46543947e485",
+          "sha1": "6d012954c8df1b9e7bac4e443016ab67d98524a8",
+          "md5": "31242ef1920d41f3d4941f436026f4f4"
+        }
+      ]
+    }
+  ]
+}

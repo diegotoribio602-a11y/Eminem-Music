@@ -1,0 +1,358 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../runtime-annotation/1.11.0/runtime-annotation-1.11.0.module",
+    "group": "androidx.compose.runtime",
+    "module": "runtime-annotation",
+    "version": "1.11.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.4.0",
+      "buildId:": "15205274"
+    }
+  },
+  "variants": [
+    {
+      "name": "androidApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        }
+      ],
+      "dependencyConstraints": [
+        {
+          "group": "androidx.compose.runtime",
+          "module": "runtime",
+          "version": {
+            "requires": "1.11.0"
+          },
+          "reason": "runtime-annotation is in atomic group androidx.compose.runtime"
+        },
+        {
+          "group": "androidx.compose.runtime",
+          "module": "runtime-lint",
+          "version": {
+            "requires": "1.11.0"
+          },
+          "reason": "runtime-annotation is in atomic group androidx.compose.runtime"
+        },
+        {
+          "group": "androidx.compose.runtime",
+          "module": "runtime-livedata",
+          "version": {
+            "requires": "1.11.0"
+          },
+          "reason": "runtime-annotation is in atomic group androidx.compose.runtime"
+        },
+        {
+          "group": "androidx.compose.runtime",
+          "module": "runtime-retain",
+          "version": {
+            "requires": "1.11.0"
+          },
+          "reason": "runtime-annotation is in atomic group androidx.compose.runtime"
+        },
+        {
+          "group": "androidx.compose.runtime",
+          "module": "runtime-retain-lint",
+          "version": {
+            "requires": "1.11.0"
+          },
+          "reason": "runtime-annotation is in atomic group androidx.compose.runtime"
+        },
+        {
+          "group": "androidx.compose.runtime",
+          "module": "runtime-tracing",
+          "version": {
+            "requires": "1.11.0"
+          },
+          "reason": "runtime-annotation is in atomic group androidx.compose.runtime"
+        },
+        {
+          "group": "androidx.compose.runtime",
+          "module": "runtime-rxjava2",
+          "version": {
+            "requires": "1.11.0"
+          },
+          "reason": "runtime-annotation is in atomic group androidx.compose.runtime"
+        },
+        {
+          "group": "androidx.compose.runtime",
+          "module": "runtime-rxjava3",
+          "version": {
+            "requires": "1.11.0"
+          },
+          "reason": "runtime-annotation is in atomic group androidx.compose.runtime"
+        },
+        {
+          "group": "androidx.compose.runtime",
+          "module": "runtime-saveable",
+          "version": {
+            "requires": "1.11.0"
+          },
+          "reason": "runtime-annotation is in atomic group androidx.compose.runtime"
+        },
+        {
+          "group": "androidx.compose.runtime",
+          "module": "runtime-saveable-lint",
+          "version": {
+            "requires": "1.11.0"
+          },
+          "reason": "runtime-annotation is in atomic group androidx.compose.runtime"
+        }
+      ],
+      "files": [
+        {
+          "name": "runtime-annotation.aar",
+          "url": "runtime-annotation-android-1.11.0.aar",
+          "size": 8883,
+          "sha512": "a32a00043530ec1b775588dcc26d9c717c2f17d779962d83e29ca0a8efc298a17d4ae2c5382884be0b5c1a6ac17ba060e14aaf97e7a091a4aa04df4e0797081a",
+          "sha256": "6b22eab92c57305facaf62cc44f22aaa27442502cce41b7687b0d6617286b3a5",
+          "sha1": "534b1dd32251b1011a1096376d1693a0ceb8db35",
+          "md5": "695ea652b0f6592d12a9e2d8e48f1d1b"
+        }
+      ]
+    },
+    {
+      "name": "androidRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        }
+      ],
+      "dependencyConstraints": [
+        {
+          "group": "androidx.compose.runtime",
+          "module": "runtime",
+          "version": {
+            "requires": "1.11.0"
+          },
+          "reason": "runtime-annotation is in atomic group androidx.compose.runtime"
+        },
+        {
+          "group": "androidx.compose.runtime",
+          "module": "runtime-lint",
+          "version": {
+            "requires": "1.11.0"
+          },
+          "reason": "runtime-annotation is in atomic group androidx.compose.runtime"
+        },
+        {
+          "group": "androidx.compose.runtime",
+          "module": "runtime-livedata",
+          "version": {
+            "requires": "1.11.0"
+          },
+          "reason": "runtime-annotation is in atomic group androidx.compose.runtime"
+        },
+        {
+          "group": "androidx.compose.runtime",
+          "module": "runtime-retain",
+          "version": {
+            "requires": "1.11.0"
+          },
+          "reason": "runtime-annotation is in atomic group androidx.compose.runtime"
+        },
+        {
+          "group": "androidx.compose.runtime",
+          "module": "runtime-retain-lint",
+          "version": {
+            "requires": "1.11.0"
+          },
+          "reason": "runtime-annotation is in atomic group androidx.compose.runtime"
+        },
+        {
+          "group": "androidx.compose.runtime",
+          "module": "runtime-tracing",
+          "version": {
+            "requires": "1.11.0"
+          },
+          "reason": "runtime-annotation is in atomic group androidx.compose.runtime"
+        },
+        {
+          "group": "androidx.compose.runtime",
+          "module": "runtime-rxjava2",
+          "version": {
+            "requires": "1.11.0"
+          },
+          "reason": "runtime-annotation is in atomic group androidx.compose.runtime"
+        },
+        {
+          "group": "androidx.compose.runtime",
+          "module": "runtime-rxjava3",
+          "version": {
+            "requires": "1.11.0"
+          },
+          "reason": "runtime-annotation is in atomic group androidx.compose.runtime"
+        },
+        {
+          "group": "androidx.compose.runtime",
+          "module": "runtime-saveable",
+          "version": {
+            "requires": "1.11.0"
+          },
+          "reason": "runtime-annotation is in atomic group androidx.compose.runtime"
+        },
+        {
+          "group": "androidx.compose.runtime",
+          "module": "runtime-saveable-lint",
+          "version": {
+            "requires": "1.11.0"
+          },
+          "reason": "runtime-annotation is in atomic group androidx.compose.runtime"
+        }
+      ],
+      "files": [
+        {
+          "name": "runtime-annotation.aar",
+          "url": "runtime-annotation-android-1.11.0.aar",
+          "size": 8883,
+          "sha512": "a32a00043530ec1b775588dcc26d9c717c2f17d779962d83e29ca0a8efc298a17d4ae2c5382884be0b5c1a6ac17ba060e14aaf97e7a091a4aa04df4e0797081a",
+          "sha256": "6b22eab92c57305facaf62cc44f22aaa27442502cce41b7687b0d6617286b3a5",
+          "sha1": "534b1dd32251b1011a1096376d1693a0ceb8db35",
+          "md5": "695ea652b0f6592d12a9e2d8e48f1d1b"
+        }
+      ]
+    },
+    {
+      "name": "androidSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencyConstraints": [
+        {
+          "group": "androidx.compose.runtime",
+          "module": "runtime",
+          "version": {
+            "requires": "1.11.0"
+          },
+          "reason": "runtime-annotation is in atomic group androidx.compose.runtime"
+        },
+        {
+          "group": "androidx.compose.runtime",
+          "module": "runtime-lint",
+          "version": {
+            "requires": "1.11.0"
+          },
+          "reason": "runtime-annotation is in atomic group androidx.compose.runtime"
+        },
+        {
+          "group": "androidx.compose.runtime",
+          "module": "runtime-livedata",
+          "version": {
+            "requires": "1.11.0"
+          },
+          "reason": "runtime-annotation is in atomic group androidx.compose.runtime"
+        },
+        {
+          "group": "androidx.compose.runtime",
+          "module": "runtime-retain",
+          "version": {
+            "requires": "1.11.0"
+          },
+          "reason": "runtime-annotation is in atomic group androidx.compose.runtime"
+        },
+        {
+          "group": "androidx.compose.runtime",
+          "module": "runtime-retain-lint",
+          "version": {
+            "requires": "1.11.0"
+          },
+          "reason": "runtime-annotation is in atomic group androidx.compose.runtime"
+        },
+        {
+          "group": "androidx.compose.runtime",
+          "module": "runtime-tracing",
+          "version": {
+            "requires": "1.11.0"
+          },
+          "reason": "runtime-annotation is in atomic group androidx.compose.runtime"
+        },
+        {
+          "group": "androidx.compose.runtime",
+          "module": "runtime-rxjava2",
+          "version": {
+            "requires": "1.11.0"
+          },
+          "reason": "runtime-annotation is in atomic group androidx.compose.runtime"
+        },
+        {
+          "group": "androidx.compose.runtime",
+          "module": "runtime-rxjava3",
+          "version": {
+            "requires": "1.11.0"
+          },
+          "reason": "runtime-annotation is in atomic group androidx.compose.runtime"
+        },
+        {
+          "group": "androidx.compose.runtime",
+          "module": "runtime-saveable",
+          "version": {
+            "requires": "1.11.0"
+          },
+          "reason": "runtime-annotation is in atomic group androidx.compose.runtime"
+        },
+        {
+          "group": "androidx.compose.runtime",
+          "module": "runtime-saveable-lint",
+          "version": {
+            "requires": "1.11.0"
+          },
+          "reason": "runtime-annotation is in atomic group androidx.compose.runtime"
+        }
+      ],
+      "files": [
+        {
+          "name": "runtime-annotation-android-1.11.0-sources.jar",
+          "url": "runtime-annotation-android-1.11.0-sources.jar",
+          "size": 12735,
+          "sha512": "af051f40e53b47e460a36639af640bf45881bbc690434ffa2b631de52b51bcc13ba92ead8f881a0a40a1d7d2d9db3645432105b00d3de10a45ee9ea6533b5474",
+          "sha256": "faddbe6240e43542fcccfb4106f15b36494facbd81dc18e58124c1327dfe4fb1",
+          "sha1": "6a0e4345998bd6d41c0e9993d0bb23c4a96ba112",
+          "md5": "df620258a86188e198205b43603ff9f5"
+        },
+        {
+          "name": "runtime-annotation-1.11.0-samples-sources.jar",
+          "url": "runtime-annotation-android-1.11.0-samples-sources.jar",
+          "size": 6132,
+          "sha512": "e91df26f47eae05520743a16fcbfeb1d206772dea180805eb6a8087ff486a331ee732dc964f00b54b49bbad86d85befb51a642a0826dfdad054db9f4bd3095c3",
+          "sha256": "728e5ed27524324dc79b771f67891f711058041ef3d6b805edbe0e4c0fea3fd4",
+          "sha1": "7f2edc491e066e09b04bcb56725b8eacb21ed045",
+          "md5": "87b2c17252a543f8eb8c4573978f8d77"
+        }
+      ]
+    }
+  ]
+}

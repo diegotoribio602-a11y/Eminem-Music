@@ -1,0 +1,142 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../compose-shimmer/1.5.0/compose-shimmer-1.5.0.module",
+    "group": "com.valentinilk.shimmer",
+    "module": "compose-shimmer",
+    "version": "1.5.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.14.4"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.compose.foundation",
+          "module": "foundation",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.3.20"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "shimmer-release.aar",
+          "url": "compose-shimmer-android-1.5.0.aar",
+          "size": 39516,
+          "sha512": "007866cba49e3268da8a608bfb5cbcfdada60bcc200533eaaf7e07e1462d050f8eb014376d85ff7713d3daf1bbfb4043bd2bc4f5dfc9f10e6da7cb95eaccb0ec",
+          "sha256": "5592b633d218f8d4703be3603b12c13bb5a9d494f0602fbde9c35d6e55efb590",
+          "sha1": "2c1c3a291ec53deb840386540bfc4ed06c79cab9",
+          "md5": "850fd08b2996435323fc2e265b5cdbd8"
+        }
+      ]
+    },
+    {
+      "name": "releaseRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.compose.foundation",
+          "module": "foundation",
+          "version": {
+            "requires": "1.11.0"
+          },
+          "excludes": [
+            {
+              "group": "org.jetbrains.kotlin",
+              "module": "kotlin-stdlib-common"
+            },
+            {
+              "group": "org.jetbrains.kotlin",
+              "module": "kotlin-test-common"
+            },
+            {
+              "group": "org.jetbrains.kotlin",
+              "module": "kotlin-test-annotations-common"
+            }
+          ]
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.3.20"
+          },
+          "excludes": [
+            {
+              "group": "org.jetbrains.kotlin",
+              "module": "kotlin-stdlib-common"
+            },
+            {
+              "group": "org.jetbrains.kotlin",
+              "module": "kotlin-test-common"
+            },
+            {
+              "group": "org.jetbrains.kotlin",
+              "module": "kotlin-test-annotations-common"
+            }
+          ]
+        }
+      ],
+      "files": [
+        {
+          "name": "shimmer-release.aar",
+          "url": "compose-shimmer-android-1.5.0.aar",
+          "size": 39516,
+          "sha512": "007866cba49e3268da8a608bfb5cbcfdada60bcc200533eaaf7e07e1462d050f8eb014376d85ff7713d3daf1bbfb4043bd2bc4f5dfc9f10e6da7cb95eaccb0ec",
+          "sha256": "5592b633d218f8d4703be3603b12c13bb5a9d494f0602fbde9c35d6e55efb590",
+          "sha1": "2c1c3a291ec53deb840386540bfc4ed06c79cab9",
+          "md5": "850fd08b2996435323fc2e265b5cdbd8"
+        }
+      ]
+    },
+    {
+      "name": "releaseSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "files": [
+        {
+          "name": "shimmer-android-sources.jar",
+          "url": "compose-shimmer-android-1.5.0-sources.jar",
+          "size": 9256,
+          "sha512": "1536b389a876afb3baad3ef5041bd8e2dd4bd815381eee338e0ef67fa1dc74ebd27006b4904e689b1abac6ff0bea43ece52f89caf02ff39ed9a307925e18d660",
+          "sha256": "23175619d2c914f2cf4e3d7c55982c3578585e84c6857379e7f410e4681c49cb",
+          "sha1": "5517b224f75c475947c240c7e2ce1755e0506755",
+          "md5": "6b33e1cca39a038caec75451620de34f"
+        }
+      ]
+    }
+  ]
+}

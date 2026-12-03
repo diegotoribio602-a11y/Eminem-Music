@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- M Music v1.10 (grupo 8): dedicatorias guardadas en filesDir. -->
+    <files-path
+        name="internal_files"
+        path="." />
+    <external-path
+        name="external_files"
+        path="." />
+    <cache-path
+        name="cache"
+        path="." />
+    <external-cache-path
+        name="external_cache"
+        path="." />
+    <external-files-path
+        name="external_files_documents"
+        path="Documents/M Music Exports/" />
+</paths>

@@ -1,0 +1,169 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "org.jetbrains.kotlinx",
+    "module": "kotlinx-browser",
+    "version": "0.5.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.7"
+    }
+  },
+  "variants": [
+    {
+      "name": "metadataApiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.platform.type": "common"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.20-Beta2"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "kotlinx-browser-metadata-0.5.0.jar",
+          "url": "kotlinx-browser-0.5.0.jar",
+          "size": 79292,
+          "sha512": "4005d389eb412bc55041733ed4a1a4d8be3e6e2c07d28c6a1fc4849bbe341e565733b3fac42dbf97683b0b0a37ef88521bf5c4efeee2adf9a6a7e31300802090",
+          "sha256": "a59afe6bcb25b30914b0a2d0ae9ed9ba7adcfaf9911b7324a5a5bd98150af102",
+          "sha1": "02b73af84cf1194a347fc0a532874b15d28eb7e5",
+          "md5": "9931cc9a6c09c2026d2f1a29492e9a7b"
+        }
+      ]
+    },
+    {
+      "name": "metadataSourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.platform.type": "common"
+      },
+      "files": [
+        {
+          "name": "kotlinx-browser-kotlin-0.5.0-sources.jar",
+          "url": "kotlinx-browser-0.5.0-sources.jar",
+          "size": 66428,
+          "sha512": "dc4f80cdfd90cdff9964a701ee9b6beaf27f04ddd7cf8aaa82c69fea040cda0ed3169a3f6ec7b61a3846f1a4ee58aedd97c164e2e20a95d991ceaf58c74499e4",
+          "sha256": "5ae051ab4a9670741b11e82ee36780a89323ce7edd7523fccb8d3197b943b3fb",
+          "sha1": "6213c356c0d9f863feb78508940a100aac36787a",
+          "md5": "285b242fc4e5a6e2977a099e785dd392"
+        }
+      ]
+    },
+    {
+      "name": "jsApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "available-at": {
+        "url": "../../kotlinx-browser-js/0.5.0/kotlinx-browser-js-0.5.0.module",
+        "group": "org.jetbrains.kotlinx",
+        "module": "kotlinx-browser-js",
+        "version": "0.5.0"
+      }
+    },
+    {
+      "name": "jsRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "available-at": {
+        "url": "../../kotlinx-browser-js/0.5.0/kotlinx-browser-js-0.5.0.module",
+        "group": "org.jetbrains.kotlinx",
+        "module": "kotlinx-browser-js",
+        "version": "0.5.0"
+      }
+    },
+    {
+      "name": "jsSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "available-at": {
+        "url": "../../kotlinx-browser-js/0.5.0/kotlinx-browser-js-0.5.0.module",
+        "group": "org.jetbrains.kotlinx",
+        "module": "kotlinx-browser-js",
+        "version": "0.5.0"
+      }
+    },
+    {
+      "name": "wasmJsApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.platform.type": "wasm",
+        "org.jetbrains.kotlin.wasm.target": "js"
+      },
+      "available-at": {
+        "url": "../../kotlinx-browser-wasm-js/0.5.0/kotlinx-browser-wasm-js-0.5.0.module",
+        "group": "org.jetbrains.kotlinx",
+        "module": "kotlinx-browser-wasm-js",
+        "version": "0.5.0"
+      }
+    },
+    {
+      "name": "wasmJsRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.platform.type": "wasm",
+        "org.jetbrains.kotlin.wasm.target": "js"
+      },
+      "available-at": {
+        "url": "../../kotlinx-browser-wasm-js/0.5.0/kotlinx-browser-wasm-js-0.5.0.module",
+        "group": "org.jetbrains.kotlinx",
+        "module": "kotlinx-browser-wasm-js",
+        "version": "0.5.0"
+      }
+    },
+    {
+      "name": "wasmJsSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.platform.type": "wasm",
+        "org.jetbrains.kotlin.wasm.target": "js"
+      },
+      "available-at": {
+        "url": "../../kotlinx-browser-wasm-js/0.5.0/kotlinx-browser-wasm-js-0.5.0.module",
+        "group": "org.jetbrains.kotlinx",
+        "module": "kotlinx-browser-wasm-js",
+        "version": "0.5.0"
+      }
+    }
+  ]
+}

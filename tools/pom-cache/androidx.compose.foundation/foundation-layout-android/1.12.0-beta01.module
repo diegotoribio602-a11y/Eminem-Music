@@ -1,0 +1,250 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../foundation-layout/1.12.0-beta01/foundation-layout-1.12.0-beta01.module",
+    "group": "androidx.compose.foundation",
+    "module": "foundation-layout",
+    "version": "1.12.0-beta01",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.5.0",
+      "buildId:": "15622592"
+    }
+  },
+  "variants": [
+    {
+      "name": "androidApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.8.1"
+          }
+        },
+        {
+          "group": "androidx.annotation",
+          "module": "annotation-experimental",
+          "version": {
+            "requires": "1.4.1"
+          }
+        },
+        {
+          "group": "androidx.compose.ui",
+          "module": "ui",
+          "version": {
+            "requires": "1.12.0-beta01"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        }
+      ],
+      "dependencyConstraints": [
+        {
+          "group": "androidx.compose.foundation",
+          "module": "foundation",
+          "version": {
+            "requires": "1.12.0-beta01"
+          },
+          "reason": "foundation-layout is in atomic group androidx.compose.foundation"
+        },
+        {
+          "group": "androidx.compose.foundation",
+          "module": "foundation-lint",
+          "version": {
+            "requires": "1.12.0-beta01"
+          },
+          "reason": "foundation-layout is in atomic group androidx.compose.foundation"
+        }
+      ],
+      "files": [
+        {
+          "name": "foundation-layout.aar",
+          "url": "foundation-layout-android-1.12.0-beta01.aar",
+          "size": 686667,
+          "sha512": "6d9021259a685450c1153aa2246096767eb0236e9b3c503f4572de10db75d00c9b295a8b31e354f111e9ee7a650e8cb5bf70761c7c0dccfb6172ef0b9778020b",
+          "sha256": "edd80d179de4bedd6fd5310f44ac739314dbadffc799e5677ec31867b95a3360",
+          "sha1": "1ac0787bc70eb3bf38b3f06794046a4ecf769e8d",
+          "md5": "bc4547a5f428e1b3d2cab89b798ead5d"
+        }
+      ]
+    },
+    {
+      "name": "androidRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.8.1"
+          }
+        },
+        {
+          "group": "androidx.annotation",
+          "module": "annotation-experimental",
+          "version": {
+            "requires": "1.4.1"
+          }
+        },
+        {
+          "group": "androidx.collection",
+          "module": "collection",
+          "version": {
+            "requires": "1.5.0"
+          }
+        },
+        {
+          "group": "androidx.compose.animation",
+          "module": "animation-core",
+          "version": {
+            "requires": "1.2.1"
+          }
+        },
+        {
+          "group": "androidx.compose.runtime",
+          "module": "runtime",
+          "version": {
+            "requires": "1.12.0-beta01"
+          }
+        },
+        {
+          "group": "androidx.compose.ui",
+          "module": "ui",
+          "version": {
+            "requires": "1.12.0-beta01"
+          }
+        },
+        {
+          "group": "androidx.compose.ui",
+          "module": "ui-unit",
+          "version": {
+            "requires": "1.10.0"
+          }
+        },
+        {
+          "group": "androidx.compose.ui",
+          "module": "ui-util",
+          "version": {
+            "requires": "1.10.0"
+          }
+        },
+        {
+          "group": "androidx.core",
+          "module": "core",
+          "version": {
+            "requires": "1.16.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        }
+      ],
+      "dependencyConstraints": [
+        {
+          "group": "androidx.compose.foundation",
+          "module": "foundation",
+          "version": {
+            "requires": "1.12.0-beta01"
+          },
+          "reason": "foundation-layout is in atomic group androidx.compose.foundation"
+        },
+        {
+          "group": "androidx.compose.foundation",
+          "module": "foundation-lint",
+          "version": {
+            "requires": "1.12.0-beta01"
+          },
+          "reason": "foundation-layout is in atomic group androidx.compose.foundation"
+        }
+      ],
+      "files": [
+        {
+          "name": "foundation-layout.aar",
+          "url": "foundation-layout-android-1.12.0-beta01.aar",
+          "size": 686667,
+          "sha512": "6d9021259a685450c1153aa2246096767eb0236e9b3c503f4572de10db75d00c9b295a8b31e354f111e9ee7a650e8cb5bf70761c7c0dccfb6172ef0b9778020b",
+          "sha256": "edd80d179de4bedd6fd5310f44ac739314dbadffc799e5677ec31867b95a3360",
+          "sha1": "1ac0787bc70eb3bf38b3f06794046a4ecf769e8d",
+          "md5": "bc4547a5f428e1b3d2cab89b798ead5d"
+        }
+      ]
+    },
+    {
+      "name": "androidSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencyConstraints": [
+        {
+          "group": "androidx.compose.foundation",
+          "module": "foundation",
+          "version": {
+            "requires": "1.12.0-beta01"
+          },
+          "reason": "foundation-layout is in atomic group androidx.compose.foundation"
+        },
+        {
+          "group": "androidx.compose.foundation",
+          "module": "foundation-lint",
+          "version": {
+            "requires": "1.12.0-beta01"
+          },
+          "reason": "foundation-layout is in atomic group androidx.compose.foundation"
+        }
+      ],
+      "files": [
+        {
+          "name": "foundation-layout-android-1.12.0-beta01-sources.jar",
+          "url": "foundation-layout-android-1.12.0-beta01-sources.jar",
+          "size": 157233,
+          "sha512": "7c0f000a9d6114b3eac0938a5890745a378e334e3fb67575ccb2adccc931842b9165a44584924fc2914ebdc4c880ac42dc93933f346e980e5877fe48815453fc",
+          "sha256": "479c11250bf673510788d95e40b971134cdba19599f9d5775d8f14780cfe1b44",
+          "sha1": "5e6144e18f71aa31929dedcd756305524a32e782",
+          "md5": "bdb0f009c39231bd443098f344f83412"
+        },
+        {
+          "name": "foundation-layout-1.12.0-beta01-samples-sources.jar",
+          "url": "foundation-layout-android-1.12.0-beta01-samples-sources.jar",
+          "size": 39777,
+          "sha512": "2d40ecf09add2248f2f8064d0f828fab7a5d7d852718cd259868d61c7edc1ef5bbe72e46c019988352b8ee893ea824baf20eedb38f485f4d3a7a722c9b83bf8c",
+          "sha256": "0cc82c01f01b38f3528a6568c8071d67c50a6215e333eabbbd535d9b386f7381",
+          "sha1": "7f99d2ba3c3987131809fbc3d7ea1b34ea4f000d",
+          "md5": "b673660472eec6bdf9e1cf35c4d0a67c"
+        }
+      ]
+    }
+  ]
+}

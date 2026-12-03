@@ -1,0 +1,158 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../ktor-client-content-negotiation/3.5.2/ktor-client-content-negotiation-3.5.2.module",
+    "group": "io.ktor",
+    "module": "ktor-client-content-negotiation",
+    "version": "3.5.2",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "jvmApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.slf4j",
+          "module": "slf4j-api",
+          "version": {
+            "requires": "2.0.18"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "io.ktor",
+          "module": "ktor-client-core",
+          "version": {
+            "requires": "3.5.2"
+          }
+        },
+        {
+          "group": "io.ktor",
+          "module": "ktor-serialization",
+          "version": {
+            "requires": "3.5.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.3.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "ktor-client-content-negotiation-jvm-3.5.2.jar",
+          "url": "ktor-client-content-negotiation-jvm-3.5.2.jar",
+          "size": 28016,
+          "sha512": "aa427847742200ecaa00c191251bfdb30cbb326fb55c49ecd8d59599337fcbb85423ddb3779bd3fc65afc9e16f83af641b62d33e1c818f51d4f3e78d29a60ca5",
+          "sha256": "373bc8db7ad8e9fdfe8d0b5829d6b2b526d6777bb93a131c7569d2e023e532e0",
+          "sha1": "0f30c44701a3d4d392a33a41293c2b1c29cfa5d0",
+          "md5": "c9bbecd69744581e13fead356737ebf3"
+        }
+      ]
+    },
+    {
+      "name": "jvmRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.slf4j",
+          "module": "slf4j-api",
+          "version": {
+            "requires": "2.0.18"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "io.ktor",
+          "module": "ktor-client-core",
+          "version": {
+            "requires": "3.5.2"
+          }
+        },
+        {
+          "group": "io.ktor",
+          "module": "ktor-serialization",
+          "version": {
+            "requires": "3.5.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.3.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "ktor-client-content-negotiation-jvm-3.5.2.jar",
+          "url": "ktor-client-content-negotiation-jvm-3.5.2.jar",
+          "size": 28016,
+          "sha512": "aa427847742200ecaa00c191251bfdb30cbb326fb55c49ecd8d59599337fcbb85423ddb3779bd3fc65afc9e16f83af641b62d33e1c818f51d4f3e78d29a60ca5",
+          "sha256": "373bc8db7ad8e9fdfe8d0b5829d6b2b526d6777bb93a131c7569d2e023e532e0",
+          "sha1": "0f30c44701a3d4d392a33a41293c2b1c29cfa5d0",
+          "md5": "c9bbecd69744581e13fead356737ebf3"
+        }
+      ]
+    },
+    {
+      "name": "jvmSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "files": [
+        {
+          "name": "ktor-client-content-negotiation-jvm-3.5.2-sources.jar",
+          "url": "ktor-client-content-negotiation-jvm-3.5.2-sources.jar",
+          "size": 6078,
+          "sha512": "f41e8a804bd546466a88a01e6bcdd78c375c45402a7d30132174171516ce4b00d608bbc95b893c58ae40f1aeb1025335535cc0ce96769c1e306eaa157ad1feed",
+          "sha256": "9acee49762835bc5a33338f06a04e8e4e59ae268d62221403734c6989e13817d",
+          "sha1": "3010b738cd0555c0df8290be78c388dded5cfd2d",
+          "md5": "b32148723db36c556bd5620663f8966b"
+        }
+      ]
+    }
+  ]
+}

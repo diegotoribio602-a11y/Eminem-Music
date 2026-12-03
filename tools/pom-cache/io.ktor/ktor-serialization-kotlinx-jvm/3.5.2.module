@@ -1,0 +1,158 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../ktor-serialization-kotlinx/3.5.2/ktor-serialization-kotlinx-3.5.2.module",
+    "group": "io.ktor",
+    "module": "ktor-serialization-kotlinx",
+    "version": "3.5.2",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "jvmApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.slf4j",
+          "module": "slf4j-api",
+          "version": {
+            "requires": "2.0.18"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "io.ktor",
+          "module": "ktor-serialization",
+          "version": {
+            "requires": "3.5.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.3.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "ktor-serialization-kotlinx-jvm-3.5.2.jar",
+          "url": "ktor-serialization-kotlinx-jvm-3.5.2.jar",
+          "size": 28889,
+          "sha512": "cda4987ff8eb40a0c0d9df579977375ab1c0d3c7b2f70643cb5a794fb7d3b514ebd9d63093778eb6235743a6fa6d3111ed8c504e21e1ef1c3874985501516170",
+          "sha256": "8e2d12d0cebeadb23b0c5211331a55716836a069510cc0b3184b87727c1be9ca",
+          "sha1": "10c0b34ab34b3eef9d81a5632a0f9bbf9eb54bc9",
+          "md5": "85e9d2d33d4e71af58aa725be90f2c92"
+        }
+      ]
+    },
+    {
+      "name": "jvmRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.slf4j",
+          "module": "slf4j-api",
+          "version": {
+            "requires": "2.0.18"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "io.ktor",
+          "module": "ktor-serialization",
+          "version": {
+            "requires": "3.5.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.3.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "ktor-serialization-kotlinx-jvm-3.5.2.jar",
+          "url": "ktor-serialization-kotlinx-jvm-3.5.2.jar",
+          "size": 28889,
+          "sha512": "cda4987ff8eb40a0c0d9df579977375ab1c0d3c7b2f70643cb5a794fb7d3b514ebd9d63093778eb6235743a6fa6d3111ed8c504e21e1ef1c3874985501516170",
+          "sha256": "8e2d12d0cebeadb23b0c5211331a55716836a069510cc0b3184b87727c1be9ca",
+          "sha1": "10c0b34ab34b3eef9d81a5632a0f9bbf9eb54bc9",
+          "md5": "85e9d2d33d4e71af58aa725be90f2c92"
+        }
+      ]
+    },
+    {
+      "name": "jvmSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "files": [
+        {
+          "name": "ktor-serialization-kotlinx-jvm-3.5.2-sources.jar",
+          "url": "ktor-serialization-kotlinx-jvm-3.5.2-sources.jar",
+          "size": 7277,
+          "sha512": "2c4bed1835f3d623b494f14e22f47a5632d866184a2b63a0a48c0d33d19e91c48dcc44b15634f47497426d9ece0d60a3601fbb2e0d889ce30514eb8d6145bfe3",
+          "sha256": "282bb2798ad6743f4bfc50d8b84ec815347b2d3254b608ef96612390e74d1100",
+          "sha1": "d4e2df5a986777dc7aba2bddb279ce9abc24a089",
+          "md5": "1dbe67b69125c835ee2dfbca91b11afc"
+        }
+      ]
+    }
+  ]
+}

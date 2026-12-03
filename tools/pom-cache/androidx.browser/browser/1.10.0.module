@@ -1,0 +1,214 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "androidx.browser",
+    "module": "browser",
+    "version": "1.10.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.4.0-rc-1",
+      "buildId:": "15035267"
+    }
+  },
+  "variants": [
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "browser-1.10.0-sources.jar",
+          "url": "browser-1.10.0-sources.jar",
+          "size": 148197,
+          "sha512": "0070a644025789ad5f652e0ef03ff90a85e1df954c4c47485dadba6787727c128969de6b922ec5319ec441536b62f6ffc11950710468788459a74de790d4d0f2",
+          "sha256": "551a046bd8de970a6b44113e2f1e3042705e9c86ba12095ea98fadb19ddf6a86",
+          "sha1": "aa75440d4691e30b1747c83d515b94bd0298a95c",
+          "md5": "e5b9f95f075da8c656524744f57ee383"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.8.1"
+          }
+        },
+        {
+          "group": "androidx.annotation",
+          "module": "annotation-experimental",
+          "version": {
+            "requires": "1.4.1"
+          }
+        },
+        {
+          "group": "androidx.core",
+          "module": "core",
+          "version": {
+            "requires": "1.10.0"
+          }
+        },
+        {
+          "group": "com.google.guava",
+          "module": "listenablefuture",
+          "version": {
+            "requires": "1.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "org.jspecify",
+          "module": "jspecify",
+          "version": {
+            "requires": "1.0.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "browser-1.10.0.aar",
+          "url": "browser-1.10.0.aar",
+          "size": 289248,
+          "sha512": "688b5fb187b60efd9df228f7d7e872a8db467da0b82c95b80f8740c3eb1a25330ca4c5af4c685f4fc84b1f836f9efc4615302769c3c82811e61017a0e490c844",
+          "sha256": "fb40d1ee5fd910c9d112200868a9534156a7a999abc28fbb3c6815a2e3ac5150",
+          "sha1": "cfaf02f4ba3b190f84497ca4e8b86dc5371a19f4",
+          "md5": "42941e7b4ac3fa8d73b3a920825679ae"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.activity",
+          "module": "activity",
+          "version": {
+            "requires": "1.9.0"
+          }
+        },
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.8.1"
+          }
+        },
+        {
+          "group": "androidx.annotation",
+          "module": "annotation-experimental",
+          "version": {
+            "requires": "1.4.1"
+          }
+        },
+        {
+          "group": "androidx.collection",
+          "module": "collection",
+          "version": {
+            "requires": "1.4.2"
+          }
+        },
+        {
+          "group": "androidx.concurrent",
+          "module": "concurrent-futures",
+          "version": {
+            "requires": "1.0.0"
+          }
+        },
+        {
+          "group": "androidx.core",
+          "module": "core",
+          "version": {
+            "requires": "1.10.0"
+          }
+        },
+        {
+          "group": "androidx.interpolator",
+          "module": "interpolator",
+          "version": {
+            "requires": "1.0.0"
+          }
+        },
+        {
+          "group": "com.google.guava",
+          "module": "listenablefuture",
+          "version": {
+            "requires": "1.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        },
+        {
+          "group": "org.jspecify",
+          "module": "jspecify",
+          "version": {
+            "requires": "1.0.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "browser-1.10.0.aar",
+          "url": "browser-1.10.0.aar",
+          "size": 289248,
+          "sha512": "688b5fb187b60efd9df228f7d7e872a8db467da0b82c95b80f8740c3eb1a25330ca4c5af4c685f4fc84b1f836f9efc4615302769c3c82811e61017a0e490c844",
+          "sha256": "fb40d1ee5fd910c9d112200868a9534156a7a999abc28fbb3c6815a2e3ac5150",
+          "sha1": "cfaf02f4ba3b190f84497ca4e8b86dc5371a19f4",
+          "md5": "42941e7b4ac3fa8d73b3a920825679ae"
+        }
+      ]
+    },
+    {
+      "name": "libraryVersionMetadata",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.usage": "library-version-metadata"
+      },
+      "files": [
+        {
+          "name": "browser-1.10.0-versionMetadata.json",
+          "url": "browser-1.10.0-versionMetadata.json",
+          "size": 46023,
+          "sha512": "138a7ba8bc5316503f857ff2225a4b8b6c7259f4293916acaaea727f9d5c999351984c10272d9e4de7597e32cf1d9dc6dbc7853672d7428e7910b7fbc0b3c3a6",
+          "sha256": "25e749145ee34c5dc81159d095f8789b3e67c3c2547b35d7cfcae7b84920fcab",
+          "sha1": "e6dcacf0c792008934d9ffc941335a95cb32c091",
+          "md5": "b30f757b9675ce045af9bc875dc3842a"
+        }
+      ]
+    }
+  ]
+}

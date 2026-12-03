@@ -1,0 +1,144 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../ktor-websocket-serialization/3.5.2/ktor-websocket-serialization-3.5.2.module",
+    "group": "io.ktor",
+    "module": "ktor-websocket-serialization",
+    "version": "3.5.2",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "jvmApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.slf4j",
+          "module": "slf4j-api",
+          "version": {
+            "requires": "2.0.18"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "io.ktor",
+          "module": "ktor-serialization",
+          "version": {
+            "requires": "3.5.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.3.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "ktor-websocket-serialization-jvm-3.5.2.jar",
+          "url": "ktor-websocket-serialization-jvm-3.5.2.jar",
+          "size": 7236,
+          "sha512": "b3ed6be02eeb862d8ab42098e6e8d2de2e0441059a603669b985310843503e1cf04547014198dc28578b215f7ae2d9ede4aa3486b41633f2a559da084606b1b8",
+          "sha256": "7ffcac7ed3d723e0bd33b219b9e3df6d5953e5b810f66c4c8e686f571f5d8e6c",
+          "sha1": "d391929e7082af2e6f0cddcf7df4b8f934b0a297",
+          "md5": "33e14e5ffcdfcdeebacf918241aa24ac"
+        }
+      ]
+    },
+    {
+      "name": "jvmRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.slf4j",
+          "module": "slf4j-api",
+          "version": {
+            "requires": "2.0.18"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "io.ktor",
+          "module": "ktor-serialization",
+          "version": {
+            "requires": "3.5.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.3.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "ktor-websocket-serialization-jvm-3.5.2.jar",
+          "url": "ktor-websocket-serialization-jvm-3.5.2.jar",
+          "size": 7236,
+          "sha512": "b3ed6be02eeb862d8ab42098e6e8d2de2e0441059a603669b985310843503e1cf04547014198dc28578b215f7ae2d9ede4aa3486b41633f2a559da084606b1b8",
+          "sha256": "7ffcac7ed3d723e0bd33b219b9e3df6d5953e5b810f66c4c8e686f571f5d8e6c",
+          "sha1": "d391929e7082af2e6f0cddcf7df4b8f934b0a297",
+          "md5": "33e14e5ffcdfcdeebacf918241aa24ac"
+        }
+      ]
+    },
+    {
+      "name": "jvmSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "files": [
+        {
+          "name": "ktor-websocket-serialization-jvm-3.5.2-sources.jar",
+          "url": "ktor-websocket-serialization-jvm-3.5.2-sources.jar",
+          "size": 2326,
+          "sha512": "8a60fb7bb84ec13823efa1101d4b85591e1388658d23475fb883744efadb3487fa869058359ad6bb99fbc40f92c3534ecbc4f4cac1707fe8f9fb53e5a1906221",
+          "sha256": "c533cf7494376c100f927d7575de6393f5e5263effe530ca7016183b01fdb073",
+          "sha1": "ee450756a5faf0cdc418da8197417cf7be101bdb",
+          "md5": "9985a835e2100d0258ee762d7a86f9cc"
+        }
+      ]
+    }
+  ]
+}

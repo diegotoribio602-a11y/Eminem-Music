@@ -1,0 +1,437 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "androidx.compose.material3",
+    "module": "material3",
+    "version": "1.5.0-alpha27",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.7.0",
+      "buildId:": "16125988"
+    }
+  },
+  "variants": [
+    {
+      "name": "metadataApiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.platform.type": "common"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.compose.foundation",
+          "module": "foundation",
+          "version": {
+            "requires": "1.12.0-beta01"
+          }
+        },
+        {
+          "group": "androidx.compose.foundation",
+          "module": "foundation-layout",
+          "version": {
+            "requires": "1.12.0-beta01"
+          }
+        },
+        {
+          "group": "androidx.compose.material",
+          "module": "material-ripple",
+          "version": {
+            "requires": "1.12.0-beta01"
+          }
+        },
+        {
+          "group": "androidx.compose.runtime",
+          "module": "runtime",
+          "version": {
+            "requires": "1.12.0-beta01"
+          }
+        },
+        {
+          "group": "androidx.compose.ui",
+          "module": "ui",
+          "version": {
+            "requires": "1.12.0-beta01"
+          }
+        },
+        {
+          "group": "androidx.compose.ui",
+          "module": "ui-text",
+          "version": {
+            "requires": "1.12.0-beta01"
+          }
+        },
+        {
+          "group": "androidx.graphics",
+          "module": "graphics-shapes",
+          "version": {
+            "requires": "1.0.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        }
+      ],
+      "dependencyConstraints": [
+        {
+          "group": "androidx.compose.material3",
+          "module": "material3-adaptive-navigation-suite",
+          "version": {
+            "requires": "1.5.0-alpha27"
+          },
+          "reason": "material3 is in atomic group androidx.compose.material3"
+        },
+        {
+          "group": "androidx.compose.material3",
+          "module": "material3-lint",
+          "version": {
+            "requires": "1.5.0-alpha27"
+          },
+          "reason": "material3 is in atomic group androidx.compose.material3"
+        },
+        {
+          "group": "androidx.compose.material3",
+          "module": "material3-window-size-class",
+          "version": {
+            "requires": "1.5.0-alpha27"
+          },
+          "reason": "material3 is in atomic group androidx.compose.material3"
+        },
+        {
+          "group": "androidx.compose.material3",
+          "module": "material3-ripple",
+          "version": {
+            "requires": "1.5.0-alpha27"
+          },
+          "reason": "material3 is in atomic group androidx.compose.material3"
+        }
+      ],
+      "files": [
+        {
+          "name": "material3-metadata-1.5.0-alpha27.jar",
+          "url": "material3-1.5.0-alpha27.jar",
+          "size": 315379,
+          "sha512": "c0aeec450a27cbe23f4623173eab26d0096b9858bedad2c037d5af63715d945bc28bb74eb8fd0a9cacd1f46fe4dce3346b2d067687e51f316e417db33d809783",
+          "sha256": "acc9b7d061317fabd37554d0817401523f5711796857703dafff97e2295cc406",
+          "sha1": "ffa6c1ae1da097c9e8aafc1dae81c332722a302b",
+          "md5": "0b57855481bcad346e45e46c4037ab78"
+        }
+      ]
+    },
+    {
+      "name": "metadataSourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.platform.type": "common"
+      },
+      "dependencyConstraints": [
+        {
+          "group": "androidx.compose.material3",
+          "module": "material3-adaptive-navigation-suite",
+          "version": {
+            "requires": "1.5.0-alpha27"
+          },
+          "reason": "material3 is in atomic group androidx.compose.material3"
+        },
+        {
+          "group": "androidx.compose.material3",
+          "module": "material3-lint",
+          "version": {
+            "requires": "1.5.0-alpha27"
+          },
+          "reason": "material3 is in atomic group androidx.compose.material3"
+        },
+        {
+          "group": "androidx.compose.material3",
+          "module": "material3-window-size-class",
+          "version": {
+            "requires": "1.5.0-alpha27"
+          },
+          "reason": "material3 is in atomic group androidx.compose.material3"
+        },
+        {
+          "group": "androidx.compose.material3",
+          "module": "material3-ripple",
+          "version": {
+            "requires": "1.5.0-alpha27"
+          },
+          "reason": "material3 is in atomic group androidx.compose.material3"
+        }
+      ],
+      "files": [
+        {
+          "name": "material3-kotlin-1.5.0-alpha27-sources.jar",
+          "url": "material3-1.5.0-alpha27-sources.jar",
+          "size": 851073,
+          "sha512": "0d66f714bcd712ab07a5feb462068eb5ebfa2ab752318eaf57d24e2ce490629c55a164038c4863df5444f8f4f02a9aabaf5368aa80d06d4eba56968667cb440b",
+          "sha256": "8a6ff6e724809c5bc548f5696433fc7dfafef58eea1ab5b6308e77bad21848bf",
+          "sha1": "7f001b2ee153d5d8e12bb90042aaa5d22c1999d8",
+          "md5": "0a26e104507a5fc5ccebe05f1822012e"
+        }
+      ]
+    },
+    {
+      "name": "androidxSourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "androidx-multiplatform-docs"
+      },
+      "dependencyConstraints": [
+        {
+          "group": "androidx.compose.material3",
+          "module": "material3-adaptive-navigation-suite",
+          "version": {
+            "requires": "1.5.0-alpha27"
+          },
+          "reason": "material3 is in atomic group androidx.compose.material3"
+        },
+        {
+          "group": "androidx.compose.material3",
+          "module": "material3-lint",
+          "version": {
+            "requires": "1.5.0-alpha27"
+          },
+          "reason": "material3 is in atomic group androidx.compose.material3"
+        },
+        {
+          "group": "androidx.compose.material3",
+          "module": "material3-window-size-class",
+          "version": {
+            "requires": "1.5.0-alpha27"
+          },
+          "reason": "material3 is in atomic group androidx.compose.material3"
+        },
+        {
+          "group": "androidx.compose.material3",
+          "module": "material3-ripple",
+          "version": {
+            "requires": "1.5.0-alpha27"
+          },
+          "reason": "material3 is in atomic group androidx.compose.material3"
+        }
+      ],
+      "files": [
+        {
+          "name": "material3-1.5.0-alpha27-multiplatform-sources.jar",
+          "url": "material3-1.5.0-alpha27-multiplatform-sources.jar",
+          "size": 898837,
+          "sha512": "a873e2ddcd962e49846c49f81bf1f340403e447af28a3b5990150b3867a7a2c54dbf09a03f5212854adc15ec1743ab4437ce8341df1e16a7eaa2fd974693de12",
+          "sha256": "43383decba5dd81793861b7ae7140a8fe065389873629a287429916df2b1062f",
+          "sha1": "aa78053d1bb04e957b69ae1427fe65c75b4d7d5c",
+          "md5": "69f030b898635f5d5813af4ce762014c"
+        },
+        {
+          "name": "material3-1.5.0-alpha27-samples-sources.jar",
+          "url": "material3-1.5.0-alpha27-samples-sources.jar",
+          "size": 109920,
+          "sha512": "623af54b008d7ddbeac9c5f3e79dfc2d52e2e9b4786e8d4110495a850575bd89087d93d60c83ff026f09e11b4ed70aef38dba7e40b1c46332e0e635899c07f5c",
+          "sha256": "dc3bafcd57515e11f08ec82b560615a23f938f5186aa14416c24293c0ef7a939",
+          "sha1": "e979b5bcd2829c7df16e3c974ee5d18261d59dff",
+          "md5": "a7d9553c6c591ff4a1825cd0ff9e1d94"
+        }
+      ]
+    },
+    {
+      "name": "libraryVersionMetadata",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.usage": "library-version-metadata"
+      },
+      "dependencyConstraints": [
+        {
+          "group": "androidx.compose.material3",
+          "module": "material3-adaptive-navigation-suite",
+          "version": {
+            "requires": "1.5.0-alpha27"
+          },
+          "reason": "material3 is in atomic group androidx.compose.material3"
+        },
+        {
+          "group": "androidx.compose.material3",
+          "module": "material3-lint",
+          "version": {
+            "requires": "1.5.0-alpha27"
+          },
+          "reason": "material3 is in atomic group androidx.compose.material3"
+        },
+        {
+          "group": "androidx.compose.material3",
+          "module": "material3-window-size-class",
+          "version": {
+            "requires": "1.5.0-alpha27"
+          },
+          "reason": "material3 is in atomic group androidx.compose.material3"
+        },
+        {
+          "group": "androidx.compose.material3",
+          "module": "material3-ripple",
+          "version": {
+            "requires": "1.5.0-alpha27"
+          },
+          "reason": "material3 is in atomic group androidx.compose.material3"
+        }
+      ],
+      "files": [
+        {
+          "name": "apiLevels.json",
+          "url": "material3-1.5.0-alpha27-versionMetadata.json",
+          "size": 847516,
+          "sha512": "4b8d9f0a42ae365fcf85884806e9e8ecf70521582620b1d04ce88742cbf810c5d3b3a62e22be5a55d3c8965ccf8e8fd4b702167bab5ef7b2261ad3cdb1656567",
+          "sha256": "57f978e9423d078b1c8eaa1dd9d8877cc899b388e6340f5eab9e97a45593c9b4",
+          "sha1": "267542b26840a507548e0ec1c88d8e363e9b1030",
+          "md5": "209866cfe35d02e3495095b8a95dacb0"
+        }
+      ]
+    },
+    {
+      "name": "androidApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "available-at": {
+        "url": "../../material3-android/1.5.0-alpha27/material3-android-1.5.0-alpha27.module",
+        "group": "androidx.compose.material3",
+        "module": "material3-android",
+        "version": "1.5.0-alpha27"
+      }
+    },
+    {
+      "name": "androidRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "available-at": {
+        "url": "../../material3-android/1.5.0-alpha27/material3-android-1.5.0-alpha27.module",
+        "group": "androidx.compose.material3",
+        "module": "material3-android",
+        "version": "1.5.0-alpha27"
+      }
+    },
+    {
+      "name": "androidSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "available-at": {
+        "url": "../../material3-android/1.5.0-alpha27/material3-android-1.5.0-alpha27.module",
+        "group": "androidx.compose.material3",
+        "module": "material3-android",
+        "version": "1.5.0-alpha27"
+      }
+    },
+    {
+      "name": "jvmStubsApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "available-at": {
+        "url": "../../material3-jvmstubs/1.5.0-alpha27/material3-jvmstubs-1.5.0-alpha27.module",
+        "group": "androidx.compose.material3",
+        "module": "material3-jvmstubs",
+        "version": "1.5.0-alpha27"
+      }
+    },
+    {
+      "name": "jvmStubsRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "available-at": {
+        "url": "../../material3-jvmstubs/1.5.0-alpha27/material3-jvmstubs-1.5.0-alpha27.module",
+        "group": "androidx.compose.material3",
+        "module": "material3-jvmstubs",
+        "version": "1.5.0-alpha27"
+      }
+    },
+    {
+      "name": "jvmStubsSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "available-at": {
+        "url": "../../material3-jvmstubs/1.5.0-alpha27/material3-jvmstubs-1.5.0-alpha27.module",
+        "group": "androidx.compose.material3",
+        "module": "material3-jvmstubs",
+        "version": "1.5.0-alpha27"
+      }
+    },
+    {
+      "name": "linuxx64StubsApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "linux_x64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../material3-linuxx64stubs/1.5.0-alpha27/material3-linuxx64stubs-1.5.0-alpha27.module",
+        "group": "androidx.compose.material3",
+        "module": "material3-linuxx64stubs",
+        "version": "1.5.0-alpha27"
+      }
+    },
+    {
+      "name": "linuxx64StubsSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.native.target": "linux_x64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../material3-linuxx64stubs/1.5.0-alpha27/material3-linuxx64stubs-1.5.0-alpha27.module",
+        "group": "androidx.compose.material3",
+        "module": "material3-linuxx64stubs",
+        "version": "1.5.0-alpha27"
+      }
+    }
+  ]
+}

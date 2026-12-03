@@ -1,0 +1,190 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "io.coil-kt.coil3",
+    "module": "coil-network-okhttp",
+    "version": "3.6.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.7.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "metadataApiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.platform.type": "common"
+      },
+      "dependencies": [
+        {
+          "group": "io.coil-kt.coil3",
+          "module": "coil-core",
+          "version": {
+            "requires": "3.6.0"
+          }
+        },
+        {
+          "group": "io.coil-kt.coil3",
+          "module": "coil-network-core",
+          "version": {
+            "requires": "3.6.0"
+          }
+        },
+        {
+          "group": "com.squareup.okhttp3",
+          "module": "okhttp",
+          "version": {
+            "requires": "4.12.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "coil-network-okhttp-metadata-3.6.0.jar",
+          "url": "coil-network-okhttp-3.6.0.jar",
+          "size": 819,
+          "sha512": "6b71d2e189020b0160304ec1e611dc74a5269774ba957a21a4940e53549436cad3a7c5c20e57214ff95f9f81966ffd35b4cc83d9f8e8f8309c07c59c16c2e61d",
+          "sha256": "9940c7667dd06d18a1b18d23d24b4a957bd710589feba54b50d96188452d1e96",
+          "sha1": "9d2463075e8044a30a1a8049f797c9690b030dc1",
+          "md5": "2852c77143e4cbdd0600ed757d80c813"
+        }
+      ]
+    },
+    {
+      "name": "metadataSourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.platform.type": "common"
+      },
+      "files": [
+        {
+          "name": "coil-network-okhttp-kotlin-3.6.0-sources.jar",
+          "url": "coil-network-okhttp-3.6.0-sources.jar",
+          "size": 4094,
+          "sha512": "09df73ebd42cf0252e521b38f7d9ab5807de9eac75ce62488788f0b4b0822136f3e7a61b28cdca814d7497c9d88672341803eb8dfd1044e98075a5393a08a8f1",
+          "sha256": "387b39468c43d7e5972d212ae58c6fd18553b182a0e7963ce46a53234207b789",
+          "sha1": "a5a54ffe40bb98793dfb9b1833c8e9a881cd50af",
+          "md5": "1fa92e23364aafb4690b08a6479cfbb3"
+        }
+      ]
+    },
+    {
+      "name": "androidApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "available-at": {
+        "url": "../../coil-network-okhttp-android/3.6.0/coil-network-okhttp-android-3.6.0.module",
+        "group": "io.coil-kt.coil3",
+        "module": "coil-network-okhttp-android",
+        "version": "3.6.0"
+      }
+    },
+    {
+      "name": "androidRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "available-at": {
+        "url": "../../coil-network-okhttp-android/3.6.0/coil-network-okhttp-android-3.6.0.module",
+        "group": "io.coil-kt.coil3",
+        "module": "coil-network-okhttp-android",
+        "version": "3.6.0"
+      }
+    },
+    {
+      "name": "androidSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "available-at": {
+        "url": "../../coil-network-okhttp-android/3.6.0/coil-network-okhttp-android-3.6.0.module",
+        "group": "io.coil-kt.coil3",
+        "module": "coil-network-okhttp-android",
+        "version": "3.6.0"
+      }
+    },
+    {
+      "name": "jvmApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "available-at": {
+        "url": "../../coil-network-okhttp-jvm/3.6.0/coil-network-okhttp-jvm-3.6.0.module",
+        "group": "io.coil-kt.coil3",
+        "module": "coil-network-okhttp-jvm",
+        "version": "3.6.0"
+      }
+    },
+    {
+      "name": "jvmRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "available-at": {
+        "url": "../../coil-network-okhttp-jvm/3.6.0/coil-network-okhttp-jvm-3.6.0.module",
+        "group": "io.coil-kt.coil3",
+        "module": "coil-network-okhttp-jvm",
+        "version": "3.6.0"
+      }
+    },
+    {
+      "name": "jvmSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "available-at": {
+        "url": "../../coil-network-okhttp-jvm/3.6.0/coil-network-okhttp-jvm-3.6.0.module",
+        "group": "io.coil-kt.coil3",
+        "module": "coil-network-okhttp-jvm",
+        "version": "3.6.0"
+      }
+    }
+  ]
+}

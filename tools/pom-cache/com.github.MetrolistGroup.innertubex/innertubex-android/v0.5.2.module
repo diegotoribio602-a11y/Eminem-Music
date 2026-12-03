@@ -1,0 +1,142 @@
+{
+  "formatVersion" : "1.1",
+  "component" : {
+    "url" : "../../innertubex/v0.5.2/innertubex-v0.5.2.module",
+    "group" : "com.github.MetrolistGroup",
+    "module" : "innertubex",
+    "version" : "v0.5.2",
+    "attributes" : {
+      "org.gradle.status" : "release"
+    }
+  },
+  "createdBy" : {
+    "gradle" : {
+      "version" : "9.7.1"
+    }
+  },
+  "variants" : [ {
+    "name" : "androidApiElements-published",
+    "attributes" : {
+      "org.gradle.category" : "library",
+      "org.gradle.jvm.environment" : "android",
+      "org.gradle.libraryelements" : "aar",
+      "org.gradle.usage" : "java-api",
+      "org.jetbrains.kotlin.platform.type" : "androidJvm"
+    },
+    "dependencies" : [ {
+      "group" : "io.ktor",
+      "module" : "ktor-client-core",
+      "version" : {
+        "requires" : "3.5.2"
+      }
+    }, {
+      "group" : "org.jetbrains.kotlinx",
+      "module" : "kotlinx-serialization-json",
+      "version" : {
+        "requires" : "1.11.0"
+      }
+    }, {
+      "group" : "org.jetbrains.kotlinx",
+      "module" : "kotlinx-coroutines-core",
+      "version" : {
+        "requires" : "1.11.0"
+      }
+    }, {
+      "group" : "org.jetbrains.kotlin",
+      "module" : "kotlin-stdlib",
+      "version" : {
+        "requires" : "2.4.10"
+      }
+    } ],
+    "files" : [ {
+      "name" : "innertubex-android-v0.5.2.aar",
+      "url" : "innertubex-android-v0.5.2.aar",
+      "size" : 1728462,
+      "sha512" : "47218715730b3548d36dae2320988da67cf5f8e920bb0781caf805397e020bfacdb6f694e3b7d92c2d80dc1c1ec625771934023bfdd69691f1dcdd12dad8d80b",
+      "sha256" : "eb956c158f4fcfd7166f8696b797d95b917e8b831e698c148aecacc19e10ffe7",
+      "sha1" : "27763dfdbcc7cbc0bdc70833b0ef72f99760a56c",
+      "md5" : "7d153af78699ba5436b076ec5f5b3b63"
+    } ]
+  }, {
+    "name" : "androidRuntimeElements-published",
+    "attributes" : {
+      "org.gradle.category" : "library",
+      "org.gradle.jvm.environment" : "android",
+      "org.gradle.libraryelements" : "aar",
+      "org.gradle.usage" : "java-runtime",
+      "org.jetbrains.kotlin.platform.type" : "androidJvm"
+    },
+    "dependencies" : [ {
+      "group" : "io.ktor",
+      "module" : "ktor-client-core",
+      "version" : {
+        "requires" : "3.5.2"
+      }
+    }, {
+      "group" : "org.jetbrains.kotlinx",
+      "module" : "kotlinx-serialization-json",
+      "version" : {
+        "requires" : "1.11.0"
+      }
+    }, {
+      "group" : "org.jetbrains.kotlinx",
+      "module" : "kotlinx-coroutines-core",
+      "version" : {
+        "requires" : "1.11.0"
+      }
+    }, {
+      "group" : "org.jetbrains.kotlin",
+      "module" : "kotlin-stdlib",
+      "version" : {
+        "requires" : "2.4.10"
+      }
+    }, {
+      "group" : "io.ktor",
+      "module" : "ktor-client-content-negotiation",
+      "version" : {
+        "requires" : "3.5.2"
+      }
+    }, {
+      "group" : "io.ktor",
+      "module" : "ktor-serialization-kotlinx-json",
+      "version" : {
+        "requires" : "3.5.2"
+      }
+    }, {
+      "group" : "io.github.dokar3",
+      "module" : "quickjs-kt",
+      "version" : {
+        "requires" : "1.0.14"
+      }
+    } ],
+    "files" : [ {
+      "name" : "innertubex-android-v0.5.2.aar",
+      "url" : "innertubex-android-v0.5.2.aar",
+      "size" : 1728462,
+      "sha512" : "47218715730b3548d36dae2320988da67cf5f8e920bb0781caf805397e020bfacdb6f694e3b7d92c2d80dc1c1ec625771934023bfdd69691f1dcdd12dad8d80b",
+      "sha256" : "eb956c158f4fcfd7166f8696b797d95b917e8b831e698c148aecacc19e10ffe7",
+      "sha1" : "27763dfdbcc7cbc0bdc70833b0ef72f99760a56c",
+      "md5" : "7d153af78699ba5436b076ec5f5b3b63"
+    } ]
+  }, {
+    "name" : "androidSourcesElements-published",
+    "attributes" : {
+      "org.gradle.category" : "documentation",
+      "org.gradle.dependency.bundling" : "external",
+      "org.gradle.docstype" : "sources",
+      "org.gradle.jvm.environment" : "android",
+      "org.gradle.libraryelements" : "jar",
+      "org.gradle.usage" : "java-runtime",
+      "org.jetbrains.kotlin.platform.type" : "androidJvm"
+    },
+    "files" : [ {
+      "name" : "innertubex-android-v0.5.2.jar",
+      "url" : "innertubex-android-v0.5.2.jar",
+      "size" : 139625,
+      "sha512" : "78f210f344d2e41fda4178992f5d0728e7fa336a4a032036428cb704a4f883f2ce6448f31d34edc1c9693bcba98fa37e9244c99a7c6ad4b00ab6cebdd9ab46a8",
+      "sha256" : "89ca14d5f7ba5451a8030f48ca0acdbbc3ad73d75acf6e7a4d7975055f18d83b",
+      "sha1" : "2c40af44aa8443e96c51de23999dd3fc4f69e673",
+      "md5" : "06dd4e9c9c19bafc71f597d8190c0edb"
+    } ]
+  } ]
+}

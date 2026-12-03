@@ -1,0 +1,353 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "androidx.compose.foundation",
+    "module": "foundation",
+    "version": "1.12.0-beta01",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.5.0",
+      "buildId:": "15622592"
+    }
+  },
+  "variants": [
+    {
+      "name": "metadataApiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.platform.type": "common"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.collection",
+          "module": "collection",
+          "version": {
+            "requires": "1.5.0"
+          }
+        },
+        {
+          "group": "androidx.compose.animation",
+          "module": "animation",
+          "version": {
+            "requires": "1.12.0-beta01"
+          }
+        },
+        {
+          "group": "androidx.compose.runtime",
+          "module": "runtime",
+          "version": {
+            "requires": "1.12.0-beta01"
+          }
+        },
+        {
+          "group": "androidx.compose.ui",
+          "module": "ui",
+          "version": {
+            "requires": "1.10.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.1.20"
+          }
+        }
+      ],
+      "dependencyConstraints": [
+        {
+          "group": "androidx.compose.foundation",
+          "module": "foundation-layout",
+          "version": {
+            "requires": "1.12.0-beta01"
+          },
+          "reason": "foundation is in atomic group androidx.compose.foundation"
+        },
+        {
+          "group": "androidx.compose.foundation",
+          "module": "foundation-lint",
+          "version": {
+            "requires": "1.12.0-beta01"
+          },
+          "reason": "foundation is in atomic group androidx.compose.foundation"
+        }
+      ],
+      "files": [
+        {
+          "name": "foundation-metadata-1.12.0-beta01.jar",
+          "url": "foundation-1.12.0-beta01.jar",
+          "size": 438908,
+          "sha512": "60a357df9b76aa7b501dd5f779c239ba2fa838423080728e9a18c4d31f614cc9b824f26c85cbfb23b8c3fafba79f5bf4f3efebcd9b71473fe8b5a257f9ec6b8d",
+          "sha256": "f983935f55c4050e86250cf60ec99e75572afd1b94d9edbc9963e3083fad0649",
+          "sha1": "ac13cc17f5b9b1a8e052da9158691a0f6142f2ea",
+          "md5": "acd247caa71a7285fa9eea32a88373b8"
+        }
+      ]
+    },
+    {
+      "name": "metadataSourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.platform.type": "common"
+      },
+      "dependencyConstraints": [
+        {
+          "group": "androidx.compose.foundation",
+          "module": "foundation-layout",
+          "version": {
+            "requires": "1.12.0-beta01"
+          },
+          "reason": "foundation is in atomic group androidx.compose.foundation"
+        },
+        {
+          "group": "androidx.compose.foundation",
+          "module": "foundation-lint",
+          "version": {
+            "requires": "1.12.0-beta01"
+          },
+          "reason": "foundation is in atomic group androidx.compose.foundation"
+        }
+      ],
+      "files": [
+        {
+          "name": "foundation-kotlin-1.12.0-beta01-sources.jar",
+          "url": "foundation-1.12.0-beta01-sources.jar",
+          "size": 1100477,
+          "sha512": "971a0dab9a01da13ada27f1d70b99cc18e725d1dbdbe611176c83b84c79682ca943e62db94124b0365919da7bc6b00357ab48bdb9537898a267cdd5af6c45932",
+          "sha256": "b8282f3be3e836151725a529db116cde576d5c9c2a00ff679be8c8e0d8b5ab0d",
+          "sha1": "5f5a6aaf354ec67ff0829293ddaf90e74f9cf595",
+          "md5": "79df4f6cc2e7bb01178ef75a10d5ce1c"
+        }
+      ]
+    },
+    {
+      "name": "androidxSourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "androidx-multiplatform-docs"
+      },
+      "dependencyConstraints": [
+        {
+          "group": "androidx.compose.foundation",
+          "module": "foundation-layout",
+          "version": {
+            "requires": "1.12.0-beta01"
+          },
+          "reason": "foundation is in atomic group androidx.compose.foundation"
+        },
+        {
+          "group": "androidx.compose.foundation",
+          "module": "foundation-lint",
+          "version": {
+            "requires": "1.12.0-beta01"
+          },
+          "reason": "foundation is in atomic group androidx.compose.foundation"
+        }
+      ],
+      "files": [
+        {
+          "name": "foundation-1.12.0-beta01-multiplatform-sources.jar",
+          "url": "foundation-1.12.0-beta01-multiplatform-sources.jar",
+          "size": 1235771,
+          "sha512": "2f20c52eae0b9dddcb2784134cf7a2e14e6c47483141c8f0ec73f5cba4a2772234dfc61a432856aa176e4b5d7c8e53186e9747a13112e2180d117e98f18ec8e4",
+          "sha256": "a7762dab35edf22125767b8c304833e027dbf67b2406c4e0710d210b0b3d408c",
+          "sha1": "8f602c4b0376cf3ea4d720dbd792d46294d3d406",
+          "md5": "c3f4532ff2799b4014233a9d36ae33bf"
+        },
+        {
+          "name": "foundation-1.12.0-beta01-samples-sources.jar",
+          "url": "foundation-1.12.0-beta01-samples-sources.jar",
+          "size": 96191,
+          "sha512": "bda1df1932de02e9db99f6d63120bf828f8dac5b9b7c220a362388c2d2716c64265dd877d9aa58325e14af86f4f95edac0506711e27186946bf5476705bf0ebb",
+          "sha256": "96ff8cb9129ff31a70a0ec19fd5a418576e24b8fa612f072e4207c6ef2f628f6",
+          "sha1": "1706524b039dfc9f721a4e8f21cb6838aa16c34c",
+          "md5": "8b77b79446ed47757c27f643322925f4"
+        }
+      ]
+    },
+    {
+      "name": "libraryVersionMetadata",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.usage": "library-version-metadata"
+      },
+      "dependencyConstraints": [
+        {
+          "group": "androidx.compose.foundation",
+          "module": "foundation-layout",
+          "version": {
+            "requires": "1.12.0-beta01"
+          },
+          "reason": "foundation is in atomic group androidx.compose.foundation"
+        },
+        {
+          "group": "androidx.compose.foundation",
+          "module": "foundation-lint",
+          "version": {
+            "requires": "1.12.0-beta01"
+          },
+          "reason": "foundation is in atomic group androidx.compose.foundation"
+        }
+      ],
+      "files": [
+        {
+          "name": "apiLevels.json",
+          "url": "foundation-1.12.0-beta01-versionMetadata.json",
+          "size": 395389,
+          "sha512": "4b8e991a296baed7974aa0d6a309febd0eabe2a58a4c6188391c971930ec509f1dbb2f32ac8a3dd2c2a7745a43d3046cfa1146a9df21508af344537278ca55f0",
+          "sha256": "f37b329c2d9c714d74b3a47167113fb20a49e26996f309e73dc7984e5493fc7d",
+          "sha1": "778f6fa1f16c8d8ae0d3f0326bf827a4c2c03a88",
+          "md5": "a56bdb4a6a33c7401e9a7b015d32f003"
+        }
+      ]
+    },
+    {
+      "name": "androidApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "available-at": {
+        "url": "../../foundation-android/1.12.0-beta01/foundation-android-1.12.0-beta01.module",
+        "group": "androidx.compose.foundation",
+        "module": "foundation-android",
+        "version": "1.12.0-beta01"
+      }
+    },
+    {
+      "name": "androidRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "available-at": {
+        "url": "../../foundation-android/1.12.0-beta01/foundation-android-1.12.0-beta01.module",
+        "group": "androidx.compose.foundation",
+        "module": "foundation-android",
+        "version": "1.12.0-beta01"
+      }
+    },
+    {
+      "name": "androidSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "available-at": {
+        "url": "../../foundation-android/1.12.0-beta01/foundation-android-1.12.0-beta01.module",
+        "group": "androidx.compose.foundation",
+        "module": "foundation-android",
+        "version": "1.12.0-beta01"
+      }
+    },
+    {
+      "name": "jvmStubsApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "available-at": {
+        "url": "../../foundation-jvmstubs/1.12.0-beta01/foundation-jvmstubs-1.12.0-beta01.module",
+        "group": "androidx.compose.foundation",
+        "module": "foundation-jvmstubs",
+        "version": "1.12.0-beta01"
+      }
+    },
+    {
+      "name": "jvmStubsRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "available-at": {
+        "url": "../../foundation-jvmstubs/1.12.0-beta01/foundation-jvmstubs-1.12.0-beta01.module",
+        "group": "androidx.compose.foundation",
+        "module": "foundation-jvmstubs",
+        "version": "1.12.0-beta01"
+      }
+    },
+    {
+      "name": "jvmStubsSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "available-at": {
+        "url": "../../foundation-jvmstubs/1.12.0-beta01/foundation-jvmstubs-1.12.0-beta01.module",
+        "group": "androidx.compose.foundation",
+        "module": "foundation-jvmstubs",
+        "version": "1.12.0-beta01"
+      }
+    },
+    {
+      "name": "linuxx64StubsApiElements-published",
+      "attributes": {
+        "androidx.kmp.hasCInterop": false,
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "linux_x64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../foundation-linuxx64stubs/1.12.0-beta01/foundation-linuxx64stubs-1.12.0-beta01.module",
+        "group": "androidx.compose.foundation",
+        "module": "foundation-linuxx64stubs",
+        "version": "1.12.0-beta01"
+      }
+    },
+    {
+      "name": "linuxx64StubsSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.native.target": "linux_x64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../foundation-linuxx64stubs/1.12.0-beta01/foundation-linuxx64stubs-1.12.0-beta01.module",
+        "group": "androidx.compose.foundation",
+        "module": "foundation-linuxx64stubs",
+        "version": "1.12.0-beta01"
+      }
+    }
+  ]
+}

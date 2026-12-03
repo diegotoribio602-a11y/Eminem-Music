@@ -1,0 +1,186 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "androidx.hilt",
+    "module": "hilt-lifecycle-viewmodel-compose",
+    "version": "1.4.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.5.0",
+      "buildId:": "15660840"
+    }
+  },
+  "variants": [
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "hilt-lifecycle-viewmodel-compose-1.4.0-sources.jar",
+          "url": "hilt-lifecycle-viewmodel-compose-1.4.0-sources.jar",
+          "size": 6740,
+          "sha512": "0c2214e715d48bc00cf48d2c9013dbc3bca5eaaf54048381312118da47be5f760516eb98a37f953762733ef9827ca648e31d59c13a028fe2875fbe0a2fcd6271",
+          "sha256": "b7b36122c8a0494d6645985857a261c7b6eefacc42f97eb3f412679b65732342",
+          "sha1": "ee551983a5a89b903fd4d4f7f8e489ff721b116a",
+          "md5": "165af9622839298f75f9abf1dd281e35"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.compose.runtime",
+          "module": "runtime",
+          "version": {
+            "requires": "1.8.2"
+          }
+        },
+        {
+          "group": "androidx.compose.ui",
+          "module": "ui",
+          "version": {
+            "requires": "1.8.2"
+          }
+        },
+        {
+          "group": "androidx.hilt",
+          "module": "hilt-lifecycle-viewmodel",
+          "version": {
+            "requires": "1.4.0"
+          }
+        },
+        {
+          "group": "androidx.lifecycle",
+          "module": "lifecycle-viewmodel-compose",
+          "version": {
+            "requires": "2.11.0"
+          }
+        },
+        {
+          "group": "com.google.dagger",
+          "module": "hilt-android",
+          "version": {
+            "requires": "2.59"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.20"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "hilt-lifecycle-viewmodel-compose-1.4.0.aar",
+          "url": "hilt-lifecycle-viewmodel-compose-1.4.0.aar",
+          "size": 10040,
+          "sha512": "e8314e3a47555f4e7e128d9f48568d50bc6b90a56ca55ba19741481c0054b63d9bfe0d9bcafc93c58ca2f5e526bf3bf3a2afcb42706ecdf731d7eb73cb10cfac",
+          "sha256": "a8b85d3d8132ac7a6ca12a99fe1921897196eb5f5e1fbdf104efca5da6236c5c",
+          "sha1": "cf99fcf96d63b885d95f1037e2bbeb496006487e",
+          "md5": "912e15d6da003eb7be05d66fa14be8a1"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.compose.runtime",
+          "module": "runtime",
+          "version": {
+            "requires": "1.8.2"
+          }
+        },
+        {
+          "group": "androidx.compose.ui",
+          "module": "ui",
+          "version": {
+            "requires": "1.8.2"
+          }
+        },
+        {
+          "group": "androidx.hilt",
+          "module": "hilt-lifecycle-viewmodel",
+          "version": {
+            "requires": "1.4.0"
+          }
+        },
+        {
+          "group": "androidx.lifecycle",
+          "module": "lifecycle-viewmodel-compose",
+          "version": {
+            "requires": "2.11.0"
+          }
+        },
+        {
+          "group": "com.google.dagger",
+          "module": "hilt-android",
+          "version": {
+            "requires": "2.59"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.20"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "hilt-lifecycle-viewmodel-compose-1.4.0.aar",
+          "url": "hilt-lifecycle-viewmodel-compose-1.4.0.aar",
+          "size": 10040,
+          "sha512": "e8314e3a47555f4e7e128d9f48568d50bc6b90a56ca55ba19741481c0054b63d9bfe0d9bcafc93c58ca2f5e526bf3bf3a2afcb42706ecdf731d7eb73cb10cfac",
+          "sha256": "a8b85d3d8132ac7a6ca12a99fe1921897196eb5f5e1fbdf104efca5da6236c5c",
+          "sha1": "cf99fcf96d63b885d95f1037e2bbeb496006487e",
+          "md5": "912e15d6da003eb7be05d66fa14be8a1"
+        }
+      ]
+    },
+    {
+      "name": "libraryVersionMetadata",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.usage": "library-version-metadata"
+      },
+      "files": [
+        {
+          "name": "hilt-lifecycle-viewmodel-compose-1.4.0-versionMetadata.json",
+          "url": "hilt-lifecycle-viewmodel-compose-1.4.0-versionMetadata.json",
+          "size": 721,
+          "sha512": "e87c8f48e0f51f711e797f664c240d8608ffd374ae7bd818fe3cab37049a238adaf00d224c05ca197863976e9bb144435f674c28e880b3173a14c0dfe28e0879",
+          "sha256": "f655c1aa8d2bb9b4265f39da9370cde90ea401edba21615c688a9fddda7bd228",
+          "sha1": "065c24976a3907005e974ec46734fdcfc3af905d",
+          "md5": "b6c38ec3ad75f2470361c37922ca1fea"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,471 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "org.jetbrains.kotlinx",
+    "module": "atomicfu",
+    "version": "0.16.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "6.3",
+      "buildId": "u73n62gvtbearoz7ipforiqpv4"
+    }
+  },
+  "variants": [
+    {
+      "name": "metadataApiElements",
+      "attributes": {
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.platform.type": "common"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib-common",
+          "version": {
+            "requires": "1.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "atomicfu-metadata-0.16.1-all.jar",
+          "url": "atomicfu-0.16.1-all.jar",
+          "size": 15824,
+          "sha512": "cdb15bb2a88ef4b3c41ae5339c79976faf292a4976704907d53797f96d7f5e4068c72d955f3cf86c08865327611dcd30ef29bf73ab703d0b95ab9af9b87d7e1a",
+          "sha256": "9e3c37269f9d4ffc3edbd4f667e42fe27e92b06bb98e6815da6f19e635275654",
+          "sha1": "da7cab825f767f3892c88bcceabd440c5783a5e3",
+          "md5": "f2b03c471a31164c7e21594bc2228fa3"
+        }
+      ]
+    },
+    {
+      "name": "commonMainMetadataElements",
+      "attributes": {
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.platform.type": "common"
+      },
+      "files": [
+        {
+          "name": "atomicfu-0.16.1.jar",
+          "url": "atomicfu-0.16.1.jar",
+          "size": 9299,
+          "sha512": "46f3effdf7124a6d86739442c843a38713a129a7514176b64be01900e5a34854eada3dae641da68608182f12731bf6d915c3759190b5c71078b498fa56a7e17c",
+          "sha256": "a5d2f521cca17307e62ea94d7c09424ad247472adbe0118032b85cdb4d631fac",
+          "sha1": "e549d40d3a5f6cd4bd2c3de0b0b203146bace22b",
+          "md5": "591010a04105abd54bc9ba6ab8c65f53"
+        }
+      ]
+    },
+    {
+      "name": "iosArm32ApiElements-published",
+      "attributes": {
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_arm32",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../atomicfu-iosarm32/0.16.1/atomicfu-iosarm32-0.16.1.module",
+        "group": "org.jetbrains.kotlinx",
+        "module": "atomicfu-iosarm32",
+        "version": "0.16.1"
+      }
+    },
+    {
+      "name": "iosArm32MetadataElements-published",
+      "attributes": {
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_arm32",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../atomicfu-iosarm32/0.16.1/atomicfu-iosarm32-0.16.1.module",
+        "group": "org.jetbrains.kotlinx",
+        "module": "atomicfu-iosarm32",
+        "version": "0.16.1"
+      }
+    },
+    {
+      "name": "iosArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../atomicfu-iosarm64/0.16.1/atomicfu-iosarm64-0.16.1.module",
+        "group": "org.jetbrains.kotlinx",
+        "module": "atomicfu-iosarm64",
+        "version": "0.16.1"
+      }
+    },
+    {
+      "name": "iosArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../atomicfu-iosarm64/0.16.1/atomicfu-iosarm64-0.16.1.module",
+        "group": "org.jetbrains.kotlinx",
+        "module": "atomicfu-iosarm64",
+        "version": "0.16.1"
+      }
+    },
+    {
+      "name": "iosX64ApiElements-published",
+      "attributes": {
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_x64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../atomicfu-iosx64/0.16.1/atomicfu-iosx64-0.16.1.module",
+        "group": "org.jetbrains.kotlinx",
+        "module": "atomicfu-iosx64",
+        "version": "0.16.1"
+      }
+    },
+    {
+      "name": "iosX64MetadataElements-published",
+      "attributes": {
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_x64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../atomicfu-iosx64/0.16.1/atomicfu-iosx64-0.16.1.module",
+        "group": "org.jetbrains.kotlinx",
+        "module": "atomicfu-iosx64",
+        "version": "0.16.1"
+      }
+    },
+    {
+      "name": "jsLegacyApiElements-published",
+      "attributes": {
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.js.compiler": "legacy",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "available-at": {
+        "url": "../../atomicfu-js/0.16.1/atomicfu-js-0.16.1.module",
+        "group": "org.jetbrains.kotlinx",
+        "module": "atomicfu-js",
+        "version": "0.16.1"
+      }
+    },
+    {
+      "name": "jsLegacyRuntimeElements-published",
+      "attributes": {
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.js.compiler": "legacy",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "available-at": {
+        "url": "../../atomicfu-js/0.16.1/atomicfu-js-0.16.1.module",
+        "group": "org.jetbrains.kotlinx",
+        "module": "atomicfu-js",
+        "version": "0.16.1"
+      }
+    },
+    {
+      "name": "jsIrApiElements-published",
+      "attributes": {
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "available-at": {
+        "url": "../../atomicfu-js/0.16.1/atomicfu-js-0.16.1.module",
+        "group": "org.jetbrains.kotlinx",
+        "module": "atomicfu-js",
+        "version": "0.16.1"
+      }
+    },
+    {
+      "name": "jsIrRuntimeElements-published",
+      "attributes": {
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "available-at": {
+        "url": "../../atomicfu-js/0.16.1/atomicfu-js-0.16.1.module",
+        "group": "org.jetbrains.kotlinx",
+        "module": "atomicfu-js",
+        "version": "0.16.1"
+      }
+    },
+    {
+      "name": "jvmApiElements-published",
+      "attributes": {
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "available-at": {
+        "url": "../../atomicfu-jvm/0.16.1/atomicfu-jvm-0.16.1.module",
+        "group": "org.jetbrains.kotlinx",
+        "module": "atomicfu-jvm",
+        "version": "0.16.1"
+      }
+    },
+    {
+      "name": "jvmRuntimeElements-published",
+      "attributes": {
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "available-at": {
+        "url": "../../atomicfu-jvm/0.16.1/atomicfu-jvm-0.16.1.module",
+        "group": "org.jetbrains.kotlinx",
+        "module": "atomicfu-jvm",
+        "version": "0.16.1"
+      }
+    },
+    {
+      "name": "linuxX64ApiElements-published",
+      "attributes": {
+        "artifactType": "org.jetbrains.kotlin.klib",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "linux_x64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../atomicfu-linuxx64/0.16.1/atomicfu-linuxx64-0.16.1.module",
+        "group": "org.jetbrains.kotlinx",
+        "module": "atomicfu-linuxx64",
+        "version": "0.16.1"
+      }
+    },
+    {
+      "name": "macosX64ApiElements-published",
+      "attributes": {
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "macos_x64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../atomicfu-macosx64/0.16.1/atomicfu-macosx64-0.16.1.module",
+        "group": "org.jetbrains.kotlinx",
+        "module": "atomicfu-macosx64",
+        "version": "0.16.1"
+      }
+    },
+    {
+      "name": "macosX64MetadataElements-published",
+      "attributes": {
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "macos_x64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../atomicfu-macosx64/0.16.1/atomicfu-macosx64-0.16.1.module",
+        "group": "org.jetbrains.kotlinx",
+        "module": "atomicfu-macosx64",
+        "version": "0.16.1"
+      }
+    },
+    {
+      "name": "mingwX64ApiElements-published",
+      "attributes": {
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "mingw_x64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../atomicfu-mingwx64/0.16.1/atomicfu-mingwx64-0.16.1.module",
+        "group": "org.jetbrains.kotlinx",
+        "module": "atomicfu-mingwx64",
+        "version": "0.16.1"
+      }
+    },
+    {
+      "name": "mingwX64MetadataElements-published",
+      "attributes": {
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "mingw_x64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../atomicfu-mingwx64/0.16.1/atomicfu-mingwx64-0.16.1.module",
+        "group": "org.jetbrains.kotlinx",
+        "module": "atomicfu-mingwx64",
+        "version": "0.16.1"
+      }
+    },
+    {
+      "name": "tvosArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "tvos_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../atomicfu-tvosarm64/0.16.1/atomicfu-tvosarm64-0.16.1.module",
+        "group": "org.jetbrains.kotlinx",
+        "module": "atomicfu-tvosarm64",
+        "version": "0.16.1"
+      }
+    },
+    {
+      "name": "tvosArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "tvos_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../atomicfu-tvosarm64/0.16.1/atomicfu-tvosarm64-0.16.1.module",
+        "group": "org.jetbrains.kotlinx",
+        "module": "atomicfu-tvosarm64",
+        "version": "0.16.1"
+      }
+    },
+    {
+      "name": "tvosX64ApiElements-published",
+      "attributes": {
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "tvos_x64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../atomicfu-tvosx64/0.16.1/atomicfu-tvosx64-0.16.1.module",
+        "group": "org.jetbrains.kotlinx",
+        "module": "atomicfu-tvosx64",
+        "version": "0.16.1"
+      }
+    },
+    {
+      "name": "tvosX64MetadataElements-published",
+      "attributes": {
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "tvos_x64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../atomicfu-tvosx64/0.16.1/atomicfu-tvosx64-0.16.1.module",
+        "group": "org.jetbrains.kotlinx",
+        "module": "atomicfu-tvosx64",
+        "version": "0.16.1"
+      }
+    },
+    {
+      "name": "watchosArm32ApiElements-published",
+      "attributes": {
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "watchos_arm32",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../atomicfu-watchosarm32/0.16.1/atomicfu-watchosarm32-0.16.1.module",
+        "group": "org.jetbrains.kotlinx",
+        "module": "atomicfu-watchosarm32",
+        "version": "0.16.1"
+      }
+    },
+    {
+      "name": "watchosArm32MetadataElements-published",
+      "attributes": {
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "watchos_arm32",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../atomicfu-watchosarm32/0.16.1/atomicfu-watchosarm32-0.16.1.module",
+        "group": "org.jetbrains.kotlinx",
+        "module": "atomicfu-watchosarm32",
+        "version": "0.16.1"
+      }
+    },
+    {
+      "name": "watchosArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "watchos_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../atomicfu-watchosarm64/0.16.1/atomicfu-watchosarm64-0.16.1.module",
+        "group": "org.jetbrains.kotlinx",
+        "module": "atomicfu-watchosarm64",
+        "version": "0.16.1"
+      }
+    },
+    {
+      "name": "watchosArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "watchos_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../atomicfu-watchosarm64/0.16.1/atomicfu-watchosarm64-0.16.1.module",
+        "group": "org.jetbrains.kotlinx",
+        "module": "atomicfu-watchosarm64",
+        "version": "0.16.1"
+      }
+    },
+    {
+      "name": "watchosX64ApiElements-published",
+      "attributes": {
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "watchos_x64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../atomicfu-watchosx64/0.16.1/atomicfu-watchosx64-0.16.1.module",
+        "group": "org.jetbrains.kotlinx",
+        "module": "atomicfu-watchosx64",
+        "version": "0.16.1"
+      }
+    },
+    {
+      "name": "watchosX64MetadataElements-published",
+      "attributes": {
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "watchos_x64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../atomicfu-watchosx64/0.16.1/atomicfu-watchosx64-0.16.1.module",
+        "group": "org.jetbrains.kotlinx",
+        "module": "atomicfu-watchosx64",
+        "version": "0.16.1"
+      }
+    },
+    {
+      "name": "watchosX86ApiElements-published",
+      "attributes": {
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "watchos_x86",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../atomicfu-watchosx86/0.16.1/atomicfu-watchosx86-0.16.1.module",
+        "group": "org.jetbrains.kotlinx",
+        "module": "atomicfu-watchosx86",
+        "version": "0.16.1"
+      }
+    },
+    {
+      "name": "watchosX86MetadataElements-published",
+      "attributes": {
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "watchos_x86",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../atomicfu-watchosx86/0.16.1/atomicfu-watchosx86-0.16.1.module",
+        "group": "org.jetbrains.kotlinx",
+        "module": "atomicfu-watchosx86",
+        "version": "0.16.1"
+      }
+    }
+  ]
+}

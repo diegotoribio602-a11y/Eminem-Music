@@ -1,0 +1,152 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "org.jetbrains.kotlinx",
+    "module": "kotlinx-coroutines-guava",
+    "version": "1.11.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.14.4"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-bom",
+          "version": {
+            "requires": "1.11.0"
+          },
+          "attributes": {
+            "org.gradle.category": "platform"
+          },
+          "endorseStrictVersions": true
+        },
+        {
+          "group": "com.google.guava",
+          "module": "guava",
+          "version": {
+            "requires": "32.0.0-jre"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.20"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "kotlinx-coroutines-guava-1.11.0.jar",
+          "url": "kotlinx-coroutines-guava-1.11.0.jar",
+          "size": 18340,
+          "sha512": "4898210e6ad90331b5291d07f0cec124ee13a831036a3ec3a8a6ab6ab03976bbbd37fa738c8452412e05d3d8c5d64ac75f390e9c7e1ea011902af9b85a220b1c",
+          "sha256": "82d3993130a494d6fab8b64705c8e10a61decd8af3d2e9274cfd8a3a5d80591f",
+          "sha1": "72e26fc01a716b2e534566ae5f5a4517d3dfd960",
+          "md5": "3cadf1284c0da146268fcff4706d9252"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-bom",
+          "version": {
+            "requires": "1.11.0"
+          },
+          "attributes": {
+            "org.gradle.category": "platform"
+          },
+          "endorseStrictVersions": true
+        },
+        {
+          "group": "com.google.guava",
+          "module": "guava",
+          "version": {
+            "requires": "32.0.0-jre"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.20"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "kotlinx-coroutines-guava-1.11.0.jar",
+          "url": "kotlinx-coroutines-guava-1.11.0.jar",
+          "size": 18340,
+          "sha512": "4898210e6ad90331b5291d07f0cec124ee13a831036a3ec3a8a6ab6ab03976bbbd37fa738c8452412e05d3d8c5d64ac75f390e9c7e1ea011902af9b85a220b1c",
+          "sha256": "82d3993130a494d6fab8b64705c8e10a61decd8af3d2e9274cfd8a3a5d80591f",
+          "sha1": "72e26fc01a716b2e534566ae5f5a4517d3dfd960",
+          "md5": "3cadf1284c0da146268fcff4706d9252"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "kotlinx-coroutines-guava-1.11.0-sources.jar",
+          "url": "kotlinx-coroutines-guava-1.11.0-sources.jar",
+          "size": 7795,
+          "sha512": "dd9218d83914fbb51a87b8b98b8bda85aee82d7b9ef275cac39d26ca641bc68f6d537805774b8a02b795c38b326660ab536e5082fb62d3f630efcc4634e1ecd7",
+          "sha256": "e97084015ee5c58e31b186a9f67ec2e9c8d6f9a7f859e4475cfe576a965e334b",
+          "sha1": "3b642d11ec4f82b584497669208e232c909c2151",
+          "md5": "0efa78633dd1be5cd56cea93fbb33794"
+        }
+      ]
+    }
+  ]
+}

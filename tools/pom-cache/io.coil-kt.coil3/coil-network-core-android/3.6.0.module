@@ -1,0 +1,123 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../coil-network-core/3.6.0/coil-network-core-3.6.0.module",
+    "group": "io.coil-kt.coil3",
+    "module": "coil-network-core",
+    "version": "3.6.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.7.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "androidApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "io.coil-kt.coil3",
+          "module": "coil-core",
+          "version": {
+            "requires": "3.6.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "coil-network-core.aar",
+          "url": "coil-network-core-android-3.6.0.aar",
+          "size": 71771,
+          "sha512": "96ee9d5f587040a303ae63934423d4129eb3184d8a44c1033733c238e3707e7248fda01f711ab1b0e043c4e985030322f57f90b2f3912ecbbeb109ce3633b884",
+          "sha256": "24828c8717197c4651df85e4d3d5cbe71876b9e61424c0ca3db6ede54ed33da1",
+          "sha1": "58e57a5f148076391bfca50c8b901e6109131152",
+          "md5": "26020fff9d1c674861d343d40fef7649"
+        }
+      ]
+    },
+    {
+      "name": "androidRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "io.coil-kt.coil3",
+          "module": "coil-core",
+          "version": {
+            "requires": "3.6.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.10"
+          }
+        },
+        {
+          "group": "androidx.core",
+          "module": "core-ktx",
+          "version": {
+            "requires": "1.16.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "coil-network-core.aar",
+          "url": "coil-network-core-android-3.6.0.aar",
+          "size": 71771,
+          "sha512": "96ee9d5f587040a303ae63934423d4129eb3184d8a44c1033733c238e3707e7248fda01f711ab1b0e043c4e985030322f57f90b2f3912ecbbeb109ce3633b884",
+          "sha256": "24828c8717197c4651df85e4d3d5cbe71876b9e61424c0ca3db6ede54ed33da1",
+          "sha1": "58e57a5f148076391bfca50c8b901e6109131152",
+          "md5": "26020fff9d1c674861d343d40fef7649"
+        }
+      ]
+    },
+    {
+      "name": "androidSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "files": [
+        {
+          "name": "coil-network-core-android-3.6.0-sources.jar",
+          "url": "coil-network-core-android-3.6.0-sources.jar",
+          "size": 14419,
+          "sha512": "b10e24b79e91d40e19934d4f344d6900b9556077017227c8e51f9b4d9e14895ea402ab49e2ff2eaa81946c2b9d5dbc66b878931f6049de1a546dbdf41e5cd749",
+          "sha256": "db0d2b45df7745757583164cf7932017e32e0c9872f68060cc35a662d7dc4e9e",
+          "sha1": "2de9a5688df9107c0b8eb0b353a23e3a3f4abc40",
+          "md5": "2307cdd32f9b299d755a67c83ac09673"
+        }
+      ]
+    }
+  ]
+}

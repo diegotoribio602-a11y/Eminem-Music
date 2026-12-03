@@ -1,0 +1,109 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../material-color-utilities/5.0.0/material-color-utilities-5.0.0.module",
+    "group": "com.materialkolor",
+    "module": "material-color-utilities",
+    "version": "5.0.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "androidApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "material-color-utilities.aar",
+          "url": "material-color-utilities-android-5.0.0.aar",
+          "size": 226131,
+          "sha512": "ff4da124bd98cacbf14f81b70620ec74a148bd532bc5524ef0419af99a3e632fae3cb1d783cc8fb8c7ac0d5810a716e027ed9312ea3f5ab5a3bc457bee39d130",
+          "sha256": "3805179b857d9f583d20e44f80eab51d584aac14a2347ac124e18844cec77a4f",
+          "sha1": "75d29723727116b2ef8c8a3e3a763a892557d1c4",
+          "md5": "73a3795120054ed0047e5b2e3a4213b2"
+        }
+      ]
+    },
+    {
+      "name": "androidRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.0"
+          }
+        },
+        {
+          "group": "dev.drewhamilton.poko",
+          "module": "poko-annotations",
+          "version": {
+            "requires": "0.23.1"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "material-color-utilities.aar",
+          "url": "material-color-utilities-android-5.0.0.aar",
+          "size": 226131,
+          "sha512": "ff4da124bd98cacbf14f81b70620ec74a148bd532bc5524ef0419af99a3e632fae3cb1d783cc8fb8c7ac0d5810a716e027ed9312ea3f5ab5a3bc457bee39d130",
+          "sha256": "3805179b857d9f583d20e44f80eab51d584aac14a2347ac124e18844cec77a4f",
+          "sha1": "75d29723727116b2ef8c8a3e3a763a892557d1c4",
+          "md5": "73a3795120054ed0047e5b2e3a4213b2"
+        }
+      ]
+    },
+    {
+      "name": "androidSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "files": [
+        {
+          "name": "material-color-utilities-android-sources.jar",
+          "url": "material-color-utilities-android-5.0.0-sources.jar",
+          "size": 96132,
+          "sha512": "c24a0cae212acf18d94a80480f1c8ef8a5edccb797a97556322283a88b238df35013c698ec48966306fa2753a67e4516b0e0ff5e78f634ecf3743beaaf617b79",
+          "sha256": "c06749aa620702c9fe419b2aa87d4ff2ad28cb6fa1fa5efa72a67f370ba60bb1",
+          "sha1": "b3547a682a118808858f3ecb91287a681efafd3d",
+          "md5": "23bff9918a5b150fc0dba467c5488488"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "formatVersion" : "1.1",
+  "component" : {
+    "url" : "../../innertubex/v0.5.2/innertubex-v0.5.2.module",
+    "group" : "com.github.MetrolistGroup",
+    "module" : "innertubex",
+    "version" : "v0.5.2",
+    "attributes" : {
+      "org.gradle.status" : "release"
+    }
+  },
+  "createdBy" : {
+    "gradle" : {
+      "version" : "9.7.1"
+    }
+  },
+  "variants" : [ {
+    "name" : "desktopApiElements-published",
+    "attributes" : {
+      "org.gradle.category" : "library",
+      "org.gradle.jvm.environment" : "standard-jvm",
+      "org.gradle.libraryelements" : "jar",
+      "org.gradle.usage" : "java-api",
+      "org.jetbrains.kotlin.platform.type" : "jvm"
+    },
+    "dependencies" : [ {
+      "group" : "io.ktor",
+      "module" : "ktor-client-core",
+      "version" : {
+        "requires" : "3.5.2"
+      }
+    }, {
+      "group" : "org.jetbrains.kotlinx",
+      "module" : "kotlinx-serialization-json",
+      "version" : {
+        "requires" : "1.11.0"
+      }
+    }, {
+      "group" : "org.jetbrains.kotlinx",
+      "module" : "kotlinx-coroutines-core",
+      "version" : {
+        "requires" : "1.11.0"
+      }
+    }, {
+      "group" : "org.jetbrains.kotlin",
+      "module" : "kotlin-stdlib",
+      "version" : {
+        "requires" : "2.4.10"
+      }
+    } ],
+    "files" : [ {
+      "name" : "innertubex-desktop-v0.5.2.jar",
+      "url" : "innertubex-desktop-v0.5.2.jar",
+      "size" : 1857888,
+      "sha512" : "55b546077515e028276b3fe3f6af9d43b6b242aedca8d877395e7705a40249b3cbda4136896c47210bd97bcb9f18ec7a3afabb662db4e36060aef22ce58bec70",
+      "sha256" : "47f19d6b71b99e56cfb23aff4fa04b9ccb16c6e23a9d8bf13dc1be3b72398f67",
+      "sha1" : "9ac44a1db1ad70c2166a900dacbba11ff6538085",
+      "md5" : "b931731b02e382d304ce300c53240be1"
+    } ]
+  }, {
+    "name" : "desktopRuntimeElements-published",
+    "attributes" : {
+      "org.gradle.category" : "library",
+      "org.gradle.jvm.environment" : "standard-jvm",
+      "org.gradle.libraryelements" : "jar",
+      "org.gradle.usage" : "java-runtime",
+      "org.jetbrains.kotlin.platform.type" : "jvm"
+    },
+    "dependencies" : [ {
+      "group" : "io.ktor",
+      "module" : "ktor-client-core",
+      "version" : {
+        "requires" : "3.5.2"
+      }
+    }, {
+      "group" : "org.jetbrains.kotlinx",
+      "module" : "kotlinx-serialization-json",
+      "version" : {
+        "requires" : "1.11.0"
+      }
+    }, {
+      "group" : "org.jetbrains.kotlinx",
+      "module" : "kotlinx-coroutines-core",
+      "version" : {
+        "requires" : "1.11.0"
+      }
+    }, {
+      "group" : "org.jetbrains.kotlin",
+      "module" : "kotlin-stdlib",
+      "version" : {
+        "requires" : "2.4.10"
+      }
+    }, {
+      "group" : "io.ktor",
+      "module" : "ktor-client-content-negotiation",
+      "version" : {
+        "requires" : "3.5.2"
+      }
+    }, {
+      "group" : "io.ktor",
+      "module" : "ktor-serialization-kotlinx-json",
+      "version" : {
+        "requires" : "3.5.2"
+      }
+    }, {
+      "group" : "io.github.dokar3",
+      "module" : "quickjs-kt",
+      "version" : {
+        "requires" : "1.0.14"
+      }
+    } ],
+    "files" : [ {
+      "name" : "innertubex-desktop-v0.5.2.jar",
+      "url" : "innertubex-desktop-v0.5.2.jar",
+      "size" : 1857888,
+      "sha512" : "55b546077515e028276b3fe3f6af9d43b6b242aedca8d877395e7705a40249b3cbda4136896c47210bd97bcb9f18ec7a3afabb662db4e36060aef22ce58bec70",
+      "sha256" : "47f19d6b71b99e56cfb23aff4fa04b9ccb16c6e23a9d8bf13dc1be3b72398f67",
+      "sha1" : "9ac44a1db1ad70c2166a900dacbba11ff6538085",
+      "md5" : "b931731b02e382d304ce300c53240be1"
+    } ]
+  }, {
+    "name" : "desktopSourcesElements-published",
+    "attributes" : {
+      "org.gradle.category" : "documentation",
+      "org.gradle.dependency.bundling" : "external",
+      "org.gradle.docstype" : "sources",
+      "org.gradle.jvm.environment" : "standard-jvm",
+      "org.gradle.libraryelements" : "jar",
+      "org.gradle.usage" : "java-runtime",
+      "org.jetbrains.kotlin.platform.type" : "jvm"
+    },
+    "files" : [ {
+      "name" : "innertubex-desktop-v0.5.2.jar",
+      "url" : "innertubex-desktop-v0.5.2.jar",
+      "size" : 139619,
+      "sha512" : "9edac21f17e153d0768aeb1218c1869f1776f04b8f82e8ed56f4b1d4774b096a8b2599bc6852bf83d7bb247437107805bd61d4b5ff0e33603dac8f646a9b4e20",
+      "sha256" : "6951afaad88828ee2d7b6e2286a05aff727c0a4ce6f14653986f72f033e42a28",
+      "sha1" : "be08443171ae60bd1430e508686b014df262a6a6",
+      "md5" : "39117c85c6f4fdad165da1fe3b03e445"
+    } ]
+  } ]
+}

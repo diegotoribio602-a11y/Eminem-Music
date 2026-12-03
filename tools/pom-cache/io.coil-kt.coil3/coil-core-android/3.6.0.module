@@ -1,0 +1,198 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../coil-core/3.6.0/coil-core-3.6.0.module",
+    "group": "io.coil-kt.coil3",
+    "module": "coil-core",
+    "version": "3.6.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.7.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "androidApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.lifecycle",
+          "module": "lifecycle-runtime",
+          "version": {
+            "requires": "2.9.4"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.10.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib"
+        },
+        {
+          "group": "com.squareup.okio",
+          "module": "okio",
+          "version": {
+            "requires": "3.18.1"
+          }
+        }
+      ],
+      "dependencyConstraints": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "coil-core.aar",
+          "url": "coil-core-android-3.6.0.aar",
+          "size": 478320,
+          "sha512": "d787bbe60ced8c0bad3afb83eb5b8dc4291f2b32eb6eeae946f8730eb6e27d1a6e28e256027dd42a1427f1529c9a605780f30e17e3737a2b83ffc74b75bacd9d",
+          "sha256": "5a0842d5a3f61026f43e98eca8425672b20765ae7b635077a8cac08bf362576e",
+          "sha1": "3a0039d16a8d0d86e55c087a278a2a90768b6710",
+          "md5": "9938793c5482f1c12eb66ba0f2ea54ca"
+        }
+      ]
+    },
+    {
+      "name": "androidRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.lifecycle",
+          "module": "lifecycle-runtime",
+          "version": {
+            "requires": "2.9.4"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.10.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib"
+        },
+        {
+          "group": "com.squareup.okio",
+          "module": "okio",
+          "version": {
+            "requires": "3.18.1"
+          }
+        },
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.10.0"
+          }
+        },
+        {
+          "group": "androidx.appcompat",
+          "module": "appcompat-resources",
+          "version": {
+            "requires": "1.7.1"
+          }
+        },
+        {
+          "group": "androidx.core",
+          "module": "core-ktx",
+          "version": {
+            "requires": "1.16.0"
+          }
+        },
+        {
+          "group": "androidx.exifinterface",
+          "module": "exifinterface",
+          "version": {
+            "requires": "1.4.2"
+          }
+        },
+        {
+          "group": "androidx.profileinstaller",
+          "module": "profileinstaller",
+          "version": {
+            "requires": "1.4.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-android",
+          "version": {
+            "requires": "1.10.2"
+          }
+        }
+      ],
+      "dependencyConstraints": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "coil-core.aar",
+          "url": "coil-core-android-3.6.0.aar",
+          "size": 478320,
+          "sha512": "d787bbe60ced8c0bad3afb83eb5b8dc4291f2b32eb6eeae946f8730eb6e27d1a6e28e256027dd42a1427f1529c9a605780f30e17e3737a2b83ffc74b75bacd9d",
+          "sha256": "5a0842d5a3f61026f43e98eca8425672b20765ae7b635077a8cac08bf362576e",
+          "sha1": "3a0039d16a8d0d86e55c087a278a2a90768b6710",
+          "md5": "9938793c5482f1c12eb66ba0f2ea54ca"
+        }
+      ]
+    },
+    {
+      "name": "androidSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "files": [
+        {
+          "name": "coil-core-android-3.6.0-sources.jar",
+          "url": "coil-core-android-3.6.0-sources.jar",
+          "size": 135520,
+          "sha512": "1dd964dac41b5dde497a7dbceb24cef0bfd8c870d6dba039214bb0ce78b88ad7c5ea34f6d97bc2bbcf1c1b32d361dc60e5f6e1ec4f5b35684b6bd06e8ae856fa",
+          "sha256": "06e9c9fa5dd76221ad3bbc936c6681288185bfeae012ff84cc5600658d213e2c",
+          "sha1": "df721c17fdb17a17024d2d3fb66ce7a374656014",
+          "md5": "58676567e5245011f012dc86a1da3583"
+        }
+      ]
+    }
+  ]
+}

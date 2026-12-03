@@ -1,0 +1,446 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.valentinilk.shimmer",
+    "module": "compose-shimmer",
+    "version": "1.5.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.14.4"
+    }
+  },
+  "variants": [
+    {
+      "name": "metadataApiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.platform.type": "common"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.compose.foundation",
+          "module": "foundation",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.3.20"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "shimmer-metadata.jar",
+          "url": "compose-shimmer-1.5.0.jar",
+          "size": 9587,
+          "sha512": "17a398aee1069f5c859fb3abcf9f33ac9b8fd9ea5757fb76f81d8112972d07f4c39325a194e38661900d682f2d03bae8dd432f526e10572a1cd479ffa306c44e",
+          "sha256": "0d17b4d54364dcc65a1bc7d775d156ec834053d93204a3e77a2cd558c983ad4d",
+          "sha1": "3cbea1bf6beb40034be230290b8dcd2ef8dfa0bd",
+          "md5": "469a476d8d25c385d78345dcff736e83"
+        }
+      ]
+    },
+    {
+      "name": "metadataSourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.platform.type": "common"
+      },
+      "files": [
+        {
+          "name": "shimmer-kotlin-sources.jar",
+          "url": "compose-shimmer-1.5.0-sources.jar",
+          "size": 9271,
+          "sha512": "e93c3c1d143ebc365867688ce6bef186b1a3c23bd1296f5ce9883b8b62b904379b1de805b0aa6f914bd4ca825142a114f2b933973e3d908d3f07c27e204324b1",
+          "sha256": "b636a2e9063809111a3393fe795f8d908cd19668354c2d73b8fc690c37c66de8",
+          "sha1": "3f37be94f942be7cbe8a40afe2764bba15756f8e",
+          "md5": "fe623a50a7cc92d136215db7a55064b2"
+        }
+      ]
+    },
+    {
+      "name": "releaseApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "available-at": {
+        "url": "../../compose-shimmer-android/1.5.0/compose-shimmer-android-1.5.0.module",
+        "group": "com.valentinilk.shimmer",
+        "module": "compose-shimmer-android",
+        "version": "1.5.0"
+      }
+    },
+    {
+      "name": "releaseRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "available-at": {
+        "url": "../../compose-shimmer-android/1.5.0/compose-shimmer-android-1.5.0.module",
+        "group": "com.valentinilk.shimmer",
+        "module": "compose-shimmer-android",
+        "version": "1.5.0"
+      }
+    },
+    {
+      "name": "releaseSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "available-at": {
+        "url": "../../compose-shimmer-android/1.5.0/compose-shimmer-android-1.5.0.module",
+        "group": "com.valentinilk.shimmer",
+        "module": "compose-shimmer-android",
+        "version": "1.5.0"
+      }
+    },
+    {
+      "name": "iosArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../compose-shimmer-iosarm64/1.5.0/compose-shimmer-iosarm64-1.5.0.module",
+        "group": "com.valentinilk.shimmer",
+        "module": "compose-shimmer-iosarm64",
+        "version": "1.5.0"
+      }
+    },
+    {
+      "name": "iosArm64SourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../compose-shimmer-iosarm64/1.5.0/compose-shimmer-iosarm64-1.5.0.module",
+        "group": "com.valentinilk.shimmer",
+        "module": "compose-shimmer-iosarm64",
+        "version": "1.5.0"
+      }
+    },
+    {
+      "name": "iosArm64ResourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.libraryelements": "kotlin-multiplatformresources",
+        "org.gradle.usage": "kotlin-multiplatformresources",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../compose-shimmer-iosarm64/1.5.0/compose-shimmer-iosarm64-1.5.0.module",
+        "group": "com.valentinilk.shimmer",
+        "module": "compose-shimmer-iosarm64",
+        "version": "1.5.0"
+      }
+    },
+    {
+      "name": "iosArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../compose-shimmer-iosarm64/1.5.0/compose-shimmer-iosarm64-1.5.0.module",
+        "group": "com.valentinilk.shimmer",
+        "module": "compose-shimmer-iosarm64",
+        "version": "1.5.0"
+      }
+    },
+    {
+      "name": "iosSimulatorArm64ApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../compose-shimmer-iossimulatorarm64/1.5.0/compose-shimmer-iossimulatorarm64-1.5.0.module",
+        "group": "com.valentinilk.shimmer",
+        "module": "compose-shimmer-iossimulatorarm64",
+        "version": "1.5.0"
+      }
+    },
+    {
+      "name": "iosSimulatorArm64SourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../compose-shimmer-iossimulatorarm64/1.5.0/compose-shimmer-iossimulatorarm64-1.5.0.module",
+        "group": "com.valentinilk.shimmer",
+        "module": "compose-shimmer-iossimulatorarm64",
+        "version": "1.5.0"
+      }
+    },
+    {
+      "name": "iosSimulatorArm64ResourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.libraryelements": "kotlin-multiplatformresources",
+        "org.gradle.usage": "kotlin-multiplatformresources",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../compose-shimmer-iossimulatorarm64/1.5.0/compose-shimmer-iossimulatorarm64-1.5.0.module",
+        "group": "com.valentinilk.shimmer",
+        "module": "compose-shimmer-iossimulatorarm64",
+        "version": "1.5.0"
+      }
+    },
+    {
+      "name": "iosSimulatorArm64MetadataElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../compose-shimmer-iossimulatorarm64/1.5.0/compose-shimmer-iossimulatorarm64-1.5.0.module",
+        "group": "com.valentinilk.shimmer",
+        "module": "compose-shimmer-iossimulatorarm64",
+        "version": "1.5.0"
+      }
+    },
+    {
+      "name": "jsApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "available-at": {
+        "url": "../../compose-shimmer-js/1.5.0/compose-shimmer-js-1.5.0.module",
+        "group": "com.valentinilk.shimmer",
+        "module": "compose-shimmer-js",
+        "version": "1.5.0"
+      }
+    },
+    {
+      "name": "jsRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "available-at": {
+        "url": "../../compose-shimmer-js/1.5.0/compose-shimmer-js-1.5.0.module",
+        "group": "com.valentinilk.shimmer",
+        "module": "compose-shimmer-js",
+        "version": "1.5.0"
+      }
+    },
+    {
+      "name": "jsSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "available-at": {
+        "url": "../../compose-shimmer-js/1.5.0/compose-shimmer-js-1.5.0.module",
+        "group": "com.valentinilk.shimmer",
+        "module": "compose-shimmer-js",
+        "version": "1.5.0"
+      }
+    },
+    {
+      "name": "jsResourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.libraryelements": "kotlin-multiplatformresourcesjs",
+        "org.gradle.usage": "kotlin-multiplatformresourcesjs",
+        "org.jetbrains.kotlin.js.compiler": "ir",
+        "org.jetbrains.kotlin.platform.type": "js"
+      },
+      "available-at": {
+        "url": "../../compose-shimmer-js/1.5.0/compose-shimmer-js-1.5.0.module",
+        "group": "com.valentinilk.shimmer",
+        "module": "compose-shimmer-js",
+        "version": "1.5.0"
+      }
+    },
+    {
+      "name": "jvmApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "available-at": {
+        "url": "../../compose-shimmer-jvm/1.5.0/compose-shimmer-jvm-1.5.0.module",
+        "group": "com.valentinilk.shimmer",
+        "module": "compose-shimmer-jvm",
+        "version": "1.5.0"
+      }
+    },
+    {
+      "name": "jvmRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "available-at": {
+        "url": "../../compose-shimmer-jvm/1.5.0/compose-shimmer-jvm-1.5.0.module",
+        "group": "com.valentinilk.shimmer",
+        "module": "compose-shimmer-jvm",
+        "version": "1.5.0"
+      }
+    },
+    {
+      "name": "jvmSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "available-at": {
+        "url": "../../compose-shimmer-jvm/1.5.0/compose-shimmer-jvm-1.5.0.module",
+        "group": "com.valentinilk.shimmer",
+        "module": "compose-shimmer-jvm",
+        "version": "1.5.0"
+      }
+    },
+    {
+      "name": "wasmJsApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.platform.type": "wasm",
+        "org.jetbrains.kotlin.wasm.target": "js"
+      },
+      "available-at": {
+        "url": "../../compose-shimmer-wasm-js/1.5.0/compose-shimmer-wasm-js-1.5.0.module",
+        "group": "com.valentinilk.shimmer",
+        "module": "compose-shimmer-wasm-js",
+        "version": "1.5.0"
+      }
+    },
+    {
+      "name": "wasmJsRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.platform.type": "wasm",
+        "org.jetbrains.kotlin.wasm.target": "js"
+      },
+      "available-at": {
+        "url": "../../compose-shimmer-wasm-js/1.5.0/compose-shimmer-wasm-js-1.5.0.module",
+        "group": "com.valentinilk.shimmer",
+        "module": "compose-shimmer-wasm-js",
+        "version": "1.5.0"
+      }
+    },
+    {
+      "name": "wasmJsSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.platform.type": "wasm",
+        "org.jetbrains.kotlin.wasm.target": "js"
+      },
+      "available-at": {
+        "url": "../../compose-shimmer-wasm-js/1.5.0/compose-shimmer-wasm-js-1.5.0.module",
+        "group": "com.valentinilk.shimmer",
+        "module": "compose-shimmer-wasm-js",
+        "version": "1.5.0"
+      }
+    },
+    {
+      "name": "wasmJsResourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.libraryelements": "kotlin-multiplatformresourcesjs",
+        "org.gradle.usage": "kotlin-multiplatformresourcesjs",
+        "org.jetbrains.kotlin.platform.type": "wasm",
+        "org.jetbrains.kotlin.wasm.target": "js"
+      },
+      "available-at": {
+        "url": "../../compose-shimmer-wasm-js/1.5.0/compose-shimmer-wasm-js-1.5.0.module",
+        "group": "com.valentinilk.shimmer",
+        "module": "compose-shimmer-wasm-js",
+        "version": "1.5.0"
+      }
+    }
+  ]
+}

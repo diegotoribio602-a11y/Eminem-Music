@@ -1,0 +1,82 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.google.devtools.ksp",
+    "module": "symbol-processing-api",
+    "version": "2.3.7",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.1.0"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.3.20"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "symbol-processing-api-2.3.7.jar",
+          "url": "symbol-processing-api-2.3.7.jar",
+          "size": 101721,
+          "sha512": "5e634cdee9ecb4da3cfb68c0c08a7b8ca573784849bf38891140e4acc54a3d8a6e16e5b2e78466ad0a73c002d5564678237b8b4d77937a6953adb45d444078c7",
+          "sha256": "bc5c7eca84d8142504f28bb1892bb4d1979feffcdbd6061924ef895510480a02",
+          "sha1": "fe85558dfc47f224df42c9e19eb895d5f55c8f20",
+          "md5": "65aa6c21b849d6d017d2ab879eeb0d77"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.3.20"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "symbol-processing-api-2.3.7.jar",
+          "url": "symbol-processing-api-2.3.7.jar",
+          "size": 101721,
+          "sha512": "5e634cdee9ecb4da3cfb68c0c08a7b8ca573784849bf38891140e4acc54a3d8a6e16e5b2e78466ad0a73c002d5564678237b8b4d77937a6953adb45d444078c7",
+          "sha256": "bc5c7eca84d8142504f28bb1892bb4d1979feffcdbd6061924ef895510480a02",
+          "sha1": "fe85558dfc47f224df42c9e19eb895d5f55c8f20",
+          "md5": "65aa6c21b849d6d017d2ab879eeb0d77"
+        }
+      ]
+    }
+  ]
+}
