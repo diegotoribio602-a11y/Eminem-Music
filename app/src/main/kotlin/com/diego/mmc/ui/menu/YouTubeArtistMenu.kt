@@ -37,6 +37,9 @@ import com.diego.mmc.LocalPlayerConnection
 import com.diego.mmc.R
 import com.diego.mmc.db.entities.SpeedDialItem
 import com.diego.mmc.db.entities.ArtistEntity
+import com.diego.mmc.constants.Eminem
+import com.diego.mmc.extensions.toMediaItem
+import com.diego.mmc.playback.queues.EminemRadio
 import com.diego.mmc.playback.queues.YouTubeQueue
 import com.diego.mmc.ui.component.Material3MenuGroup
 import com.diego.mmc.ui.component.Material3MenuItemData
@@ -99,9 +102,27 @@ fun YouTubeArtistMenu(
                                             tint = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
                                     },
-                                    text = stringResource(R.string.start_radio),
+                                    text = stringResource(
+                                        if (artist.id == Eminem.BROWSE_ID) R.string.eminem_radio
+                                        else R.string.start_radio,
+                                    ),
                                     onClick = {
-                                        playerConnection.playQueue(YouTubeQueue(watchEndpoint))
+                                        if (artist.id == Eminem.BROWSE_ID) {
+                                            // Eminem Music (§5.4): radio SOLO de Eminem.
+                                            playerConnection.playQueue(
+                                                EminemRadio(
+                                                    fallbackSongs = {
+                                                        database
+                                                            .songsByCreateDateAsc(
+                                                                limit = 500,
+                                                                offset = 0,
+                                                            ).map { it.toMediaItem() }
+                                                    },
+                                                ),
+                                            )
+                                        } else {
+                                            playerConnection.playQueue(YouTubeQueue(watchEndpoint))
+                                        }
                                         onDismiss()
                                     }
                                 )

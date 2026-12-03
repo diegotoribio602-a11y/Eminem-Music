@@ -19,6 +19,7 @@ import com.diego.mmc.innertube.models.YTItem
 import com.diego.mmc.innertube.models.filterExplicit
 import com.diego.mmc.innertube.models.filterVideoSongs
 import com.diego.mmc.innertube.models.filterYoutubeShorts
+import com.diego.mmc.constants.filterEminem
 import com.diego.mmc.innertube.pages.SearchSummaryPage
 import com.diego.mmc.constants.HideExplicitKey
 import com.diego.mmc.constants.HideVideoSongsKey
@@ -99,7 +100,13 @@ constructor(
                             offset = nextOffset
                             resolvedSummary
                         }
-                    val resolvedPage = page.copy(summaries = resolvedSummaries)
+                    // Eminem Music (§5.3): la búsqueda en línea solo muestra
+                    // Eminem; las secciones que quedan vacías se eliminan.
+                    val eminemSummaries =
+                        resolvedSummaries.map { summary ->
+                            summary.copy(items = summary.items.filterEminem())
+                        }.filter { it.items.isNotEmpty() }
+                    val resolvedPage = page.copy(summaries = eminemSummaries)
                     val hideExplicit = context.dataStore.get(HideExplicitKey, false)
                     val hideVideoSongs = context.dataStore.get(HideVideoSongsKey, false)
                     val hideYoutubeShorts = context.dataStore.get(HideYoutubeShortsKey, false)
@@ -149,6 +156,7 @@ constructor(
                                     ItemsPage(
                                         resolvedItems
                                             .distinctBy { it.id }
+                                            .filterEminem()
                                             .filterExplicit(hideExplicit)
                                             .filterVideoSongs(hideVideoSongs)
                                             .filterYoutubeShorts(hideYoutubeShorts),
@@ -176,6 +184,7 @@ constructor(
             val hideVideoSongs = context.dataStore.get(HideVideoSongsKey, false)
             val hideYoutubeShorts = context.dataStore.get(HideYoutubeShortsKey, false)
             val newItems = resolvedItems
+                .filterEminem()
                 .filterExplicit(hideExplicit)
                 .filterVideoSongs(hideVideoSongs)
                 .filterYoutubeShorts(hideYoutubeShorts)

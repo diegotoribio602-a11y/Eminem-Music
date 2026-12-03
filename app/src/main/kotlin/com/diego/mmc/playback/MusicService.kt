@@ -155,6 +155,7 @@ import com.diego.mmc.constants.EnableLastFMScrobblingKey
 import com.diego.mmc.constants.EnableSongCacheKey
 import com.diego.mmc.constants.HideExplicitKey
 import com.diego.mmc.constants.HideVideoSongsKey
+import com.diego.mmc.constants.filterEminem
 import com.diego.mmc.constants.HistoryDuration
 import com.diego.mmc.constants.LastFMUseNowPlaying
 import com.diego.mmc.constants.MediaSessionConstants
@@ -219,6 +220,7 @@ import com.diego.mmc.eq.audio.AudioEffectsProcessor
 import com.diego.mmc.playback.audio.BpmAudioProcessor
 import com.diego.mmc.playback.audio.SilenceDetectorAudioProcessor
 import com.diego.mmc.playback.queues.EmptyQueue
+import com.diego.mmc.playback.queues.EminemRadio
 import com.diego.mmc.playback.queues.ListQueue
 import com.diego.mmc.playback.queues.Queue
 import com.diego.mmc.playback.queues.YouTubeQueue
@@ -2109,13 +2111,14 @@ class MusicService :
         val currentMediaId = currentMediaMetadata.id
 
         scope.launch(SilentHandler) {
-            // Use simple videoId to let YouTube personalize recommendations
+            // Eminem Music (§5.4): la radio continua es SOLO de Eminem, no la
+            // radio de YouTube que mezcla artistas parecidos. Sin red, respaldo
+            // con la biblioteca local descargada.
             val radioQueue =
-                YouTubeQueue(
-                    endpoint =
-                        WatchEndpoint(
-                            videoId = currentMediaId,
-                        ),
+                EminemRadio(
+                    fallbackSongs = {
+                        database.songsByCreateDateAsc(limit = 500, offset = 0).map { it.toMediaItem() }
+                    },
                 )
 
             try {
@@ -2165,6 +2168,7 @@ class MusicService :
                         relatedPage?.songs?.let { songs ->
                             val radioItems =
                                 songs
+                                    .filterEminem()
                                     .filter { it.id != currentMediaId }
                                     .map { it.toMediaItem() }
                                     .filterExplicit(cachedHideExplicit)
@@ -2205,13 +2209,13 @@ class MusicService :
                                 .next(WatchEndpoint(playlistId = firstResult.endpoint.playlistId))
                                 .onSuccess { secondResult ->
                                     automixItems.value =
-                                        secondResult.items.map { song ->
+                                        secondResult.items.filterEminem().map { song ->
                                             song.toMediaItem()
                                         }
                                 }.onFailure {
                                     if (firstResult.items.isNotEmpty()) {
                                         automixItems.value =
-                                            firstResult.items.map { song ->
+                                            firstResult.items.filterEminem().map { song ->
                                                 song.toMediaItem()
                                             }
                                     }
@@ -2228,6 +2232,7 @@ class MusicService :
                                     ).onSuccess { radioResult ->
                                         val filteredItems =
                                             radioResult.items
+                                                .filterEminem()
                                                 .filter { it.id != currentSong.id }
                                                 .map { it.toMediaItem() }
                                         if (filteredItems.isNotEmpty()) {
@@ -2242,6 +2247,7 @@ class MusicService :
                                                 YouTube.related(relatedEndpoint).onSuccess { relatedPage ->
                                                     val relatedItems =
                                                         relatedPage.songs
+                                                            .filterEminem()
                                                             .filter { it.id != currentSong.id }
                                                             .map { it.toMediaItem() }
                                                     if (relatedItems.isNotEmpty()) {

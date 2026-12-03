@@ -6,6 +6,7 @@
 package com.diego.mmc.playback.queues
 
 import androidx.media3.common.MediaItem
+import com.diego.mmc.constants.filterEminem
 import com.diego.mmc.innertube.YouTube
 import com.diego.mmc.innertube.models.SongItem
 import com.diego.mmc.extensions.toMediaItem
@@ -30,7 +31,8 @@ class YouTubePlaylistQueue(
             if (initialSongs.isNotEmpty()) {
                 Queue.Status(
                     title = playlistTitle,
-                    items = initialSongs.map { it.toMediaItem() },
+                    // Eminem Music: solo Eminem, también dentro de listas.
+                    items = initialSongs.filterEminem().map { it.toMediaItem() },
                     mediaItemIndex = startIndex,
                 )
             } else {
@@ -38,7 +40,7 @@ class YouTubePlaylistQueue(
                 continuation = playlistPage.songsContinuation
                 Queue.Status(
                     title = playlistPage.playlist.title,
-                    items = playlistPage.songs.map { it.toMediaItem() },
+                    items = playlistPage.songs.filterEminem().map { it.toMediaItem() },
                     mediaItemIndex = startIndex,
                 )
             }
@@ -57,7 +59,7 @@ class YouTubePlaylistQueue(
                     val continuationPage = YouTube.playlistContinuation(currentContinuation).getOrThrow()
                     continuation = continuationPage.continuation
                     retryCount = 0
-                    return@withContext continuationPage.songs.map { it.toMediaItem() }
+                    return@withContext continuationPage.songs.filterEminem().map { it.toMediaItem() }
                 } catch (e: Exception) {
                     lastException = e
                     retryCount++

@@ -13,6 +13,14 @@
  */
 package com.diego.mmc.constants
 
+import com.diego.mmc.innertube.models.AlbumItem
+import com.diego.mmc.innertube.models.ArtistItem
+import com.diego.mmc.innertube.models.EpisodeItem
+import com.diego.mmc.innertube.models.PlaylistItem
+import com.diego.mmc.innertube.models.PodcastItem
+import com.diego.mmc.innertube.models.SongItem
+import com.diego.mmc.innertube.models.YTItem
+
 object Eminem {
     /** BrowseId del artista en YouTube Music (canal "Eminem - Topic"). */
     const val BROWSE_ID = "UCedvOgsKFzcK3hA5taf3KoQ"
@@ -47,4 +55,30 @@ object Eminem {
         if (browseId != null && browseId == BROWSE_ID) return true
         return name != null && name.trim().equals(NAME, ignoreCase = true)
     }
+
+    /**
+     * ¿Pertenece este ítem de YouTube Music a Eminem? (§5.3)
+     *
+     * - Canción/álbum: Eminem entre sus artistas (por browseId o nombre exacto).
+     * - Lista: su autor es Eminem.
+     * - Artista: es el propio Eminem.
+     * - Podcast/episodio: su autor es Eminem.
+     *
+     * Las colaboraciones cuentan si Eminem es artista principal o invitado
+     * (decisión por defecto del diseño §9.1). Si no se puede verificar el
+     * artista (lista nula), el ítem se descarta: ante la duda, fuera.
+     */
+    fun isEminemItem(item: YTItem): Boolean {
+        return when (item) {
+            is SongItem -> item.artists.any { isEminemArtist(it.id, it.name) }
+            is AlbumItem -> item.artists?.any { isEminemArtist(it.id, it.name) } == true
+            is PlaylistItem -> item.author?.let { isEminemArtist(it.id, it.name) } == true
+            is ArtistItem -> isEminemArtist(item.id, item.title)
+            is PodcastItem -> item.author?.let { isEminemArtist(it.id, it.name) } == true
+            is EpisodeItem -> item.author?.let { isEminemArtist(it.id, it.name) } == true
+        }
+    }
 }
+
+/** Quedarse solo con los ítems de Eminem de una lista de resultados (§5.3). */
+fun <T : YTItem> List<T>.filterEminem(): List<T> = filter { Eminem.isEminemItem(it) }

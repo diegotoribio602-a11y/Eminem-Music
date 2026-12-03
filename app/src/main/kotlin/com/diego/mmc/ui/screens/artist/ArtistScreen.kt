@@ -103,6 +103,7 @@ import com.diego.mmc.constants.ShowArtistSubscriberCountKey
 import com.diego.mmc.constants.ShowMonthlyListenersKey
 import com.diego.mmc.extensions.toMediaItem
 import com.diego.mmc.models.toMediaMetadata
+import com.diego.mmc.playback.queues.EminemRadio
 import com.diego.mmc.playback.queues.ListQueue
 import com.diego.mmc.playback.queues.YouTubeQueue
 import com.diego.mmc.ui.component.AlbumGridItem
@@ -405,7 +406,25 @@ fun ArtistScreen(
                                             artistPage?.artist?.radioEndpoint?.let { radioEndpoint ->
                                                 OutlinedButton(
                                                     onClick = {
-                                                        playerConnection.playQueue(YouTubeQueue(radioEndpoint))
+                                                        if (artistPage?.artist?.id == Eminem.BROWSE_ID) {
+                                                            // Eminem Music (§5.4): radio SOLO de
+                                                            // Eminem, no la radio de YouTube que
+                                                            // mezcla artistas parecidos. Sin red,
+                                                            // respaldo con la biblioteca local.
+                                                            playerConnection.playQueue(
+                                                                EminemRadio(
+                                                                    fallbackSongs = {
+                                                                        database
+                                                                            .songsByCreateDateAsc(
+                                                                                limit = 500,
+                                                                                offset = 0,
+                                                                            ).map { it.toMediaItem() }
+                                                                    },
+                                                                ),
+                                                            )
+                                                        } else {
+                                                            playerConnection.playQueue(YouTubeQueue(radioEndpoint))
+                                                        }
                                                     },
                                                     shape = RoundedCornerShape(50),
                                                     modifier = Modifier.height(40.dp),
@@ -417,7 +436,10 @@ fun ArtistScreen(
                                                     )
                                                     Spacer(modifier = Modifier.width(8.dp))
                                                     Text(
-                                                        text = stringResource(R.string.radio),
+                                                        text = stringResource(
+                                                            if (artistPage?.artist?.id == Eminem.BROWSE_ID) R.string.eminem_radio
+                                                            else R.string.radio,
+                                                        ),
                                                         fontSize = 14.sp,
                                                     )
                                                 }

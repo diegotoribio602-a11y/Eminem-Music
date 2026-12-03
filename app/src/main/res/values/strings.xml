@@ -83,6 +83,8 @@
     <!-- Button -->
     <string name="retry">Retry</string>
     <string name="radio">Radio</string>
+    <!-- Eminem Music (§5.4): botón de la radio solo de Eminem -->
+    <string name="eminem_radio">Radio de Eminem</string>
     <string name="shuffle">Shuffle</string>
     <string name="reset">Reset</string>
 

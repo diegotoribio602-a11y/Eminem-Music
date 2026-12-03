@@ -6,6 +6,7 @@
 package com.diego.mmc.playback.queues
 
 import androidx.media3.common.MediaItem
+import com.diego.mmc.constants.filterEminem
 import com.diego.mmc.innertube.YouTube
 import com.diego.mmc.innertube.models.WatchEndpoint
 import com.diego.mmc.extensions.toMediaItem
@@ -32,7 +33,8 @@ class YouTubeAlbumRadio(
         albumSongCount = albumSongs.size
         Queue.Status(
             title = albumSongs.first().album?.name.orEmpty(),
-            items = albumSongs.map { it.toMediaItem() },
+            // Eminem Music: solo Eminem, también dentro de un álbum.
+            items = albumSongs.filterEminem().map { it.toMediaItem() },
             mediaItemIndex = 0
         )
     }
@@ -44,9 +46,10 @@ class YouTubeAlbumRadio(
         continuation = nextResult.continuation
         if (!firstTimeLoaded) {
             firstTimeLoaded = true
-            nextResult.items.subList(albumSongCount, nextResult.items.size).map { it.toMediaItem() }
+            // Eminem Music: solo Eminem, también en la continuación.
+            nextResult.items.subList(albumSongCount, nextResult.items.size).filterEminem().map { it.toMediaItem() }
         } else {
-            nextResult.items.map { it.toMediaItem() }
+            nextResult.items.filterEminem().map { it.toMediaItem() }
         }
     }
 }

@@ -6,6 +6,7 @@
 package com.diego.mmc.playback.queues
 
 import androidx.media3.common.MediaItem
+import com.diego.mmc.constants.filterEminem
 import com.diego.mmc.innertube.YouTube
 import com.diego.mmc.innertube.models.WatchEndpoint
 import com.diego.mmc.extensions.toMediaItem
@@ -62,7 +63,9 @@ class YouTubeQueue(
                     retryCount = 0
                     return@withContext Queue.Status(
                         title = nextResult.title,
-                        items = items.map { it.toMediaItem() },
+                        // Eminem Music: cualquier cola de YouTube solo
+                        // reproduce Eminem (radio, listas, enlaces).
+                        items = items.filterEminem().map { it.toMediaItem() },
                         mediaItemIndex = nextResult.currentIndex ?: 0,
                     )
                 } catch (e: Exception) {
@@ -93,7 +96,7 @@ class YouTubeQueue(
                     endpoint = nextResult.endpoint
                     continuation = nextResult.continuation
                     retryCount = 0
-                    return@withContext nextResult.items.map { it.toMediaItem() }
+                    return@withContext nextResult.items.filterEminem().map { it.toMediaItem() }
                 } catch (e: Exception) {
                     lastException = e
                     retryCount++

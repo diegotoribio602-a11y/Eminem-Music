@@ -18,8 +18,10 @@ import com.diego.mmc.innertube.models.YTItem
 import com.diego.mmc.innertube.models.filterExplicit
 import com.diego.mmc.innertube.models.filterVideoSongs
 import com.diego.mmc.innertube.utils.YouTubeUrlParser
+import com.diego.mmc.constants.Eminem
 import com.diego.mmc.constants.HideExplicitKey
 import com.diego.mmc.constants.HideVideoSongsKey
+import com.diego.mmc.constants.filterEminem
 import com.diego.mmc.db.MusicDatabase
 import com.diego.mmc.db.entities.SearchHistory
 import com.diego.mmc.utils.dataStore
@@ -61,7 +63,10 @@ class OnlineSearchSuggestionViewModel
                             val parsedUrl = YouTubeUrlParser.parse(query)
                             if (parsedUrl != null) {
                                 // Fetch content from YouTube URL
+                                // Eminem Music (§5.3): un enlace pegado de otro
+                                // artista no se muestra.
                                 val parsedItem = fetchParsedUrlItem(parsedUrl)
+                                    ?.takeIf { Eminem.isEminemItem(it) }
                                 database
                                     .searchHistory(query)
                                     .map { it.take(3) }
@@ -85,16 +90,24 @@ class OnlineSearchSuggestionViewModel
                                     .map { history ->
                                         SearchSuggestionViewState(
                                             history = history,
+                                            // Eminem Music (§5.3): las sugerencias
+                                            // de texto solo nombran a Eminem; las
+                                            // de otros artistas no se ofrecen.
                                             suggestions =
                                                 result
                                                     ?.queries
                                                     ?.filter { suggestionQuery ->
-                                                        history.none { it.query == suggestionQuery }
+                                                        suggestionQuery.contains(
+                                                            Eminem.NAME,
+                                                            ignoreCase = true,
+                                                        ) &&
+                                                            history.none { it.query == suggestionQuery }
                                                     }.orEmpty(),
                                             items =
                                                 result
                                                     ?.recommendedItems
                                                     ?.distinctBy { it.id }
+                                                    ?.filterEminem()
                                                     ?.filterExplicit(hideExplicit)
                                                     ?.filterVideoSongs(hideVideoSongs)
                                                     .orEmpty(),
