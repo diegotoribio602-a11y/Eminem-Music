@@ -72,6 +72,13 @@ object InnerTubeXPlayer {
                     allowHls = false,
                     allowSabr = false,
                     allowBoundedRange = allowBoundedRange,
+                    // Parche temporal 1.1.3 (diagnóstico): permitir el transporte
+                    // progresivo (cliente IOS_PRODUCER, itag 18, 360p + AAC de baja
+                    // calidad, sin token ni cuenta). Es el último respaldo del
+                    // extractor: si lo directo no entrega audio, esto suena. La
+                    // solución definitiva es el reproductor SABR (ver
+                    // INVESTIGACION-SABR-2026-12-03.md §4).
+                    allowProgressive = true,
                 )
             val excludedClients = failedStreamClients(videoId)
             val stream =
