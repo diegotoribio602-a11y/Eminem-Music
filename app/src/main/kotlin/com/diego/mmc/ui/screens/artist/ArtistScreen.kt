@@ -5,9 +5,12 @@
 
 package com.diego.mmc.ui.screens.artist
 
+import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import android.widget.Toast
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -93,6 +96,7 @@ import com.diego.mmc.LocalPlayerAwareWindowInsets
 import com.diego.mmc.LocalPlayerConnection
 import com.diego.mmc.R
 import com.diego.mmc.constants.AppBarHeight
+import com.diego.mmc.constants.Eminem
 import com.diego.mmc.constants.HideExplicitKey
 import com.diego.mmc.constants.ShowArtistDescriptionKey
 import com.diego.mmc.constants.ShowArtistSubscriberCountKey
@@ -444,6 +448,69 @@ fun ArtistScreen(
                                                 }
                                             }
                                         }
+                                    }
+                                }
+
+                                // Enlaces a Spotify y Deezer (Eminem Music §5.5):
+                                // deep link a la aplicación y, si no está
+                                // instalada, la página web en el navegador.
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(16.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                ) {
+                                    OutlinedButton(
+                                        onClick = {
+                                            try {
+                                                context.startActivity(
+                                                    Intent(
+                                                        Intent.ACTION_VIEW,
+                                                        Uri.parse(Eminem.SPOTIFY_DEEP_LINK),
+                                                    ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                                                )
+                                            } catch (_: ActivityNotFoundException) {
+                                                context.startActivity(
+                                                    Intent(
+                                                        Intent.ACTION_VIEW,
+                                                        Uri.parse(Eminem.SPOTIFY_URL),
+                                                    ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                                                )
+                                            }
+                                        },
+                                        shape = RoundedCornerShape(50),
+                                        modifier = Modifier.height(40.dp),
+                                    ) {
+                                        Text(
+                                            text = "Escuchar en Spotify",
+                                            fontSize = 14.sp,
+                                        )
+                                    }
+
+                                    OutlinedButton(
+                                        onClick = {
+                                            try {
+                                                context.startActivity(
+                                                    Intent(
+                                                        Intent.ACTION_VIEW,
+                                                        Uri.parse(Eminem.DEEZER_DEEP_LINK),
+                                                    ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                                                )
+                                            } catch (_: ActivityNotFoundException) {
+                                                context.startActivity(
+                                                    Intent(
+                                                        Intent.ACTION_VIEW,
+                                                        Uri.parse(Eminem.DEEZER_URL),
+                                                    ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                                                )
+                                            }
+                                        },
+                                        shape = RoundedCornerShape(50),
+                                        modifier = Modifier.height(40.dp),
+                                    ) {
+                                        Text(
+                                            text = "Escuchar en Deezer",
+                                            fontSize = 14.sp,
+                                        )
                                     }
                                 }
                             }

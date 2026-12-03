@@ -24,6 +24,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.dialog
 import androidx.navigation.navArgument
 import com.diego.mmc.constants.DarkModeKey
+import com.diego.mmc.constants.Eminem
 import com.diego.mmc.constants.PureBlackKey
 import com.diego.mmc.ui.screens.artist.ArtistAlbumsScreen
 import com.diego.mmc.ui.screens.artist.ArtistItemsScreen
@@ -76,8 +77,13 @@ fun NavGraphBuilder.navigationBuilder(
     activity: Activity,
     snackbarHostState: SnackbarHostState,
 ) {
-    composable(Screens.Home.route) {
-        HomeScreen(snackbarHostState = snackbarHostState)
+    // Eminem Music (§5.2): el inicio es la página del artista Eminem.
+    // La ruta "home" no cambia (la usan el bottom nav, los atajos y
+    // routeIndexMap). Se pasa el browseId por el SavedStateHandle porque
+    // ArtistViewModel lo lee de ahí ("artistId").
+    composable(Screens.Home.route) { backStackEntry ->
+        backStackEntry.savedStateHandle["artistId"] = Eminem.BROWSE_ID
+        ArtistScreen(navController)
     }
 
     composable(Screens.Search.route) { backStackEntry ->
