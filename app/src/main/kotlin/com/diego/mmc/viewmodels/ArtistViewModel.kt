@@ -22,6 +22,7 @@ import com.diego.mmc.innertube.models.filterExplicit
 import com.diego.mmc.innertube.models.filterVideoSongs
 import com.diego.mmc.innertube.models.filterYoutubeShorts
 import com.diego.mmc.innertube.pages.ArtistPage
+import com.diego.mmc.constants.Eminem
 import com.diego.mmc.constants.HideExplicitKey
 import com.diego.mmc.constants.HideVideoSongsKey
 import com.diego.mmc.constants.HideYoutubeShortsKey
@@ -63,7 +64,13 @@ class ArtistViewModel @Inject constructor(
     private val syncUtils: SyncUtils,
     savedStateHandle: SavedStateHandle,
 ) : ViewModel() {
-    val artistId = savedStateHandle.get<String>("artistId")!!
+    // Eminem Music (v1.1.1): el inicio (ruta "home") no pasa artistId como
+    // argumento de navegación, sino asignándolo al SavedStateHandle antes de
+    // componer ArtistScreen. El ViewModel puede crearse sin que esa
+    // asignación haya surtido efecto en su propio handle, y el "!!" cerraba
+    // la app al abrirla. Sin la clave, usar el artista Eminem (en la ruta
+    // "artist/{artistId}" la clave sí viene por argumento y se respeta).
+    val artistId = savedStateHandle.get<String>("artistId") ?: Eminem.BROWSE_ID
     private val isPodcastChannel = savedStateHandle.get<Boolean>("isPodcastChannel") ?: false
     var artistPage by mutableStateOf<ArtistPage?>(null)
 
