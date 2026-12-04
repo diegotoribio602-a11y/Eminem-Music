@@ -1369,4 +1369,10 @@
     <string name="hearing_profile_active">Perfil de audición activo: %1$s</string>
     <string name="hearing_profile_none">Aún no hay perfil de audición. Haz la prueba para crear uno.</string>
     <string name="hearing_profile_clear">Borrar el perfil de audición</string>
+
+    <!-- Eminem Music 1.1.4: registro de diagnóstico de reproducción -->
+    <string name="share_playback_log">Compartir registro de reproducción</string>
+    <string name="share_playback_log_desc">Guarda el registro de reproducción en Descargas y lo comparte, para saber por qué no suena</string>
+    <string name="diagnostic_log_saved">Registro guardado en Descargas</string>
+    <string name="diagnostic_log_share_failed">No se pudo compartir el registro</string>
 </resources>

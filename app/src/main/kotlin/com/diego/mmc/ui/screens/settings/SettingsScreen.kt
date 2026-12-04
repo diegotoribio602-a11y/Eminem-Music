@@ -38,7 +38,10 @@ import com.diego.mmc.ui.component.Material3SettingsItem
 import com.diego.mmc.ui.component.ReleaseNotesCard
 import com.diego.mmc.ui.utils.backToMain
 import com.diego.mmc.utils.Updater
+import com.diego.mmc.utils.DiagnosticLog
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -48,6 +51,7 @@ fun SettingsScreen(
 ) {
     val uriHandler = LocalUriHandler.current
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     val isAndroid12OrLater = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
     val hasAndroidAuto = remember {
         try {
@@ -271,6 +275,24 @@ fun SettingsScreen(
                         icon = painterResource(R.drawable.info),
                         title = { Text(stringResource(R.string.about)) },
                         onClick = { navController.navigate("settings/about") }
+                    )
+                )
+                add(
+                    Material3SettingsItem(
+                        icon = painterResource(R.drawable.share),
+                        title = { Text(stringResource(R.string.share_playback_log)) },
+                        description = { Text(stringResource(R.string.share_playback_log_desc)) },
+                        onClick = {
+                            scope.launch {
+                                DiagnosticLog.share(context) { ok ->
+                                    Toast.makeText(
+                                        context,
+                                        if (ok) R.string.diagnostic_log_saved else R.string.diagnostic_log_share_failed,
+                                        Toast.LENGTH_LONG
+                                    ).show()
+                                }
+                            }
+                        }
                     )
                 )
                 if (BuildConfig.UPDATER_AVAILABLE && latestVersionName != BuildConfig.BASE_VERSION_NAME) {

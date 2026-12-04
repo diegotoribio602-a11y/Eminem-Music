@@ -37,6 +37,7 @@ import com.diego.mmc.utils.BackgroundWorkScheduler
 import com.diego.mmc.utils.CrashHandler
 import com.diego.mmc.utils.SeasonalIcon
 import com.diego.mmc.utils.ArtistNameAliases
+import com.diego.mmc.utils.DiagnosticLog
 import com.diego.mmc.utils.InnerTubeXPlayer
 import com.diego.mmc.utils.dataStore
 import com.diego.mmc.utils.safeDataStoreEdit
@@ -92,6 +93,7 @@ class App :
 
         // Plant logging before extraction services initialize.
         Timber.plant(Timber.DebugTree())
+        Timber.plant(DiagnosticLog.FileTree())
         InnerTubeXPlayer.initialize(this)
 
         // Pre-read Coil cache size on background to avoid runBlocking in newImageLoader

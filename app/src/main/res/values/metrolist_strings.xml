@@ -1486,4 +1486,10 @@
     <string name="hearing_profile_active">Hearing profile active: %1$s</string>
     <string name="hearing_profile_none">No hearing profile yet. Take the test to create one.</string>
     <string name="hearing_profile_clear">Clear hearing profile</string>
+
+    <!-- Eminem Music 1.1.4: diagnostic playback log -->
+    <string name="share_playback_log">Share playback log</string>
+    <string name="share_playback_log_desc">Saves the playback log to Downloads and shares it, to find out why there is no sound</string>
+    <string name="diagnostic_log_saved">Log saved to Downloads</string>
+    <string name="diagnostic_log_share_failed">Could not share the log</string>
 </resources>

@@ -4258,6 +4258,8 @@ class MusicService :
                 Timber
                     .tag(TAG)
                     .d("Storing format for $mediaId with loudnessDb: $loudnessDb, perceptualLoudnessDb: $perceptualLoudnessDb")
+                // Diagnostic log: resolved stream WITHOUT the URL (host only, no signatures/tokens).
+                Timber.tag(TAG).i("RESOLVED STREAM: $mediaId | client=${nonNullPlayback.streamClient} | itag=${format.itag} | mime=${format.mimeType.substringBefore(";")} | bitrate=${format.bitrate} | len=${format.contentLength} | expires=${nonNullPlayback.streamExpiresInSeconds}s | host=${android.net.Uri.parse(nonNullPlayback.streamUrl).host}")
                 if (loudnessDb == null && perceptualLoudnessDb == null) {
                     Timber.tag(TAG).w("No loudness data available from YouTube for video: $mediaId")
                 }
