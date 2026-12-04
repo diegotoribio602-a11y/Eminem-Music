@@ -52,8 +52,11 @@ object DiagnosticLog {
         }
 
     fun append(priority: Int, tag: String?, message: String, t: Throwable?) {
+        // SimpleDateFormat is not thread-safe: format inside the lock.
         val line =
-            "${timeFormat.format(Date())} ${levelName(priority)}/${tag ?: "?"}: $message"
+            synchronized(lock) {
+                "${timeFormat.format(Date())} ${levelName(priority)}/${tag ?: "?"}: $message"
+            }
         synchronized(lock) {
             if (lines.size >= MAX_LINES) lines.removeFirst()
             lines.addLast(line)
@@ -83,7 +86,7 @@ object DiagnosticLog {
                 appendLine("Paquete: com.diego.eminemmusic")
                 appendLine("Android: ${Build.VERSION.RELEASE} (SDK ${Build.VERSION.SDK_INT})")
                 appendLine("Dispositivo: ${Build.MANUFACTURER} ${Build.MODEL}")
-                appendLine("Fecha: ${dateFormat.format(Date())}")
+                appendLine("Fecha: ${synchronized(dateFormat) { dateFormat.format(Date()) }}")
                 appendLine("----------------------------------------")
             }
         val buffered =
