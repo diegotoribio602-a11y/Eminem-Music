@@ -16,9 +16,14 @@ Alcance de esta sesión:
    con y sin cuenta; seek; segundo plano).
 2. **Gapless** — verificar que el modo sin pausas existente siga funcionando
    con fuentes SABR (sin reescribirlo: la base ya lo tiene).
-3. **Mejoras de audio** — decodificador Opus propio de Media3 (dependencia +
-   renderer de extensión); crossfade/normalización y offload quedan como
-   verificación en el teléfono + seguimiento (ver §6).
+3. **Mejoras de audio** — ~~decodificador Opus propio de Media3 (dependencia +
+   renderer de extensión)~~ **ELIMINADO 2026-12-05**: el artefacto
+   `androidx.media3:media3-decoder-opus` NO existe en ningún repositorio Maven
+   (Google Maven 404, Maven Central 0 resultados); el build 1.2.0 falló por eso
+   (run 47528227716, resolución de dependencias, no se compiló nada). Media3 no
+   publica un decodificador Opus standalone con ese nombre. Se usa el
+   decodificador Opus DE LA PLATAFORMA (modo por defecto). Crossfade/normalización
+   y offload quedan como verificación en el teléfono + seguimiento (ver §6).
 4. **Descargas por SABR** — que descargar también funcione por el camino nuevo.
 
 Fuera de alcance (después, una por una, según Diego): videos musicales,
@@ -180,9 +185,9 @@ que desactiva el límite de readahead y la descarga baja a toda velocidad.
 | `playback/MusicService.kt` | (a) Registro `sabrStreams: ConcurrentHashMap<String, SabrInputStream>` + `SABR_SCHEME = "sabr"` (en el companion). (b) `createSabrStream(mediaId, data)`: reutiliza el stream vivo del mismo mediaId; si no, crea `SabrInputStream(mediaSize = data.format.contentLength, streamFactory = { initialPlayerTimeMs, playbackPositionMs -> sabrAudioPlaybackChunks(httpClient, bootstrap, playbackPositionMs, initialPlayerTimeMs, logger = InnerTubeLogger { Timber }) }, tempDirectory = cacheDir)`. (c) En `createDataSourceFactory`, el resolver: tras `playerResponseForPlayback`, si `playbackData.sabrBootstrap != null` → crear el stream, log `RESOLVED STREAM SABR: …`, y devolver `dataSpec.withUri(Uri.parse(streamUrl))` SIN pasar por `songUrlCache.put`. (d) La factoría `createSabrAwareDataSourceFactory()`: un `DataSource` delegador — en `open()`, si `dataSpec.uri.scheme == "sabr"` busca el stream por `uri.authority` (el extractor pone `sabr://<videoId>`; `schemeSpecificPart` trae `//` y NO sirve como clave) y delega en `SeekableMediaDataSource`; si no hay stream, `IOException`; si no, delega en `createCacheDataSource()`. Reenvía los `TransferListener` (ExoPlayer los registra antes de `open()`). (e) Cierre de streams en `releaseExoPlayer` (streams del reproductor liberado que el actual ya no usa; NO en `onMediaItemTransition` porque el que se desvanece sigue leyendo) + `closeAllSabrStreams()` en `onDestroy`. (f) Log de diagnóstico: línea `RESOLVED STREAM SABR` con client/itag/mime/len (sin `host`, la URL no es http). |
 | `playback/DownloadUtil.kt` | (a) Misma fábrica SABR en su `dataSourceFactory` (delegado = la caché de descarga: playerCache de lectura, sin escritura). (b) En su resolver: si hay bootstrap → NO hacer el Range `bytes=0-0` a `streamUrl` (para SABR la URL no es http; se usa `format.contentLength` y si no hay, null); crear+registrar `SabrInputStream` igual que en MusicService pero con `playbackPositionMs = null` (sin reproductor) y `tempDirectory = context.cacheDir`, y devolver `dataSpec.withUri(Uri.parse(streamUrl))`. (c) Cerrar el stream del mediaId en `onDownloadChanged` cuando la descarga llega a COMPLETED/FAILED/STOPPED/REMOVING, y en `onDownloadRemoved`. (d) `songUrlCache.put` solo para directo. |
 | `app/build.gradle.kts` | `versionCode 6 → 7`, `versionName "1.1.4" → "1.2.0"` (rama `sabr-playback`; la 1.1.4 diagnóstico queda debajo, sin tocar sus commits). |
-| `gradle/libs.versions.toml` | Añadir `media3-decoder-opus = { module = "androidx.media3:media3-decoder-opus", version.ref = "media3" }` (1.10.1, misma versión que el resto de Media3). |
-| `app/build.gradle.kts` (deps) | Añadir `implementation(libs.media3.decoder.opus)`. |
-| `playback/MusicService.kt` (renderers) | En `createRenderersFactory`, bloque `init` del objeto anónimo: `setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON)` → el decodificador Opus de la app (libopus) tiene PRIORIDAD sobre el de la plataforma (no es un respaldo: con ON, la extensión se usa en vez del decodificador del sistema cuando está disponible). Solo afecta a Opus: no hay otras extensiones en la app. |
+| `gradle/libs.versions.toml` | ~~Añadir `media3-decoder-opus = { module = "androidx.media3:media3-decoder-opus", version.ref = "media3" }` (1.10.1, misma versión que el resto de Media3).~~ **ELIMINADO 2026-12-05**: el artefacto no existe en ningún Maven (Google Maven 404, Central 0); el build falló por eso. Sin dependencia Opus. |
+| `app/build.gradle.kts` (deps) | ~~Añadir `implementation(libs.media3.decoder.opus)`.~~ **ELIMINADO 2026-12-05** (ver fila anterior). |
+| `playback/MusicService.kt` (renderers) | ~~En `createRenderersFactory`, bloque `init` del objeto anónimo: `setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON)` → el decodificador Opus de la app (libopus) tiene PRIORIDAD sobre el de la plataforma (no es un respaldo: con ON, la extensión se usa en vez del decodificador del sistema cuando está disponible). Solo afecta a Opus: no hay otras extensiones en la app.~~ **ELIMINADO 2026-12-05**: sin extensión Opus no hay nada que activar; `createRenderersFactory` queda con el modo por defecto de la plataforma. El `libopusV2JNI.so` de v14 NO viene de un artefacto Maven `media3-decoder-opus` (no existe); viene de la extensión FFmpeg de upstream, que no se porta aquí. |
 
 ### 3.3 Qué NO se toca en esta sesión
 
@@ -210,6 +215,14 @@ que desactiva el límite de readahead y la descarga baja a toda velocidad.
   nota huecos.
 - La prueba de Diego dirá si el gapless se mantiene; el log
   (`RESOLVED STREAM SABR` + tiempos) lo confirmará.
+- ⚠️ **CAMBIO 2026-12-05**: la afirmación "gapless vía decodificador Opus por
+  extensión" YA NO APLICA. El decodificador Opus es el DE LA PLATAFORMA (el
+  artefacto `media3-decoder-opus` no existe; ver §3.2 y §6). El gapless ahora
+  depende solo del `crossfadeGapless` + transición nativa que ya tenía la base
+  y del prefetch del `SabrInputStream`. **Re-verificar en el teléfono de Diego**:
+  si entre canciones se oye un hueco o un corte, el primer arreglo a probar es
+  el ticker de posición de 1 s (§2.2) y después investigar el padding del
+  decodificador de la plataforma en su teléfono.
 
 ## 5. Descargas por SABR
 
@@ -228,11 +241,11 @@ que desactiva el límite de readahead y la descarga baja a toda velocidad.
 | Mejora | Estado en esta sesión |
 |---|---|
 | **Que suene (SABR)** | Se hace (§3). Es el arreglo principal. |
-| **Decodificador Opus propio** | Se hace: dependencia `media3-decoder-opus` 1.10.1 (`androidx/media3/decoder/opus/OpusDecoder`, `libopusV2JNI.so` — verificado en el APK v14 por dexdump) + `EXTENSION_RENDERER_MODE_ON`. Con ON, el Opus de la app tiene PRIORIDAD sobre el decodificador de la plataforma (no es un respaldo): es lo que quita el relleno (padding) que corta entre canciones. Ayuda a gapless y a seek preciso. |
+| **Decodificador Opus propio** | ~~Se hace: dependencia `media3-decoder-opus` 1.10.1 (`androidx/media3/decoder/opus/OpusDecoder`, `libopusV2JNI.so` — verificado en el APK v14 por dexdump) + `EXTENSION_RENDERER_MODE_ON`. Con ON, el Opus de la app tiene PRIORIDAD sobre el decodificador de la plataforma (no es un respaldo): es lo que quita el relleno (padding) que corta entre canciones. Ayuda a gapless y a seek preciso.~~ **ELIMINADO 2026-12-05**: el artefacto `androidx.media3:media3-decoder-opus` NO existe (Google Maven 404, Maven Central 0 resultados). El build 1.2.0 (run 47528227716) falló en resolución de dependencias por esto; no se compiló nada. Se usa el decodificador Opus DE LA PLATAFORMA. El `libopusV2JNI.so` + `OpusDecoder` vistos en el APK v14 por dexdump vienen de la extensión FFmpeg de upstream, NO de un artefacto Maven con ese nombre. |
 | **Crossfade + normalización** | La base YA tiene crossfade, normalización (4 niveles) y salto de silencio. La corrección de v14 ("Corrected crossfade gain with silence skipping and volume normalization") es un arreglo en código KMP compartido que NO está en los archivos descargados → no se puede portar a ciegas. Queda como verificación en el teléfono de Diego (crossfade + normalización + salto de silencio a la vez) y, si hay ganancia rara, se investiga contra el código v14. |
 | **Audio offload sin bloqueos** | La base YA tiene el interruptor `enableOffload`. El arreglo de v14.0.1 es de Media3 1.12 / código v14 → NO se porta aquí. Camino: actualizar Media3 1.10.1 → 1.12.x en una sesión aparte (con sus pruebas), o reproducir el arreglo si es identificable. |
 | **Renovación sin token** | `TokenlessStreamRenewal` es clase v14. El flujo SABR ya reintenta dentro de `SabrAudioStream` (`requestRetryDelay`, `maxRequestsWithoutProgress = 2`). La renovación sin token como pieza aparte queda para después. |
-| **Calidad máxima** | NO sube (honesto): Opus itag 251 ~160 kbps / AAC itag 140 ~128 kbps; SABR es transporte, no códec nuevo; sin lossless. Lo que mejora es que SUENA, el Opus propio, y que no se corta. |
+| **Calidad máxima** | NO sube (honesto): Opus itag 251 ~160 kbps / AAC itag 140 ~128 kbps; SABR es transporte, no códec nuevo; sin lossless. Lo que mejora es que SUENA y que no se corta (si el gapless se mantiene con el decodificador de la plataforma — ver §4). |
 
 ## 7. M Music (después de verificar Eminem)
 
@@ -247,8 +260,9 @@ que desactiva el límite de readahead y la descarga baja a toda velocidad.
     aplicar, no copiar a ciegas.
   - `playback/DownloadUtil.kt`: **idéntico** — el cambio se copia tal cual.
   - Nuevos archivos `playback/sabr/*`: se copian tal cual.
-  - `libs.versions.toml` + `app/build.gradle.kts`: misma dependencia Opus;
-    versión 1.10 → **1.11** (`versionCode 12 → 13`).
+  - `libs.versions.toml` + `app/build.gradle.kts`: solo el cambio de versión
+    (1.10 → **1.11**, `versionCode 12 → 13`). La dependencia Opus NO se porta
+    (no existe; ver §6).
 - Esfuerzo estimado: medio día–1 día (es portar, no inventar).
 
 ## 8. Pruebas en el teléfono de Diego (imprescindibles, no se pueden hacer aquí)
