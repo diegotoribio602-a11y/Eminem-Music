@@ -81,6 +81,18 @@ object InnerTubeXPlayer {
                         contentHints.isUploaded == true ||
                             playlistId == "MLPT" ||
                             playlistId?.contains("MLPT") == true,
+                    // SABR 1.2.1: pedir SABR PRIMERO (sabrFirst). Sin esto, el
+                    // extractor prefiere los clientes directos (WEB_REMIX y una
+                    // docena más) y devuelve la primera URL directa sin
+                    // validarla — y esa URL está muerta en el CDN para Diego,
+                    // así que el transporte SABR de la 1.2.0 nunca llegaba a
+                    // usarse (la app se quedaba muda igual que la 1.1.2).
+                    // Con sabrFirst, el extractor prueba los clientes SABR
+                    // (WEB_REMIX_SABR, sin poToken GVS obligatorio) antes que
+                    // los directos; si SABR falla en la extracción, cae a lo
+                    // directo y al progresivo como antes. Ver
+                    // EMINEM-1.2.0-NO-SUENA-INVESTIGACION.md.
+                    sabrFirst = true,
                 ).withStreamCapabilities(
                     allowHls = false,
                     // SABR 1.2.0: permitir el transporte SABR (cliente WEB_REMIX_SABR).
