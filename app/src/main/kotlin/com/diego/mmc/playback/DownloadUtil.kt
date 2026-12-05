@@ -7,11 +7,14 @@ package com.diego.mmc.playback
 
 import android.content.Context
 import android.net.ConnectivityManager
+import android.net.Uri
 import androidx.core.content.getSystemService
 import androidx.core.net.toUri
 import androidx.media3.database.DatabaseProvider
+import androidx.media3.datasource.DataSource
 import androidx.media3.datasource.HttpDataSource
 import androidx.media3.datasource.ResolvingDataSource
+import androidx.media3.datasource.TransferListener
 import androidx.media3.datasource.cache.Cache
 import androidx.media3.datasource.cache.CacheDataSource
 import androidx.media3.datasource.okhttp.OkHttpDataSource
@@ -37,6 +40,9 @@ import com.diego.mmc.di.DownloadCache
 import com.diego.mmc.di.PlayerCache
 import com.diego.mmc.models.MediaMetadata
 import com.diego.mmc.models.toMediaMetadata
+import com.diego.mmc.playback.sabr.SabrInputStream
+import com.diego.mmc.playback.sabr.SeekableMediaDataSource
+import com.diego.mmc.playback.sabr.sabrAudioPlaybackChunks
 import com.diego.mmc.utils.InnerTubeXPlayer
 import com.diego.mmc.utils.enumPreference
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -58,6 +64,7 @@ import okhttp3.OkHttpClient
 import timber.log.Timber
 import java.io.IOException
 import java.time.LocalDateTime
+import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.Executor
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -93,15 +100,126 @@ constructor(
 
     val downloads = MutableStateFlow<Map<String, Download>>(emptyMap())
 
+    // ------------------------------------------------------------------
+    // SABR 1.2.0 — descargas por SABR (Metrolist v14).
+    //
+    // Igual que en MusicService: un stream SABR por canción (mediaId) que
+    // baja los segmentos a un archivo temporal y lo lee
+    // SeekableMediaDataSource. La descarga NO tiene reproductor, así que
+    // playbackPositionMs es null (sin límite de readahead: baja todo lo
+    // rápido que puede). El stream se cierra cuando la descarga termina,
+    // falla, se detiene o se elimina (onDownloadChanged / onDownloadRemoved).
+    // Ver SABR-PORT-PLAN.md §3.5.
+    // ------------------------------------------------------------------
+    private val downloadSabrStreams = ConcurrentHashMap<String, SabrInputStream>()
+
+    private fun closeDownloadSabrStream(mediaId: String) {
+        downloadSabrStreams.remove(mediaId)?.let { stream ->
+            try {
+                stream.close()
+            } catch (e: Exception) {
+                Timber.tag(TAG).w(e, "Error al cerrar el stream SABR de descarga de $mediaId")
+            }
+            Timber.tag("SABR").i("Stream SABR de descarga cerrado: $mediaId")
+        }
+    }
+
+    private fun createDownloadSabrStream(
+        mediaId: String,
+        data: InnerTubeXPlayer.PlaybackData,
+    ): SabrInputStream {
+        val bootstrap = data.sabrBootstrap!!
+        val existing = downloadSabrStreams[mediaId]
+        if (existing != null && !existing.isClosed) return existing
+        if (existing != null) downloadSabrStreams.remove(mediaId, existing)
+        val httpClient = runBlocking { InnerTubeXPlayer.extractionHttpClient() }
+        val stream =
+            SabrInputStream(
+                mediaSize = data.format.contentLength,
+                streamFactory = { initialPlayerTimeMs, _ ->
+                    sabrAudioPlaybackChunks(
+                        httpClient = httpClient,
+                        bootstrap = bootstrap,
+                        // Sin reproductor: null desactiva el límite de
+                        // readahead (ver SabrPlaybackChunks.kt). La posición
+                        // que ofrece el factory se ignora a propósito.
+                        playbackPositionMs = null,
+                        initialPlayerTimeMs = initialPlayerTimeMs,
+                        logger = com.metrolist.innertubex.InnerTubeLogger { event ->
+                            Timber.tag("SABR").d(event.message)
+                        },
+                    )
+                },
+                tempDirectory = context.cacheDir,
+            )
+        downloadSabrStreams[mediaId] = stream
+        Timber.tag("SABR").i("Stream SABR de descarga creado: $mediaId (itag ${data.format.itag})")
+        return stream
+    }
+
+    /**
+     * SABR 1.2.0: igual que la fábrica de MusicService, pero el delegado es
+     * la caché de descarga (playerCache de lectura, sin escritura: el
+     * DownloadManager escribe en downloadCache). Atiende `sabr://` con
+     * [SeekableMediaDataSource] y delega el resto a la caché normal.
+     */
+    private fun createSabrAwareDownloadDataSourceFactory(): DataSource.Factory =
+        DataSource.Factory {
+            object : DataSource {
+                private var delegate: DataSource? = null
+                private var currentUri: Uri = Uri.EMPTY
+                private val pendingTransferListeners = mutableListOf<TransferListener>()
+
+                override fun addTransferListener(transferListener: TransferListener) {
+                    delegate?.addTransferListener(transferListener)
+                        ?: pendingTransferListeners.add(transferListener)
+                }
+
+                override fun open(dataSpec: DataSpec): Long {
+                    currentUri = dataSpec.uri
+                    val target: DataSource =
+                        if (dataSpec.uri.scheme == "sabr") {
+                            val stream = dataSpec.uri.authority?.let { downloadSabrStreams[it] }
+                                ?: throw IOException("Stream SABR de descarga no disponible: ${dataSpec.uri}")
+                            SeekableMediaDataSource(stream)
+                        } else {
+                            CacheDataSource
+                                .Factory()
+                                .setCache(playerCache)
+                                .setCacheWriteDataSinkFactory(null)
+                                .setUpstreamDataSourceFactory(
+                                    OkHttpDataSource.Factory(streamHttpClient),
+                                ).createDataSource()
+                        }
+                    pendingTransferListeners.forEach { target.addTransferListener(it) }
+                    pendingTransferListeners.clear()
+                    delegate = target
+                    return target.open(dataSpec)
+                }
+
+                override fun read(
+                    buffer: ByteArray,
+                    offset: Int,
+                    length: Int,
+                ): Int = delegate?.read(buffer, offset, length) ?: -1
+
+                override fun close() {
+                    // Solo termina la transferencia; el stream SABR lo cierra
+                    // onDownloadChanged / onDownloadRemoved, no aquí.
+                    delegate?.close()
+                    delegate = null
+                }
+
+                override fun getUri(): Uri = delegate?.uri ?: currentUri
+
+                override fun getResponseHeaders(): Map<String, List<String>> =
+                    delegate?.responseHeaders ?: emptyMap()
+            }
+        }
+
     private val dataSourceFactory =
         ResolvingDataSource.Factory(
-            CacheDataSource
-                .Factory()
-                .setCache(playerCache)
-                .setCacheWriteDataSinkFactory(null)
-                .setUpstreamDataSourceFactory(
-                    OkHttpDataSource.Factory(streamHttpClient),
-                ),
+            createSabrAwareDownloadDataSourceFactory(),
         ) { dataSpec ->
             val mediaId = dataSpec.key ?: error("No media id")
             val length = if (dataSpec.length >= 0) dataSpec.length else 1
@@ -130,28 +248,37 @@ constructor(
             }.getOrThrow()
             val format = playbackData.format
 
+            // SABR 1.2.0: si el extractor usó un cliente SABR, streamUrl es
+            // `sabr://<videoId>` y NO es una URL HTTP: el Range probe de
+            // abajo fallaría. El tamaño viene del formato; si no lo hay, la
+            // descarga sigue sin él.
+            val isSabr = playbackData.sabrBootstrap != null
             val actualContentLength =
-                format.contentLength?.takeIf { it > 0L } ?: run {
-                    val request = okhttp3.Request.Builder()
-                        .get()
-                        .url(playbackData.streamUrl)
-                        .apply {
-                            playbackData.streamHeaders.forEach { (name, value) ->
-                                header(name, value)
+                format.contentLength?.takeIf { it > 0L } ?: if (isSabr) {
+                    null
+                } else {
+                    run {
+                        val request = okhttp3.Request.Builder()
+                            .get()
+                            .url(playbackData.streamUrl)
+                            .apply {
+                                playbackData.streamHeaders.forEach { (name, value) ->
+                                    header(name, value)
+                                }
                             }
+                            .header("Range", "bytes=0-0")
+                            .build()
+                        try {
+                            streamHttpClient.newCall(request).execute().use { response ->
+                                downloadContentLength(
+                                    statusCode = response.code,
+                                    contentRange = response.header("Content-Range"),
+                                    contentLength = response.header("Content-Length"),
+                                )
+                            }
+                        } catch (_: IOException) {
+                            null
                         }
-                        .header("Range", "bytes=0-0")
-                        .build()
-                    try {
-                        streamHttpClient.newCall(request).execute().use { response ->
-                            downloadContentLength(
-                                statusCode = response.code,
-                                contentRange = response.header("Content-Range"),
-                                contentLength = response.header("Content-Length"),
-                            )
-                        }
-                    } catch (_: IOException) {
-                        null
                     }
                 }
 
@@ -199,6 +326,15 @@ constructor(
             }
 
             val streamUrl = playbackData.streamUrl
+
+            // SABR 1.2.0: stream SABR, no va a songUrlCache (la URL no es
+            // HTTP). Se crea el stream y se devuelve la URI `sabr://` para
+            // que la fábrica SABR la atienda con SeekableMediaDataSource.
+            if (isSabr) {
+                createDownloadSabrStream(mediaId, playbackData)
+                Timber.tag(TAG).i("RESOLVED STREAM SABR (descarga): $mediaId | client=${playbackData.streamClient} | itag=${format.itag} | len=${format.contentLength}")
+                return@Factory dataSpec.withUri(Uri.parse(streamUrl))
+            }
 
             songUrlCache.put(
                 mediaId = mediaId,
@@ -256,12 +392,18 @@ constructor(
                         scope.launch {
                             when (download.state) {
                                 Download.STATE_COMPLETED -> {
+                                    // SABR 1.2.0: la descarga terminó, el
+                                    // stream SABR ya no se necesita.
+                                    closeDownloadSabrStream(download.request.id)
                                     removeFromPlayerCache(download.request.id)
                                     database.updateDownloadedInfo(download.request.id, true, LocalDateTime.now())
                                 }
                                 Download.STATE_FAILED,
                                 Download.STATE_STOPPED,
                                 Download.STATE_REMOVING -> {
+                                    // SABR 1.2.0: la descarga no terminó, el
+                                    // stream SABR ya no se necesita.
+                                    closeDownloadSabrStream(download.request.id)
                                     database.updateDownloadedInfo(download.request.id, false, null)
                                 }
                                 else -> {
@@ -276,6 +418,8 @@ constructor(
                     ) {
                         val downloadId = download.request.id
                         songUrlCache.invalidate(downloadId)
+                        // SABR 1.2.0: descarga eliminada, cerrar su stream.
+                        closeDownloadSabrStream(downloadId)
 
                         runCatching {
                             database.updateDownloadedInfo(downloadId, false, null)

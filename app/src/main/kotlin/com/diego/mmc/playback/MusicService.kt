@@ -24,7 +24,11 @@ import android.media.AudioDeviceInfo
 import android.media.AudioFocusRequest
 import android.media.AudioManager
 import android.media.audiofx.AudioEffect
+import android.net.Uri
 import com.diego.mmc.playback.audio.VolumeNormalizationAudioProcessor
+import com.diego.mmc.playback.sabr.SabrInputStream
+import com.diego.mmc.playback.sabr.SeekableMediaDataSource
+import com.diego.mmc.playback.sabr.sabrAudioPlaybackChunks
 import com.diego.mmc.utils.safeDataStoreEdit
 import android.net.ConnectivityManager
 import android.os.Binder
@@ -58,6 +62,7 @@ import androidx.media3.datasource.DataSource
 import androidx.media3.datasource.DefaultDataSource
 import androidx.media3.datasource.HttpDataSource
 import androidx.media3.datasource.ResolvingDataSource
+import androidx.media3.datasource.TransferListener
 import androidx.media3.datasource.cache.Cache
 import androidx.media3.datasource.cache.CacheDataSource
 import androidx.media3.datasource.cache.CacheDataSource.FLAG_IGNORE_CACHE_ON_ERROR
@@ -280,6 +285,7 @@ import java.time.LocalDateTime
 import javax.inject.Inject
 import kotlin.random.Random
 import java.util.Collections
+import java.util.concurrent.ConcurrentHashMap
 
 private const val INSTANT_SILENCE_SKIP_STEP_MS = 15_000L
 private const val INSTANT_SILENCE_SKIP_SETTLE_MS = 350L
@@ -4152,11 +4158,143 @@ class MusicService :
         }
     }
 
+    // ------------------------------------------------------------------
+    // SABR 1.2.0 — transporte SABR (Metrolist v14) + gapless.
+    //
+    // Un stream SABR por canción (mediaId): lo crea el resolver cuando
+    // InnerTubeXPlayer devuelve un bootstrap (URL `sabr://<videoId>`) y lo
+    // lee ExoPlayer a través de SeekableMediaDataSource. El stream guarda
+    // los segmentos en un archivo temporal (sin caché de Media3) y se
+    // cierra cuando la canción deja de usarse (releaseExoPlayer) o al
+    // apagar el servicio. Ver SABR-PORT-PLAN.md §3.2 y §3.4.
+    // ------------------------------------------------------------------
+    private val sabrStreams = ConcurrentHashMap<String, SabrInputStream>()
+
+    private fun closeSabrStream(mediaId: String) {
+        sabrStreams.remove(mediaId)?.let { stream ->
+            try {
+                stream.close()
+            } catch (e: Exception) {
+                Timber.tag(TAG).w(e, "Error al cerrar el stream SABR de $mediaId")
+            }
+            Timber.tag("SABR").i("Stream SABR cerrado: $mediaId")
+        }
+    }
+
+    private fun closeAllSabrStreams() {
+        val ids = sabrStreams.keys.toList()
+        ids.forEach { closeSabrStream(it) }
+    }
+
+    /**
+     * Crea (o reutiliza) el stream SABR de una canción. Si la canción ya
+     * tiene un stream vivo (el segundo reproductor del crossfade resolvió
+     * la misma canción), se reutiliza: así no se descarga dos veces.
+     * Si el stream anterior murió, se crea uno nuevo.
+     */
+    private fun createSabrStream(
+        mediaId: String,
+        data: InnerTubeXPlayer.PlaybackData,
+    ): SabrInputStream {
+        val bootstrap = data.sabrBootstrap!!
+        val existing = sabrStreams[mediaId]
+        if (existing != null && !existing.isClosed) return existing
+        // El stream viejo murió o no existe: quitarlo y crear uno nuevo.
+        if (existing != null) sabrStreams.remove(mediaId, existing)
+        val httpClient = runBlocking { InnerTubeXPlayer.extractionHttpClient() }
+        val stream =
+            SabrInputStream(
+                mediaSize = data.format.contentLength,
+                streamFactory = { initialPlayerTimeMs, playbackPositionMs ->
+                    sabrAudioPlaybackChunks(
+                        httpClient = httpClient,
+                        bootstrap = bootstrap,
+                        // La posición la lee el stream mismo (su campo
+                        // playbackPositionMs, actualizado en los seeks); el
+                        // factory se la pasa viva en cada arranque.
+                        playbackPositionMs = playbackPositionMs,
+                        initialPlayerTimeMs = initialPlayerTimeMs,
+                        logger = com.metrolist.innertubex.InnerTubeLogger { event ->
+                            Timber.tag("SABR").d(event.message)
+                        },
+                    )
+                },
+                // El archivo temporal se borra (unlink) al crearse: aunque
+                // el stream no se cierre, no queda basura en disco.
+                tempDirectory = cacheDir,
+            )
+        sabrStreams[mediaId] = stream
+        Timber.tag("SABR").i("Stream SABR creado: $mediaId (itag ${data.format.itag})")
+        return stream
+    }
+
+    /**
+     * SABR 1.2.0: fábrica que atiende el esquema `sabr` con
+     * [SeekableMediaDataSource] (lee del [SabrInputStream] del registro) y
+     * delega todo lo demás a la caché normal ([createCacheDataSource]).
+     * El resolver devuelve URIs `sabr://<videoId>` solo cuando el extractor
+     * usó SABR; el resto del flujo (caché, rangos, reintentos) no cambia.
+     * Los listeners de transferencia se guardan y se reenvían al delegado
+     * cuando se crea en [open], porque ExoPlayer los registra antes de abrir.
+     */
+    private fun createSabrAwareDataSourceFactory(): DataSource.Factory =
+        DataSource.Factory {
+            object : DataSource {
+                private var delegate: DataSource? = null
+                private var currentUri: Uri = Uri.EMPTY
+                private val pendingTransferListeners = mutableListOf<TransferListener>()
+
+                override fun addTransferListener(transferListener: TransferListener) {
+                    delegate?.addTransferListener(transferListener)
+                        ?: pendingTransferListeners.add(transferListener)
+                }
+
+                override fun open(dataSpec: DataSpec): Long {
+                    currentUri = dataSpec.uri
+                    val target: DataSource =
+                        if (dataSpec.uri.scheme == SABR_SCHEME) {
+                            // La URI es `sabr://<videoId>`: el videoId va
+                            // como autoridad (schemeSpecificPart trae `//`).
+                            val stream = dataSpec.uri.authority?.let { sabrStreams[it] }
+                                ?: throw java.io.IOException("Stream SABR no disponible: ${dataSpec.uri}")
+                            SeekableMediaDataSource(stream)
+                        } else {
+                            createCacheDataSource().createDataSource()
+                        }
+                    pendingTransferListeners.forEach { target.addTransferListener(it) }
+                    pendingTransferListeners.clear()
+                    delegate = target
+                    return target.open(dataSpec)
+                }
+
+                override fun read(
+                    buffer: ByteArray,
+                    offset: Int,
+                    length: Int,
+                ): Int = delegate?.read(buffer, offset, length) ?: -1
+
+                override fun close() {
+                    // Solo termina la transferencia; el stream SABR lo cierra
+                    // el servicio (releaseExoPlayer / onDestroy), no aquí,
+                    // porque ExoPlayer reabre el mismo DataSource en cada seek.
+                    delegate?.close()
+                    delegate = null
+                }
+
+                override fun getUri(): Uri = delegate?.uri ?: currentUri
+
+                override fun getResponseHeaders(): Map<String, List<String>> =
+                    delegate?.responseHeaders ?: emptyMap()
+            }
+        }
+
     private fun createDataSourceFactory(
         normalizationProcessor: VolumeNormalizationAudioProcessor,
         playerProvider: () -> ExoPlayer?,
     ): DataSource.Factory {
-        return ResolvingDataSource.Factory(createCacheDataSource()) { dataSpec ->
+        // SABR 1.2.0: la fábrica atiende `sabr://` con SeekableMediaDataSource
+        // y delega el resto a la caché normal (ver createSabrAwareDataSourceFactory).
+        return ResolvingDataSource.Factory(createSabrAwareDataSourceFactory()) { dataSpec ->
             val mediaId = dataSpec.key ?: error("No media id")
             val storedFormat = runBlocking(Dispatchers.IO) { database.format(mediaId).first() }
             applyAudioNormalizationBeforePlayback(
@@ -4303,6 +4441,19 @@ class MusicService :
                 val streamUrl = nonNullPlayback.streamUrl
                 currentStreamClient.value = nonNullPlayback.streamClient
 
+                // SABR 1.2.0: si el extractor usó un cliente SABR, streamUrl
+                // es `sabr://<videoId>` y hay un bootstrap. NO va a
+                // songUrlCache (la URL no es HTTP y no tiene expiración que
+                // renovar) ni a la caché de Media3: el audio lo baja
+                // SabrInputStream a su archivo temporal y lo lee
+                // SeekableMediaDataSource. Se devuelve la URI `sabr://` tal
+                // cual y la fábrica SABR la reconoce por el esquema.
+                if (nonNullPlayback.sabrBootstrap != null) {
+                    createSabrStream(mediaId, nonNullPlayback)
+                    Timber.tag(TAG).i("RESOLVED STREAM SABR: $mediaId | client=${nonNullPlayback.streamClient} | itag=${format.itag} | mime=${format.mimeType.substringBefore(";")} | len=${format.contentLength}")
+                    return@Factory dataSpec.withUri(Uri.parse(streamUrl))
+                }
+
                 songUrlCache.put(
                     mediaId = mediaId,
                     url = streamUrl,
@@ -4352,6 +4503,17 @@ class MusicService :
         effectsProcessor: AudioEffectsProcessor,
         useAudioTrackPlaybackParams: Boolean,
     ) = object : DefaultRenderersFactory(this) {
+        init {
+            // SABR 1.2.0: activar el decodificador Opus por extensión
+            // (media3-decoder-opus, libopus dentro de la app) para el
+            // gapless sin cortes: el decodificador de la plataforma añade
+            // relleno (padding) al final de cada pista y eso corta la
+            // música entre canciones. Con EXTENSION_RENDERER_MODE_ON el
+            // Opus de la app tiene prioridad sobre el de la plataforma.
+            // Solo afecta a Opus (no hay otras extensiones en la app).
+            setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON)
+        }
+
         override fun buildAudioRenderers(
             context: Context,
             extensionRendererMode: Int,
@@ -4779,6 +4941,11 @@ class MusicService :
         controllerFuture?.let { MediaController.releaseFuture(it) }
         controllerFuture = null
         releaseExoPlayer(player)
+        // SABR 1.2.0: red de seguridad — cerrar cualquier stream SABR
+        // huérfano (de una canción que salió de todas las colas sin pasar
+        // por releaseExoPlayer). Sin esto el archivo temporal quedaría
+        // abierto hasta que el proceso muera.
+        closeAllSabrStreams()
         scope.cancel()
         super.onDestroy()
         shutdownDeferred.complete(Unit)
@@ -5530,16 +5697,37 @@ class MusicService :
     }
 
     private fun releaseExoPlayer(player: ExoPlayer) {
+        // SABR 1.2.0: cerrar los streams SABR del reproductor que se libera
+        // y que el reproductor actual ya no usa. Se capturan sus mediaIds
+        // ANTES de liberarlo. El que se desvanece en el crossfade sigue
+        // leyendo su stream hasta aquí, por eso NO se cierran en
+        // onMediaItemTransition. Si el que se libera ES el actual
+        // (onDestroy o recreación del reproductor), se cierran todos sus
+        // streams: el nuevo reproductor volverá a resolver esas canciones
+        // con streams nuevos.
+        val releasedIds =
+            (0 until player.mediaItemCount).map { player.getMediaItemAt(it).mediaId }.toSet()
+        val isCurrentPlayer = ::player.isInitialized && this.player === player
+        val currentIds =
+            if (!isCurrentPlayer && ::player.isInitialized) {
+                (0 until this.player.mediaItemCount).map { this.player.getMediaItemAt(it).mediaId }.toSet()
+            } else {
+                emptySet()
+            }
         playerNormalizationProcessors.remove(player)
         playerSilenceProcessors.remove(player)
         playerEqualizerProcessors.remove(player)?.let(equalizerService::removeAudioProcessor)
         player.release()
+        (releasedIds - currentIds).forEach { closeSabrStream(it) }
     }
 
     companion object {
         // M Music v1.10 (grupo 9): saltos seguidos máximos al evitar
         // repetir canciones en la radio.
         private const val MAX_RADIO_SKIPS = 10
+
+        /** SABR 1.2.0: esquema de las URIs SABR (`sabr://<videoId>`). */
+        private const val SABR_SCHEME = "sabr"
 
         const val ACTION_ALARM_TRIGGER = "com.diego.mmc.action.ALARM_TRIGGER"
         const val EXTRA_ALARM_ID = "extra_alarm_id"

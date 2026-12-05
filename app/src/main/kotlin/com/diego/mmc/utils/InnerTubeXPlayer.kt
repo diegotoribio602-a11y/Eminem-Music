@@ -23,6 +23,8 @@ import com.metrolist.innertubex.extraction.YtConfigParser
 import com.metrolist.innertubex.extraction.YtConfigParserImpl
 import com.metrolist.innertubex.extraction.generateClientPlaybackNonce
 import com.metrolist.innertubex.extraction.strategy.PoTokenProviderKind
+import com.metrolist.innertubex.sabr.SabrBootstrap
+import io.ktor.client.HttpClient
 import com.diego.mmc.constants.AudioQuality
 import com.diego.mmc.utils.potoken.PoTokenGenerator
 import kotlinx.coroutines.CancellationException
@@ -53,6 +55,17 @@ object InnerTubeXPlayer {
 
     suspend fun prewarm() = bundle().extractor.prewarm()
 
+    /**
+     * SABR 1.2.0: el [HttpClient] de Ktor del transporte de extracción, que
+     * usa [com.metrolist.innertubex.sabr.SabrAudioStream] para pedir los
+     * segmentos SABR. Es el mismo cliente que usa el extractor (mismo
+     * proxy, mismas cookies), así que los segmentos se piden con la misma
+     * sesión. Ojo: si el transporte se recrea (cambio de proxy), el cliente
+     * viejo se cierra y un stream SABR en curso se cortaría; es raro y el
+     * reintento de ExoPlayer lo cubriría.
+     */
+    suspend fun extractionHttpClient(): HttpClient = bundle().httpClient
+
     suspend fun playerResponseForPlayback(
         videoId: String,
         playlistId: String? = null,
@@ -70,7 +83,13 @@ object InnerTubeXPlayer {
                             playlistId?.contains("MLPT") == true,
                 ).withStreamCapabilities(
                     allowHls = false,
-                    allowSabr = false,
+                    // SABR 1.2.0: permitir el transporte SABR (cliente WEB_REMIX_SABR).
+                    // YouTube ya entrega el audio principalmente por SABR; con
+                    // allowSabr = false la app ni siquiera intentaba esos clientes
+                    // y se quedaba muda. Ver SABR-PORT-PLAN.md y
+                    // INVESTIGACION-SABR-2026-12-03.md §4. El bootstrap llega
+                    // en PlaybackData.sabrBootstrap y lo reproduce SabrInputStream.
+                    allowSabr = true,
                     allowBoundedRange = allowBoundedRange,
                     // Parche temporal 1.1.3 (diagnóstico): permitir el transporte
                     // progresivo (cliente IOS_PRODUCER, itag 18, 360p + AAC de baja
@@ -91,7 +110,10 @@ object InnerTubeXPlayer {
                         clientPlaybackNonce = generateClientPlaybackNonce(),
                     ),
                 ) { "InnerTubeX returned no playable stream" }
-            check(stream.sabrBootstrap == null) { "SABR is not supported by this playback engine" }
+            // SABR 1.2.0: ya NO se rechaza el bootstrap. Antes esta línea
+            // lanzaba IllegalStateException ("SABR is not supported by this
+            // playback engine") y la app se quedaba muda. Ahora el bootstrap
+            // viaja en PlaybackData.sabrBootstrap hasta el reproductor.
             Result.success(stream.toPlaybackData())
         } catch (error: CancellationException) {
             throw error
@@ -173,7 +195,7 @@ object InnerTubeXPlayer {
                     tokenProvider = tokenProvider,
                     logger = logger,
                 )
-            ExtractionBundle(latestTransport.generation, cipherService, extractor).also { currentBundle = it }
+            ExtractionBundle(latestTransport.generation, latestTransport.httpClient, cipherService, extractor).also { currentBundle = it }
         }
     }
 
@@ -235,10 +257,17 @@ object InnerTubeXPlayer {
         val requireBoundedRange: Boolean,
         val rangeChunkSizeBytes: Long,
         val useRangeChunks: Boolean,
+        /**
+         * SABR 1.2.0: la sesión SABR cuando el extractor usó un cliente SABR
+         * (entonces [streamUrl] es `sabr://<videoId>` y NO una URL directa).
+         * Null = stream directo, todo sigue como antes.
+         */
+        val sabrBootstrap: SabrBootstrap? = null,
     )
 
     private data class ExtractionBundle(
         val transportGeneration: Long,
+        val httpClient: HttpClient,
         val cipherService: YouTubeCipherService,
         val extractor: InnerTubeExtractor,
     )
@@ -376,6 +405,9 @@ object InnerTubeXPlayer {
             requireBoundedRange = this.requireBoundedRange,
             rangeChunkSizeBytes = this.rangeChunkSizeBytes,
             useRangeChunks = this.useRangeChunks,
+            // SABR 1.2.0: si el extractor usó un cliente SABR, audioUrl ya es
+            // `sabr://<videoId>` y el bootstrap va aquí para el reproductor.
+            sabrBootstrap = sabrBootstrap,
         )
     }
 }
