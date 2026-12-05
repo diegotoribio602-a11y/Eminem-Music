@@ -4503,17 +4503,6 @@ class MusicService :
         effectsProcessor: AudioEffectsProcessor,
         useAudioTrackPlaybackParams: Boolean,
     ) = object : DefaultRenderersFactory(this) {
-        init {
-            // SABR 1.2.0: activar el decodificador Opus por extensión
-            // (media3-decoder-opus, libopus dentro de la app) para el
-            // gapless sin cortes: el decodificador de la plataforma añade
-            // relleno (padding) al final de cada pista y eso corta la
-            // música entre canciones. Con EXTENSION_RENDERER_MODE_ON el
-            // Opus de la app tiene prioridad sobre el de la plataforma.
-            // Solo afecta a Opus (no hay otras extensiones en la app).
-            setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON)
-        }
-
         override fun buildAudioRenderers(
             context: Context,
             extensionRendererMode: Int,

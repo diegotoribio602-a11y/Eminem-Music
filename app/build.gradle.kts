@@ -295,9 +295,6 @@ dependencies {
     implementation(libs.media3)
     implementation(libs.media3.session)
     implementation(libs.media3.okhttp)
-    // SABR 1.2.0: decodificador Opus por extensión (libopus dentro de la
-    // app) para el gapless sin cortes — ver MusicService.createRenderersFactory.
-    implementation(libs.media3.decoder.opus)
 
     // Google Cast - only included in GMS flavor (not available in F-Droid/FOSS builds)
     "gmsImplementation"(libs.media3.cast)
