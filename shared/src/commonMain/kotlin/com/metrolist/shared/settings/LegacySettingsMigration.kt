@@ -23,6 +23,7 @@ private const val LEGACY_MIGRATION_VERSION_KEY = "settingsMigrationVersion"
 private const val LEGACY_VALUE_MIGRATION_VERSION = 2
 private const val LEGACY_MIGRATION_VERSION = 14
 private const val EMINEM_PLAYBACK_SAFETY_MIGRATION_KEY = "eminemPlaybackSafetyMigrationV1"
+private const val EMINEM_STOP_ON_RECENTS_MIGRATION_KEY = "eminemStopOnRecentsMigrationV2"
 
 private val localeSettingKeys = setOf("appLanguage", "contentLanguage", "contentCountry")
 
@@ -317,6 +318,7 @@ private val floatKeys =
 
 internal fun migrateLegacySettings(settings: KmpSettings) {
     migrateEminemPlaybackSafetyDefaults(settings)
+    migrateEminemStopOnRecentsDefault(settings)
     // Earlier migrations could mark the store complete with legacy enum names still present.
     enumTypes.keys.forEach { key ->
         val raw = settings.readStringOrNull(key) ?: return@forEach
@@ -423,6 +425,18 @@ private fun migrateEminemPlaybackSafetyDefaults(settings: KmpSettings) {
     settings.putBoolean("autoSkipNextOnError", true)
     settings.putBoolean("stopMusicOnTaskClear", false)
     settings.putBoolean(EMINEM_PLAYBACK_SAFETY_MIGRATION_KEY, true)
+}
+
+/**
+ * One-time Eminem Music 2.1.6 migration requested by Diego: closing the app
+ * from Recents must stop the music automatically, and reopening restores the
+ * last song, queue and position paused. The 2.1.5 migration stored
+ * stopMusicOnTaskClear=false, so force the new value once here.
+ */
+private fun migrateEminemStopOnRecentsDefault(settings: KmpSettings) {
+    if (settings.readBooleanOrNull(EMINEM_STOP_ON_RECENTS_MIGRATION_KEY) == true) return
+    settings.putBoolean("stopMusicOnTaskClear", true)
+    settings.putBoolean(EMINEM_STOP_ON_RECENTS_MIGRATION_KEY, true)
 }
 
 internal fun combinedAnimatedArtworkCacheLimit(

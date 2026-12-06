@@ -732,14 +732,16 @@ class LegacySettingsMigrationTest {
 
         val migrated = Settings(backing)
         assertTrue(migrated.autoSkipNextOnError)
-        assertFalse(migrated.stopMusicOnTaskClear)
+        // 2.1.6: closing from Recents stops the music (V2 migration).
+        assertTrue(migrated.stopMusicOnTaskClear)
         assertTrue(backing.getBoolean("eminemPlaybackSafetyMigrationV1", false))
+        assertTrue(backing.getBoolean("eminemStopOnRecentsMigrationV2", false))
 
         migrated.autoSkipNextOnError = false
-        migrated.stopMusicOnTaskClear = true
+        migrated.stopMusicOnTaskClear = false
         val restored = Settings(backing)
         assertFalse(restored.autoSkipNextOnError)
-        assertTrue(restored.stopMusicOnTaskClear)
+        assertFalse(restored.stopMusicOnTaskClear)
     }
 
     @Test
