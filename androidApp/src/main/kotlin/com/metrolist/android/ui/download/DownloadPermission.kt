@@ -5,40 +5,19 @@
 
 package com.metrolist.android.ui.download
 
-import android.Manifest
-import android.content.pm.PackageManager
-import android.os.Build
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.platform.LocalContext
-import androidx.core.content.ContextCompat
 
+/**
+ * Eminem Music: downloading must never interrupt listening with a system
+ * permission alert. Diego reported that tapping Download while a song was
+ * playing brought up an alert he could not identify and the song was
+ * skipped. Notification permission is optional for downloads (the download
+ * itself and its in-app announcements work without it), so the download
+ * starts immediately and no permission dialog is shown from here.
+ */
 @Composable
-fun rememberDownloadPermissionGate(): (() -> Unit) -> Unit {
-    val context = LocalContext.current
-    var pendingDownload by remember { mutableStateOf<(() -> Unit)?>(null) }
-    val launcher =
-        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { _ ->
-            val action = pendingDownload
-            pendingDownload = null
-            action?.invoke()
-        }
-
-    return remember(context, launcher) {
-        { action ->
-            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
-                ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
-            ) {
-                action()
-            } else {
-                pendingDownload = action
-                launcher.launch(Manifest.permission.POST_NOTIFICATIONS)
-            }
-        }
+fun rememberDownloadPermissionGate(): (() -> Unit) -> Unit =
+    remember {
+        { action -> action() }
     }
-}

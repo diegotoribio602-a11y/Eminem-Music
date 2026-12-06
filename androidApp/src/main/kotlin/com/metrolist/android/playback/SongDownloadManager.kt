@@ -34,9 +34,6 @@ import com.metrolist.shared.generated.resources.download_error_storage_access
 import com.metrolist.shared.generated.resources.download_error_storage_full
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.playback.IncompleteAudioDownloadException
-import com.metrolist.shared.playback.PlaybackFailureCategory
-import com.metrolist.shared.playback.PlaybackFailureClassifier
-import com.metrolist.shared.playback.findPlaybackHttpStatusCode
 import com.metrolist.shared.settings.Settings
 import com.metrolist.shared.state.GlobalYouTubeRepository
 import com.metrolist.shared.storage.DownloadedPlaylists
@@ -308,9 +305,13 @@ class SongDownloadManager(
                     resolve = { attempt -> resolve(song, attempt) },
                     isCancelled = { task.control.isCancelled },
                     profileId = { it.profileId },
-                    onTransferFailure = { resource, error, attempt ->
-                        reportDownloadTransferFailure(song, resource, error, attempt)
-                    },
+                    // Eminem Music: do NOT report download transfer failures
+                    // to the playback resolver. Reporting invalidates
+                    // attestation and cancels resolution flights for this
+                    // song, which can kill the song Diego is currently
+                    // listening to and skip to the next one. The download
+                    // strategies already exclude failed profiles locally.
+                    onTransferFailure = { _, _, _ -> },
                 ) { resource ->
                     audioCacheManager.downloadSong(
                         song = song,
@@ -515,49 +516,6 @@ class SongDownloadManager(
             refresh = attempt.refresh,
             excludedProfiles = attempt.excludedProfiles,
         )
-    }
-
-    /**
-     * A download transfer can prove that a resolved stream is dead even
-     * though extraction succeeded. Mirror playback recovery for the failures
-     * that mean "this profile/token was rejected": recording them lets the
-     * resolver invalidate attestation and skip that profile on the next
-     * download strategy instead of resolving the same dead stream again.
-     * Storage and incomplete-file failures are download-specific, so they are
-     * not reported as playback failures.
-     */
-    private suspend fun reportDownloadTransferFailure(
-        song: SongItem,
-        resource: PlaybackResource,
-        error: Exception,
-        attempt: DownloadResourceAttempt,
-    ) {
-        val category = PlaybackFailureClassifier.fromThrowable(error)
-        if (category != PlaybackFailureCategory.CDN_FORBIDDEN &&
-            category != PlaybackFailureCategory.TOKEN &&
-            category != PlaybackFailureCategory.SABR_ATTESTATION
-        ) {
-            return
-        }
-        val resolver = GlobalYouTubeRepository.streamResolver ?: return
-        try {
-            resolver.reportPlaybackFailure(
-                videoId = song.id,
-                clientName = resource.clientName,
-                responseCode = error.findPlaybackHttpStatusCode(),
-                profileId = resource.profileId,
-                hints =
-                    song.toContentHints().forAudioDownload(
-                        preferSabr = attempt.preferSabr,
-                        allowSabr = attempt.allowSabr,
-                    ),
-                category = category,
-            )
-        } catch (cancelled: CancellationException) {
-            throw cancelled
-        } catch (reportError: Exception) {
-            Timber.tag(TAG).w(reportError, "could not record download stream failure songId=%s", song.id)
-        }
     }
 
     /**
