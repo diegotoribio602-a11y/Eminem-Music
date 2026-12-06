@@ -255,7 +255,7 @@ android {
         applicationId = "com.diego.eminemmusic"
         minSdk = 24
         targetSdk = 36
-        versionCode = 16
+        versionCode = 17
         versionName = appVersion
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

@@ -440,6 +440,9 @@ class MusicService :
                 isCasting = { castManager.state.value.isConnected },
                 sabrPlaybackCache = audioCacheManager.sabrPlaybackCache,
             )
+        AudioCacheManager.currentlyPlayingSongId = {
+            if (::player.isInitialized) player.currentSong.value?.id else null
+        }
         restorePlaybackParameters()
         queueCoordinator =
             AndroidQueueCoordinator(
@@ -1267,6 +1270,70 @@ class MusicService :
         }
     }
 
+    /**
+     * Diego reported (2026-12-06) that downloading the song that is
+     * playing, when the download takes long, makes the app announce
+     * "no se pudo reproducir" and skip to the next song, even though the
+     * song then appears downloaded. A slow download can disturb the
+     * playing stream (shared session/bandwidth) and publishing it used
+     * to delete the previous cache file under the player. When the
+     * failed song is being downloaded (or just finished), recover the
+     * SAME song silently from the downloaded file at the same position
+     * instead of announcing an error or skipping. Waits briefly for a
+     * still-running download to publish.
+     */
+    private suspend fun recoverSameSongFromUserDownload(
+        song: SongItem,
+        failedPlaybackInstanceId: Long,
+        queueRequestId: Long,
+    ): Boolean {
+        if (!audioCacheManager.isUserDownloadActiveOrRecent(song.id) &&
+            !audioCacheManager.isDownloaded(song.id)
+        ) {
+            return false
+        }
+        val deadline = SystemClock.elapsedRealtime() + 90_000L
+        while (SystemClock.elapsedRealtime() < deadline) {
+            if (player.currentPlaybackInstanceId != failedPlaybackInstanceId ||
+                player.latestQueuePlaybackRequestId != queueRequestId ||
+                player.currentSong.value?.id != song.id
+            ) {
+                return false
+            }
+            val local = audioCacheManager.getCachedPlaybackResource(song, touch = false)
+            if (local != null && audioCacheManager.isDownloaded(song.id)) {
+                val recovered =
+                    player.prepareAndPlay(
+                        song = song,
+                        resource = local,
+                        positionMs = player.getRealtimePositionMs(),
+                        resumePlayback = player.wantsPlayback,
+                        positionMsProvider = player::getRealtimePositionMs,
+                        playWhenReadyProvider = { player.wantsPlayback },
+                        shouldCommit = {
+                            player.currentPlaybackInstanceId == failedPlaybackInstanceId &&
+                                player.latestQueuePlaybackRequestId == queueRequestId &&
+                                player.currentSong.value?.id == song.id
+                        },
+                        recoveryPlaybackInstanceId = failedPlaybackInstanceId,
+                        seekSource = PlaybackSeekSource("recovery", mapOf("reason" to "user-download")),
+                    )
+                if (recovered) {
+                    PlaybackEventLog.info(
+                        PlaybackEventKind.RECOVERY,
+                        "Recovered same song from user download without skipping.",
+                        videoId = song.id,
+                    )
+                    return true
+                }
+                return false
+            }
+            if (!audioCacheManager.isUserDownloadActiveOrRecent(song.id)) return false
+            delay(500L)
+        }
+        return false
+    }
+
     private suspend fun handleStreamFailure(
         failure: PlaybackFailure,
         freshAudioSession: Boolean = false,
@@ -1326,7 +1393,9 @@ class MusicService :
             )
             return
         }
-        if (isCorruptCachedAudioFailure(player.currentPlaybackResource.value, failure.cause)) {
+        if (isCorruptCachedAudioFailure(player.currentPlaybackResource.value, failure.cause) &&
+            !audioCacheManager.isUserDownloadActiveOrRecent(videoId)
+        ) {
             val removed = audioCacheManager.removeCorruptCache(videoId)
             PlaybackEventLog.warn(
                 PlaybackEventKind.RECOVERY,
@@ -1339,6 +1408,7 @@ class MusicService :
         transitions.cancelAndroidCrossfade()
         transitions.cancelNextTrackPreload()
         if (!PlaybackRecoveryPolicy.canRecover(failure)) {
+            if (recoverSameSongFromUserDownload(song, failedPlaybackInstanceId, queueRequestId)) return
             failure.cause?.let { cause ->
                 PlaybackErrorReporter.report(
                     cause,
@@ -1618,6 +1688,7 @@ class MusicService :
                     ),
                 error = lastFailure,
             )
+            if (recoverSameSongFromUserDownload(song, failedPlaybackInstanceId, queueRequestId)) return
             if (networkFailure) player.pause()
             player.finishInterruptedPlayback(failedPlaybackInstanceId, player.getRealtimePositionMs())
             streamRecoveryBudget = null

@@ -267,6 +267,8 @@ class AudioCacheManager(
 ) {
     private val downloadedArtwork = DownloadedArtwork(context)
     private val activeDownloads = mutableSetOf<String>()
+    private val activeUserDownloads = mutableSetOf<String>()
+    private val recentlyCompletedUserDownloads = ConcurrentHashMap<String, Long>()
     private val activeAudioFiles = mutableSetOf<File>()
     private val manuallyRemovedCacheSongs = ConcurrentHashMap<String, Long>()
     private val storageLock = AudioStorageLock()
@@ -891,7 +893,26 @@ class AudioCacheManager(
         onProgress: (downloadedBytes: Long, totalBytes: Long?) -> Unit = { _, _ -> },
     ) = withContext(Dispatchers.IO) {
         requireDownloadableAudioResource(resource)
-        storageLock.song(song.id) { storeAudioFile(song, resource, KIND_DOWNLOAD, control, onProgress) }
+        synchronized(activeUserDownloads) { activeUserDownloads.add(song.id) }
+        try {
+            storageLock.song(song.id) { storeAudioFile(song, resource, KIND_DOWNLOAD, control, onProgress) }
+            recentlyCompletedUserDownloads[song.id] = System.currentTimeMillis()
+        } finally {
+            synchronized(activeUserDownloads) { activeUserDownloads.remove(song.id) }
+        }
+    }
+
+    /**
+     * True while Diego's own download of this song is running, and for a
+     * short window after it finishes. Playback recovery uses this to tell
+     * "the download disturbed the stream" apart from a genuine failure:
+     * in that case the same song must be recovered silently from the
+     * downloaded file instead of announcing an error and skipping.
+     */
+    fun isUserDownloadActiveOrRecent(songId: String): Boolean {
+        if (synchronized(activeUserDownloads) { songId in activeUserDownloads }) return true
+        val completedAt = recentlyCompletedUserDownloads[songId] ?: return false
+        return System.currentTimeMillis() - completedAt < RECENT_USER_DOWNLOAD_WINDOW_MS
     }
 
     @OptIn(ExperimentalCoilApi::class)
@@ -1120,7 +1141,16 @@ class AudioCacheManager(
                 if (path != previous?.filePath) deleteAudio(path)
                 throw e
             }
-            if (previous != null && previous.filePath != path && !deleteAudio(previous.filePath)) {
+            // Never delete the previous file of the song that is playing
+            // right now: the player may still be reading it, and deleting
+            // it when a slow download finally publishes makes playback
+            // fail ("no se pudo reproducir") and skip to another song,
+            // even though the song just finished downloading. The
+            // orphaned cache copy is harmless and cleaned by eviction.
+            val playingSongId = runCatching { currentlyPlayingSongId?.invoke() }.getOrNull()
+            if (previous != null && previous.filePath != path && previous.songId != playingSongId &&
+                !deleteAudio(previous.filePath)
+            ) {
                 Timber.tag(TAG).w("Could not remove previous audio songId=%s", previous.songId)
             }
             path
@@ -1809,6 +1839,15 @@ class AudioCacheManager(
         }
 
     companion object {
+        /**
+         * Set by MusicService so publishing a download never deletes the
+         * audio file of the song that is currently playing.
+         */
+        @Volatile
+        var currentlyPlayingSongId: (() -> String?)? = null
+
+        private const val RECENT_USER_DOWNLOAD_WINDOW_MS = 120_000L
+
         const val LOCATION_INTERNAL = "INTERNAL"
         const val LOCATION_SHARED_MEDIA = "SHARED_MEDIA"
         const val LOCATION_CUSTOM = "CUSTOM"
