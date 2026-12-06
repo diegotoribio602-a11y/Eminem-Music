@@ -13,6 +13,7 @@ import com.metrolist.innertubex.extraction.TokenProvider
 import com.metrolist.innertubex.extraction.TokenProviderCapabilities
 import com.metrolist.innertubex.extraction.strategy.ClientFailureKind
 import com.metrolist.innertubex.extraction.strategy.ClientHealthScope
+import com.metrolist.innertubex.extraction.strategy.PlaybackClientCatalog
 import com.metrolist.innertubex.sabr.SabrBootstrap
 import com.metrolist.innertubex.sabr.SabrProtocolException
 import com.metrolist.shared.api.musicvideo.CounterpartPositionMap
@@ -75,7 +76,7 @@ import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.milliseconds
 
 class DefaultStreamResolverTest {
-    private val cutoffProfiles = setOf("VISIONOS_0_1__nopo", "VISIONOS_SABR__nopo")
+    private val cutoffProfiles = PlaybackClientCatalog.manifests.map { "${it.id}__nopo" }.toSet()
     private val previousNetwork = PlaybackNetworkStateStore.current
     private val hlsMasterUrl = "https://manifest.googlevideo.com/api/manifest/hls_playlist/test/playlist/index.m3u8"
     private val hlsMasterPlaylist =
@@ -712,10 +713,9 @@ class DefaultStreamResolverTest {
                     assertEquals("WEB_SABR__po", replacement.profileId)
                     assertTrue(extractor.lastExcludedClients.orEmpty().containsAll(cutoffProfiles))
                 }
-                assertFailsWith<StreamResolveException> {
-                    resolver.resolve("probe", ContentHints(playbackClientOverrideId = "VISIONOS_0_1"))
-                }
-                assertTrue(extractor.lastExcludedClients.orEmpty().containsAll(cutoffProfiles))
+                val probe = resolver.resolve("probe", ContentHints(playbackClientOverrideId = "VISIONOS_0_1"))
+                assertEquals("VISIONOS_0_1__nopo", probe.profileId)
+                assertEquals(emptySet(), extractor.lastExcludedClients)
             } finally {
                 resolver.close()
             }
@@ -951,18 +951,19 @@ class DefaultStreamResolverTest {
         }
 
     @Test
-    fun tokenlessVisionIsNeverSelectedIncludingSabrFirstAndRefresh() =
+    fun tokenlessVisionRemainsTheLastResortIncludingSabrFirstAndRefresh() =
         runBlocking {
-            for (profile in cutoffProfiles) {
+            for (profile in listOf("VISIONOS_0_1__nopo", "VISIONOS_SABR__nopo")) {
                 for (override in listOf(null, "SABR_FIRST")) {
                     val extractor = RecordingStreamExtractor(listOf("VISIONOS" to profile))
                     val resolver =
                         DefaultStreamResolver(extractor, InnerTube(HttpClient(MockEngine { respondOk() })), networkStateFlow = null)
                     try {
                         val hints = ContentHints(playbackClientOverrideId = override)
-                        assertFailsWith<StreamResolveException> { resolver.resolve("video", hints) }
-                        assertFailsWith<StreamResolveException> { resolver.refresh("video", hints) }
-                        assertTrue(profile in extractor.lastExcludedClients.orEmpty())
+                        assertEquals(profile, resolver.resolve("video", hints).profileId)
+                        assertEquals(profile, resolver.refresh("video", hints).profileId)
+                        assertFalse(profile in extractor.lastExcludedClients.orEmpty())
+                        assertTrue("WEB_REMIX__po" in extractor.lastExcludedClients.orEmpty())
                     } finally {
                         resolver.close()
                     }
