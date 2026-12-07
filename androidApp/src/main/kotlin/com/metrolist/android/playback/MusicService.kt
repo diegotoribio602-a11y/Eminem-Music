@@ -1284,7 +1284,7 @@ class MusicService :
                             "La canción queda pausada; toca reproducir para intentarlo de nuevo"
                     } else {
                         "YouTube pide iniciar sesión para esa canción. " +
-                            "Toca Perfil y luego Iniciar sesión, y vuelve a tocar reproducir"
+                            "Toca Perfil y luego Iniciar sesión con Google, y vuelve a tocar reproducir"
                     },
             )
             return
@@ -3915,7 +3915,7 @@ internal fun playbackFailureReasonSpanish(
     needsLogin: Boolean = false,
 ): String =
     when {
-        needsLogin -> "YouTube pide iniciar sesión para esa canción. Toca Perfil y luego Iniciar sesión, y vuelve a tocar reproducir."
+        needsLogin -> "YouTube pide iniciar sesión para esa canción. Toca Perfil y luego Iniciar sesión con Google, y vuelve a tocar reproducir."
         !networkConnected -> "No hay conexión y esa canción no está descargada."
         category == PlaybackFailureCategory.NETWORK || category == PlaybackFailureCategory.TIMEOUT ->
             "La conexión se interrumpió mientras se cargaba el audio."
