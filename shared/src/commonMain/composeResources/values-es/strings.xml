@@ -228,7 +228,7 @@
     <string name="hide_from_library">Ocultar de la biblioteca</string>
     <string name="hide_from_library_local">Ocultar localmente</string>
     <string name="hide_explicit">Ocultar contenido explícito</string>
-    <string name="hide_explicit_desc">Ocultar canciones explícitas al navegar, buscar y reproducir</string>
+    <string name="hide_explicit_desc">Si está activado, las canciones explícitas no suenan: se excluyen al navegar, buscar y de las colas (reproducir todo, aleatoria y radio). Desactivado, todas las canciones suenan, explícitas o no, sin alerta ni salto</string>
     <string name="explicit_only">Solo canciones explícitas</string>
     <string name="explicit_only_desc">Ocultar canciones que no están marcadas como explícitas</string>
     <string name="action_backup">Copia de seguridad</string>

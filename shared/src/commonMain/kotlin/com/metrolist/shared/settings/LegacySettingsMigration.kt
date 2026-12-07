@@ -24,6 +24,7 @@ private const val LEGACY_VALUE_MIGRATION_VERSION = 2
 private const val LEGACY_MIGRATION_VERSION = 14
 private const val EMINEM_PLAYBACK_SAFETY_MIGRATION_KEY = "eminemPlaybackSafetyMigrationV1"
 private const val EMINEM_STOP_ON_RECENTS_MIGRATION_KEY = "eminemStopOnRecentsMigrationV2"
+private const val EMINEM_ALLOW_EXPLICIT_MIGRATION_KEY = "eminemAllowExplicitMigrationV3"
 
 private val localeSettingKeys = setOf("appLanguage", "contentLanguage", "contentCountry")
 
@@ -319,6 +320,7 @@ private val floatKeys =
 internal fun migrateLegacySettings(settings: KmpSettings) {
     migrateEminemPlaybackSafetyDefaults(settings)
     migrateEminemStopOnRecentsDefault(settings)
+    migrateEminemAllowExplicitDefault(settings)
     // Earlier migrations could mark the store complete with legacy enum names still present.
     enumTypes.keys.forEach { key ->
         val raw = settings.readStringOrNull(key) ?: return@forEach
@@ -437,6 +439,21 @@ private fun migrateEminemStopOnRecentsDefault(settings: KmpSettings) {
     if (settings.readBooleanOrNull(EMINEM_STOP_ON_RECENTS_MIGRATION_KEY) == true) return
     settings.putBoolean("stopMusicOnTaskClear", true)
     settings.putBoolean(EMINEM_STOP_ON_RECENTS_MIGRATION_KEY, true)
+}
+
+/**
+ * One-time Eminem Music 2.1.19 migration requested by Diego: explicit and
+ * non-explicit songs all play by default, with no alert and no skip. A
+ * stored hideExplicit/explicitOnly value from an earlier install could
+ * silently filter explicit songs out of queues, so force both off once
+ * here. Afterwards the "Ocultar contenido explícito" switch in Settings
+ * is respected: turning it on blocks explicit songs again.
+ */
+private fun migrateEminemAllowExplicitDefault(settings: KmpSettings) {
+    if (settings.readBooleanOrNull(EMINEM_ALLOW_EXPLICIT_MIGRATION_KEY) == true) return
+    settings.putBoolean("hideExplicit", false)
+    settings.putBoolean("explicitOnly", false)
+    settings.putBoolean(EMINEM_ALLOW_EXPLICIT_MIGRATION_KEY, true)
 }
 
 internal fun combinedAnimatedArtworkCacheLimit(

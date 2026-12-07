@@ -676,7 +676,7 @@
     <!-- Translators: Imperative action label for hide explicit in the settings. -->
     <string name="hide_explicit">Hide explicit content</string>
     <!-- Translators: Supporting text beneath the hide explicit option in the settings. -->
-    <string name="hide_explicit_desc">Hide explicit songs from browsing, search, and playback</string>
+    <string name="hide_explicit_desc">When on, explicit songs do not play: they are excluded from browsing, search, and queues (play all, shuffle, and radio). When off, every song plays, explicit or not, with no alert or skip</string>
     <!-- Translators: Imperative action label for explicit only in the settings. -->
     <string name="explicit_only">Explicit songs only</string>
     <!-- Translators: Supporting text beneath the explicit only option in the settings. -->
