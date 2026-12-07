@@ -83,8 +83,10 @@ internal fun playbackNeedsSignIn(error: Throwable?): Boolean =
                 } == true
         }
 
-internal fun automotivePlaybackErrorCode(error: Throwable?): Int {
-    if (playbackNeedsSignIn(error)) return PlaybackException.ERROR_CODE_AUTHENTICATION_EXPIRED
+internal fun automotivePlaybackErrorCode(error: Throwable?, signedIn: Boolean = false): Int {
+    // A signed-in user must never be told to sign in: YouTube rejecting a
+    // copy despite the session is not an authentication-expired verdict.
+    if (!signedIn && playbackNeedsSignIn(error)) return PlaybackException.ERROR_CODE_AUTHENTICATION_EXPIRED
     return when (PlaybackFailureClassifier.fromThrowable(error)) {
         PlaybackFailureCategory.NETWORK -> PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED
         PlaybackFailureCategory.TIMEOUT -> PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT

@@ -150,6 +150,7 @@ class DefaultStreamResolver(
     private var networkGeneration = 0L
     private var closed = false
     private var currentNetworkScope = networkState().cacheScope()
+    private var lastSessionIdentityFingerprint: String? = null
 
     init {
         require(resolveTimeoutMs > 0L) { "Stream resolve timeout must be positive" }
@@ -401,6 +402,7 @@ class DefaultStreamResolver(
         if (preferLocal && (!hints.wantVideo || !networkState().connected) && hints.playbackClientOverrideId == null) {
             localAudioSource?.resolve(videoId, sourceSong)?.let { return it }
         }
+        syncPersistedSessionToInnerTube()
         val sessionFingerprint = playbackSessionFingerprint()
         val sessionIdentityFingerprint = playbackSessionIdentityFingerprint()
         val scope = networkState()
@@ -423,6 +425,21 @@ class DefaultStreamResolver(
             stateMutex.withLock {
                 check(!closed) { "Stream resolver is closed" }
                 pruneExpiredState(nowMs)
+                if (lastSessionIdentityFingerprint != null &&
+                    lastSessionIdentityFingerprint != sessionIdentityFingerprint
+                ) {
+                    // Sign-in (or account change) must not inherit guest-era
+                    // failures, cached streams or in-flight guest resolves.
+                    failedProfiles.clear()
+                    resourceCache.clear()
+                    (normalFlights.values + refreshFlights.values).forEach {
+                        it.deferred.cancel(ResolutionInvalidatedException("Playback session changed"))
+                    }
+                    normalFlights.clear()
+                    refreshFlights.clear()
+                    videoGenerations.clear()
+                }
+                lastSessionIdentityFingerprint = sessionIdentityFingerprint
                 if (!refresh) {
                     refreshFlights[key]
                         ?.takeIf {
@@ -903,7 +920,15 @@ class DefaultStreamResolver(
                     YtLogger.w(TAG, "alternate track lookup failed type=${e::class.simpleName ?: "unknown"}")
                     emptyList()
                 }
-            for (alternate in alternates.take(MAX_ALTERNATE_TRACK_ATTEMPTS)) {
+            val rankedAlternates = alternates.take(MAX_ALTERNATE_TRACK_ATTEMPTS)
+            val cleanAlternate = alternates.firstOrNull { !it.isExplicit }
+            val alternatesToTry =
+                if (cleanAlternate != null && rankedAlternates.none { it.id == cleanAlternate.id }) {
+                    rankedAlternates.dropLast(1) + cleanAlternate
+                } else {
+                    rankedAlternates
+                }
+            for (alternate in alternatesToTry) {
                 if (alternate.id == videoId || alternate.id == extractVideoId) continue
                 val alternateHints =
                     extractHints.copy(
@@ -1144,6 +1169,31 @@ class DefaultStreamResolver(
             }
             extractionCooldown
         }
+    }
+
+    /**
+     * The persisted session (what Perfil shows) is the source of truth.
+     * If sign-in saved it but this process's InnerTube still carries the
+     * guest session, every playback profile would keep asking YouTube as
+     * a guest and age-gated copies would be refused as LOGIN_REQUIRED
+     * even though the user is signed in. Re-sync before resolving.
+     */
+    private fun syncPersistedSessionToInnerTube() {
+        val cookie = Settings.shared.innerTubeCookie
+        if (!cookie.contains("SAPISID") && !cookie.contains("PAPISID")) return
+        val session = innerTube.sessionSnapshot()
+        val visitorData = Settings.shared.visitorData.takeIf { it.isNotEmpty() }
+        val dataSyncId = Settings.shared.dataSyncId.takeIf { it.isNotEmpty() }
+        val authUser = Settings.shared.innerTubeAuthUser.ifBlank { "0" }
+        if (session.cookie == cookie &&
+            session.visitorData == visitorData &&
+            session.dataSyncId == dataSyncId &&
+            session.authUser == authUser
+        ) {
+            return
+        }
+        innerTube.replaceSession(cookie, visitorData, dataSyncId, authUser, useLoginForBrowse = true)
+        YtLogger.d(TAG, "persisted signed-in session synced to playback resolver")
     }
 
     private fun playbackSessionFingerprint(): String {
