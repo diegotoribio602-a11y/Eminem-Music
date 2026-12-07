@@ -40,6 +40,7 @@ import com.metrolist.shared.auth.YouTubeSyncState
 import com.metrolist.shared.auth.invalidateYouTubeSession
 import com.metrolist.shared.auth.invalidateYouTubeSessionIfCurrent
 import com.metrolist.shared.auth.isExpiredYouTubeSessionResponse
+import com.metrolist.shared.constants.Eminem
 import com.metrolist.shared.constants.filterEminem
 import com.metrolist.shared.db.MusicDatabase
 import com.metrolist.shared.db.OfflineSongAvailability
@@ -851,6 +852,10 @@ class YouTubeRepository(
                 val result = getAllBrowseItems(browseId, params)
                 check(result.complete) { "Artist songs pagination ended before the final page" }
                 result.items
+            }.let { songs ->
+                // Eminem Music: Reproducir todo y Reproduccion aleatoria solo
+                // ponen en cola canciones de Eminem.
+                if (channelId == Eminem.BROWSE_ID) songs.filterEminem() else songs
             }
         } catch (e: CancellationException) {
             throw e

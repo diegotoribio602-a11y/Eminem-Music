@@ -280,6 +280,7 @@ class MusicService :
     private val audioCacheManager: AudioCacheManager by inject()
     private val musicVideoResolver: MusicVideoResolver by inject()
     private val database: MusicDatabase by inject()
+    private val songDownloadManager: SongDownloadManager by inject()
     private val widgetManager: MetrolistWidgetManager by inject()
 
     lateinit var player: AndroidPlaybackPlayer
@@ -1321,7 +1322,11 @@ class MusicService :
         failedPlaybackInstanceId: Long,
         queueRequestId: Long,
     ): Boolean {
-        if (!audioCacheManager.isUserDownloadActiveOrRecent(song.id) &&
+        // A download still queued (not yet storing bytes) is not "active"
+        // in the cache manager, but it is exactly the slow-download case
+        // that must recover silently instead of announcing and skipping.
+        if (!songDownloadManager.isDownloadPending(song.id) &&
+            !audioCacheManager.isUserDownloadActiveOrRecent(song.id) &&
             !audioCacheManager.isDownloaded(song.id)
         ) {
             return false
@@ -1362,7 +1367,11 @@ class MusicService :
                 }
                 return false
             }
-            if (!audioCacheManager.isUserDownloadActiveOrRecent(song.id)) return false
+            if (!songDownloadManager.isDownloadPending(song.id) &&
+                !audioCacheManager.isUserDownloadActiveOrRecent(song.id)
+            ) {
+                return false
+            }
             delay(500L)
         }
         return false
