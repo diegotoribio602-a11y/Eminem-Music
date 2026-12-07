@@ -79,7 +79,7 @@ object MusicVideoMatcher {
                     candidate.musicVideoType?.contains("LIVE", ignoreCase = true) != true &&
                     cleanCoreTitle(candidate.title) == sourceTitle &&
                     (source.isExplicit || !candidate.isExplicit) &&
-                    alternateArtistMatches(candidate, sourceArtistIds, sourceArtistNames) &&
+                    alternateArtistMatches(candidate, source, sourceArtistIds, sourceArtistNames) &&
                     alternateDurationCompatible(sourceDuration, candidate.duration)
             }
         return eligible.minWithOrNull(
@@ -98,15 +98,24 @@ object MusicVideoMatcher {
 
     private fun alternateArtistMatches(
         candidate: SongItem,
+        source: SongItem,
         sourceArtistIds: Set<String>,
         sourceArtistNames: Set<String>,
     ): Boolean {
-        if (candidate.sharesArtistId(sourceArtistIds)) return true
         val candidateNames = candidate.artists.map { normalizeName(it.name) }.filter { it.isNotBlank() }
-        if (sourceArtistNames.isNotEmpty()) return candidateNames.any { it in sourceArtistNames }
-        // Eminem Music only ever queues Eminem; without source artist metadata
-        // still refuse a same-title song by somebody else.
-        return candidateNames.any { it == "eminem" }
+        // Eminem Music is Eminem-only: when the selected song is Eminem's
+        // (or artist metadata is missing), the alternate copy must be
+        // Eminem's too, never a same-title song by a featured/other artist.
+        if (sourceArtistNames.isEmpty() || "eminem" in sourceArtistNames) {
+            val eminemIds =
+                source.artists
+                    .filter { normalizeName(it.name) == "eminem" }
+                    .mapNotNull { it.id }
+                    .toSet()
+            return candidateNames.any { it == "eminem" } || candidate.sharesArtistId(eminemIds)
+        }
+        if (candidate.sharesArtistId(sourceArtistIds)) return true
+        return candidateNames.any { it in sourceArtistNames }
     }
 
     private fun alternateDurationCompatible(

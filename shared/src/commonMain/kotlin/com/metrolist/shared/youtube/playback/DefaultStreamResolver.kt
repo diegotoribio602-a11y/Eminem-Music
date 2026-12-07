@@ -858,8 +858,9 @@ class DefaultStreamResolver(
                     sabr?.cancel()
                 }
             }
-        // Eminem Music 2.1.20: one alternate-copy attempt before giving up.
-        // An explicit/age-gated album track (e.g. "Just Don't Give a Fuck")
+        // Eminem Music 2.1.20: one alternate-copy attempt before giving up,
+        // for ANY song that fails resolution, not one specific title. An
+        // explicit/age-gated album track (e.g. "Just Don't Give a Fuck")
         // can be rejected by every profile for that specific videoId while
         // the same song on another album plays fine; skipping it solely for
         // that is wrong when the explicit filter is off. Search for another
