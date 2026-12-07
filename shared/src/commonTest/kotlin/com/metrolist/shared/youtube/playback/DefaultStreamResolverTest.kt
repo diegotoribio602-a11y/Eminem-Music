@@ -135,6 +135,98 @@ class DefaultStreamResolverTest {
         }
 
     @Test
+    fun ageRestrictedExplicitTrackPlaysAnotherCopyOfTheSameSong() =
+        runBlocking {
+            val song =
+                SongItem(
+                    id = "original",
+                    title = "Just Don't Give a Fuck",
+                    thumbnail = null,
+                    artists = listOf(ArtistTiny(id = "eminem-id", name = "Eminem")),
+                    album = null,
+                    duration = 227L,
+                    isExplicit = true,
+                    musicVideoType = "MUSIC_VIDEO_TYPE_ATV",
+                )
+            val alternate = song.copy(id = "alternate", duration = 228L)
+            val cleanCopy = song.copy(id = "clean", isExplicit = false)
+            val otherArtist =
+                song.copy(id = "other", artists = listOf(ArtistTiny(id = "someone", name = "Someone Else")))
+            val farDuration = song.copy(id = "far", duration = 400L)
+            var searches = 0
+            val musicVideoResolver =
+                MusicVideoResolver(
+                    search = { _, _ ->
+                        searches++
+                        SearchResultPage(listOf(song, cleanCopy, otherArtist, farDuration, alternate))
+                    },
+                    counterpartLookup = { null },
+                    albumLookup = { null },
+                    songLookup = { null },
+                    settings = Settings(MapSettings()),
+                )
+            val extractedIds = mutableListOf<String>()
+            val extractor =
+                object : StreamExtractor {
+                    override suspend fun prewarm() = Unit
+
+                    override suspend fun extract(
+                        videoId: String,
+                        hints: ContentHints,
+                        excludedClients: Set<String>,
+                        audioQuality: AudioQuality,
+                        clientPlaybackNonce: String,
+                    ): ExtractedStream? {
+                        extractedIds += videoId
+                        if (videoId == song.id) {
+                            throw StreamResolveException(
+                                StreamResolveException.Reason.AGE_RESTRICTED,
+                                "Age restricted",
+                            )
+                        }
+                        return ExtractedStream(
+                            videoId = videoId,
+                            audioUrl = "https://example.test/$videoId/${audioQuality.name}",
+                            videoUrl = null,
+                            headers = emptyMap(),
+                            loudnessDb = null,
+                            expiresAt = null,
+                            contentLengthBytes = null,
+                            itag = 251,
+                            mimeType = "audio/webm",
+                            codecs = "opus",
+                            bitrate = null,
+                            sampleRate = null,
+                            clientName = "WEB_REMIX",
+                            profileId = "WEB_REMIX__po",
+                            requireBoundedRange = false,
+                            rangeChunkSizeBytes = 0L,
+                            streamDiagnostics = null,
+                            sabrBootstrap = null,
+                        )
+                    }
+                }
+            val resolver =
+                DefaultStreamResolver(
+                    extractor,
+                    InnerTube(HttpClient(MockEngine { respondOk() })),
+                    musicVideoResolver = musicVideoResolver,
+                    networkStateFlow = null,
+                )
+            try {
+                val resource = resolver.resolve(song.id, ContentHints(isExplicit = true), AudioQuality.AUTO, song)
+                // Queue identity stays the selected song; the stream is the alternate copy.
+                assertEquals(song.id, resource.videoId)
+                assertEquals(alternate.id, resource.musicVideoId)
+                assertTrue(resource.url.contains(alternate.id))
+                assertEquals(1, searches)
+                assertEquals(alternate.id, extractedIds.last())
+            } finally {
+                resolver.close()
+            }
+        }
+
+    @Test
     @OptIn(ExperimentalCoroutinesApi::class)
     fun slowAutomaticDirectAudioFallsBackToSabrBeforeTheQueueDeadline() =
         runTest {

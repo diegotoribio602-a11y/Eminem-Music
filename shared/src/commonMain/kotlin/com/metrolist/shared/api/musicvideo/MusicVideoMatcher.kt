@@ -47,6 +47,87 @@ object MusicVideoMatcher {
         )
     }
 
+    /**
+     * Finds another copy of the same song (different videoId) to play when the
+     * selected copy cannot be resolved, e.g. an explicit/age-gated album track
+     * that every playback profile rejects while the same song on another album
+     * (or the official audio) plays fine. Strict on purpose: same core title,
+     * same artist, duration within [ALTERNATE_DURATION_TOLERANCE_SECONDS] when
+     * both durations are known, never live/podcast/uploaded/local. An explicit
+     * source prefers an explicit alternate (a clean one is only a last resort
+     * so the song still plays); a clean source never gets an explicit alternate.
+     */
+    fun findAlternateTrackMatch(
+        source: SongItem,
+        candidates: List<YTItem>,
+    ): SongItem? {
+        val sourceTitle = cleanCoreTitle(source.title)
+        if (sourceTitle.isBlank()) return null
+        val sourceArtistIds = source.artists.mapNotNull { it.id }.toSet()
+        val sourceArtistNames =
+            source.artists
+                .map { normalizeName(it.name) }
+                .filter { it.isNotBlank() }
+                .toSet()
+        val sourceDuration = source.duration?.takeIf { it > 0L }
+        val eligible =
+            candidates.filterIsInstance<SongItem>().filter { candidate ->
+                candidate.id != source.id &&
+                    !candidate.isLocal &&
+                    !candidate.isUploaded &&
+                    candidate.podcastId == null &&
+                    candidate.musicVideoType?.contains("LIVE", ignoreCase = true) != true &&
+                    cleanCoreTitle(candidate.title) == sourceTitle &&
+                    (source.isExplicit || !candidate.isExplicit) &&
+                    alternateArtistMatches(candidate, sourceArtistIds, sourceArtistNames) &&
+                    alternateDurationCompatible(sourceDuration, candidate.duration)
+            }
+        return eligible.minWithOrNull(
+            compareBy<SongItem> { if (it.isExplicit == source.isExplicit) 0 else 1 }
+                .thenBy { alternateTypeRank(it) }
+                .thenBy { candidate ->
+                    val candidateDuration = candidate.duration?.takeIf { it > 0L }
+                    if (sourceDuration != null && candidateDuration != null) {
+                        abs(sourceDuration - candidateDuration)
+                    } else {
+                        Long.MAX_VALUE
+                    }
+                },
+        )
+    }
+
+    private fun alternateArtistMatches(
+        candidate: SongItem,
+        sourceArtistIds: Set<String>,
+        sourceArtistNames: Set<String>,
+    ): Boolean {
+        if (candidate.sharesArtistId(sourceArtistIds)) return true
+        val candidateNames = candidate.artists.map { normalizeName(it.name) }.filter { it.isNotBlank() }
+        if (sourceArtistNames.isNotEmpty()) return candidateNames.any { it in sourceArtistNames }
+        // Eminem Music only ever queues Eminem; without source artist metadata
+        // still refuse a same-title song by somebody else.
+        return candidateNames.any { it == "eminem" }
+    }
+
+    private fun alternateDurationCompatible(
+        sourceDuration: Long?,
+        candidateDuration: Long?,
+    ): Boolean {
+        val candidate = candidateDuration?.takeIf { it > 0L } ?: return true
+        if (sourceDuration == null) return true
+        return abs(sourceDuration - candidate) <= ALTERNATE_DURATION_TOLERANCE_SECONDS
+    }
+
+    private fun alternateTypeRank(candidate: SongItem): Int =
+        when {
+            parseMusicVideoType(candidate.musicVideoType) == MusicVideoType.ATV -> 0
+            candidate.isOfficialMusicVideo -> 1
+            !candidate.isVideoSong -> 2
+            else -> 3
+        }
+
+    private const val ALTERNATE_DURATION_TOLERANCE_SECONDS = 10L
+
     fun findBestMatch(
         track: SongItem,
         candidates: List<YTItem>,

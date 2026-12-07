@@ -673,7 +673,7 @@ class DefaultStreamResolver(
                 },
         )
 
-        val extractVideoId: String
+        var extractVideoId: String
         var counterpartSource: String? = null
         var counterpartPositionMap: CounterpartPositionMap? = null
         var extractWantVideo: Boolean = hints.wantVideo
@@ -858,6 +858,93 @@ class DefaultStreamResolver(
                     sabr?.cancel()
                 }
             }
+        // Eminem Music 2.1.20: one alternate-copy attempt before giving up.
+        // An explicit/age-gated album track (e.g. "Just Don't Give a Fuck")
+        // can be rejected by every profile for that specific videoId while
+        // the same song on another album plays fine; skipping it solely for
+        // that is wrong when the explicit filter is off. Search for another
+        // copy of the same song and extract that instead, keeping the queue
+        // identity (videoId) unchanged. Never for live/podcast/uploaded, and
+        // only once, so there is no recursion.
+        suspend fun extractAlternateTrack(): ExtractedStream? {
+            val song = sourceSong ?: return null
+            val resolver = musicVideoResolver ?: return null
+            if (song.isLive || song.isPodcast || song.isLocal || song.isUploaded ||
+                isUploadedType(song.musicVideoType) || hints.isLive == true || hints.isUploaded == true
+            ) {
+                return null
+            }
+            val failureReason = lastSelectionFailure?.reason
+            if (failureReason != null &&
+                failureReason !in
+                setOf(
+                    StreamResolveException.Reason.UNAVAILABLE,
+                    StreamResolveException.Reason.AGE_RESTRICTED,
+                    StreamResolveException.Reason.EXPLICIT_UNSUPPORTED,
+                    StreamResolveException.Reason.NO_PLAYABLE_STREAM,
+                    StreamResolveException.Reason.UNKNOWN,
+                )
+            ) {
+                return null
+            }
+            val alternate =
+                try {
+                    resolver.resolveAlternateTrack(song)
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    YtLogger.w(TAG, "alternate track lookup failed type=${e::class.simpleName ?: "unknown"}")
+                    null
+                } ?: return null
+            if (alternate.id == videoId || alternate.id == extractVideoId) return null
+            val alternateHints =
+                extractHints.copy(
+                    wantVideo = false,
+                    isExplicit = alternate.isExplicit || song.isExplicit,
+                    isUploaded = false,
+                    isLive = null,
+                    endpointParams = alternate.endpointParams ?: extractHints.endpointParams,
+                )
+
+            suspend fun attempt(exclusions: Set<String>): ExtractedStream? =
+                try {
+                    extractor.extract(alternate.id, alternateHints, exclusions, audioQuality)
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: StreamResolveException) {
+                    // Keep the original failure as the verdict if the alternate
+                    // copy fails too; never mask it with a new reason.
+                    YtLogger.w(TAG, "alternate track extraction failed reason=${e.reason}")
+                    null
+                }
+
+            val alternateStream =
+                attempt(excludedClients + coolingClients + deferredProfiles)
+                    ?: if (deferredProfiles.isNotEmpty()) {
+                        attempt(
+                            excludedClients +
+                                PlaybackClientCatalog.manifests
+                                    .flatMap { listOf("${it.id}__po", "${it.id}__nopo") }
+                                    .filterNot { it in deferredProfiles },
+                        )
+                    } else {
+                        null
+                    }
+                    ?: return null
+            extractVideoId = alternate.id
+            counterpartSource = "Alternate track"
+            counterpartPositionMap = null
+            extractWantVideo = false
+            YtLogger.d(TAG, "resolved alternate copy of the same song after the selected copy failed")
+            PlaybackEventLog.info(
+                PlaybackEventKind.RESOLVE,
+                "The selected copy could not be resolved, so another copy of the same song will play instead.",
+                videoId = videoId,
+                details = hints.toPlaybackLogDetails() + innerTube.toPlaybackSessionLogDetails(),
+            )
+            return alternateStream
+        }
+
         var preferredTimedOut = deferredProfiles.isNotEmpty()
         val preferredStream =
             if (deferredProfiles.isEmpty()) {
@@ -922,6 +1009,7 @@ class DefaultStreamResolver(
                         )
                         return hlsResource
                     }
+                    extractAlternateTrack()?.let { return@run it }
                     lastSelectionFailure?.afterPreferredClients(preferredFailure, preferredTimedOut)?.let { failure ->
                         if (failure.reason == StreamResolveException.Reason.UNAVAILABLE) {
                             clientHealthTracker.forgivePlayabilityFailuresSince(startTime)

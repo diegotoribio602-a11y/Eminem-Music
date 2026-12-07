@@ -358,6 +358,26 @@ class MusicVideoResolver(
         return if (match != null && match.id != video.id) MusicTrackResult.Found(match) else MusicTrackResult.NotFound
     }
 
+    /**
+     * Another copy of the same song (different videoId) for when the selected
+     * copy cannot be resolved at all, e.g. an explicit/age-gated album track
+     * rejected by every playback profile. One search, strict matching in
+     * [MusicVideoMatcher.findAlternateTrackMatch]; null when nothing safe fits.
+     */
+    suspend fun resolveAlternateTrack(song: SongItem): SongItem? {
+        val page =
+            try {
+                search(buildTrackSearchQuery(song), SearchFilter.SONG)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                YtLogger.w(TAG, "alternate track search failed type=${e::class.simpleName ?: "unknown"}")
+                return null
+            }
+        if (page.onlineSearchFailed) return null
+        return MusicVideoMatcher.findAlternateTrackMatch(song, page.items)
+    }
+
     suspend fun evictMapping(song: SongItem) {
         cacheMutex.withLock {
             cacheGeneration++
