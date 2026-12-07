@@ -140,15 +140,15 @@ class DefaultStreamResolverTest {
             val song =
                 SongItem(
                     id = "original",
-                    title = "Just Don't Give a Fuck",
+                    title = "Just Don't Give a F**k",
                     thumbnail = null,
                     artists = listOf(ArtistTiny(id = "eminem-id", name = "Eminem")),
                     album = null,
-                    duration = 227L,
+                    duration = 242L,
                     isExplicit = true,
                     musicVideoType = "MUSIC_VIDEO_TYPE_ATV",
                 )
-            val alternate = song.copy(id = "alternate", duration = 228L)
+            val alternate = song.copy(id = "alternate", title = "Just Don't Give a Fuck", duration = 242L)
             val cleanCopy = song.copy(id = "clean", isExplicit = false)
             val otherArtist =
                 song.copy(id = "other", artists = listOf(ArtistTiny(id = "someone", name = "Someone Else")))
@@ -178,7 +178,7 @@ class DefaultStreamResolverTest {
                         clientPlaybackNonce: String,
                     ): ExtractedStream? {
                         extractedIds += videoId
-                        if (videoId == song.id) {
+                        if (videoId == song.id || videoId == alternate.id) {
                             throw StreamResolveException(
                                 StreamResolveException.Reason.AGE_RESTRICTED,
                                 "Age restricted",
@@ -217,10 +217,10 @@ class DefaultStreamResolverTest {
                 val resource = resolver.resolve(song.id, ContentHints(isExplicit = true), AudioQuality.AUTO, song)
                 // Queue identity stays the selected song; the stream is the alternate copy.
                 assertEquals(song.id, resource.videoId)
-                assertEquals(alternate.id, resource.musicVideoId)
-                assertTrue(resource.url.contains(alternate.id))
-                assertEquals(1, searches)
-                assertEquals(alternate.id, extractedIds.last())
+                assertEquals(cleanCopy.id, resource.musicVideoId)
+                assertTrue(resource.url.contains(cleanCopy.id))
+                assertEquals(2, searches)
+                assertEquals(cleanCopy.id, extractedIds.last())
             } finally {
                 resolver.close()
             }

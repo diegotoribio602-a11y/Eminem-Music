@@ -1266,6 +1266,23 @@ class MusicService :
             pauseEstablishedSong(song)
             return
         }
+        // Guest + age-gated/explicit track: every alternate copy has
+        // already been tried by the resolver, so YouTube truly wants a
+        // signed-in session for this song. Pause on the SAME song and say
+        // so plainly, with the accessible path, instead of silently
+        // skipping it (Diego, 2026-12-07: no account in the app).
+        val signedIn = Settings.shared.innerTubeCookie.contains("SAPISID")
+        if (!signedIn && playbackNeedsSignIn(error)) {
+            publishTerminalPlaybackError(
+                error,
+                song,
+                category,
+                reasonOverride =
+                    "YouTube pide iniciar sesión para esa canción. " +
+                        "Toca Perfil y luego Iniciar sesión, y vuelve a tocar reproducir",
+            )
+            return
+        }
         if (AndroidListenTogetherManager.isGuestPlaybackLocked || AndroidDeviceConnect.manager.remote.isFollowing ||
             consecutiveFailureSkips >= MAX_CONSECUTIVE_FAILURE_SKIPS
         ) {
@@ -3892,7 +3909,7 @@ internal fun playbackFailureReasonSpanish(
     needsLogin: Boolean = false,
 ): String =
     when {
-        needsLogin -> "Hay que iniciar sesión en YouTube Music para seguir reproduciendo."
+        needsLogin -> "YouTube pide iniciar sesión para esa canción. Toca Perfil y luego Iniciar sesión, y vuelve a tocar reproducir."
         !networkConnected -> "No hay conexión y esa canción no está descargada."
         category == PlaybackFailureCategory.NETWORK || category == PlaybackFailureCategory.TIMEOUT ->
             "La conexión se interrumpió mientras se cargaba el audio."
