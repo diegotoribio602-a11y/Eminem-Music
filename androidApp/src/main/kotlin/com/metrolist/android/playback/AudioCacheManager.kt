@@ -34,6 +34,7 @@ import com.metrolist.shared.generated.resources.unknown_artist
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.model.isPodcast
 import com.metrolist.shared.network.sharedOkHttpClient
+import com.metrolist.shared.playback.IncompleteAudioDownloadException
 import com.metrolist.shared.playback.PlaybackHttpStatusCarrier
 import com.metrolist.shared.playback.PlaybackPreCache
 import com.metrolist.shared.playback.canReuseCachedAudio
@@ -179,15 +180,26 @@ internal class DownloadHttpStatusException(
  * force at least 1 MiB and had no upper cap, so it could ask for ranges the
  * CDN rejects even though the same stream plays fine.
  */
-internal fun downloadRangeChunkSizeBytes(resource: PlaybackResource): Long =
-    if (resource.rangeChunkSizeBytes <= 0L) {
-        MAX_RANGE_CHUNK_BYTES
+internal fun downloadRangeChunkSizeBytes(resource: PlaybackResource): Long {
+    val requested =
+        if (resource.rangeChunkSizeBytes <= 0L) {
+            MAX_RANGE_CHUNK_BYTES
+        } else {
+            resource.rangeChunkSizeBytes.coerceIn(MIN_RANGE_CHUNK_BYTES, MAX_RANGE_CHUNK_BYTES)
+        }
+    // Tokenless links are cut after roughly a minute of media. A 1 MiB
+    // range can cross that cut in one request; smaller ranges let the
+    // resume logic continue from a nearer byte with a fresh link.
+    return if (resource.profileId.endsWith("__nopo")) {
+        minOf(requested, TOKENLESS_MAX_RANGE_CHUNK_BYTES)
     } else {
-        resource.rangeChunkSizeBytes.coerceIn(MIN_RANGE_CHUNK_BYTES, MAX_RANGE_CHUNK_BYTES)
+        requested
     }
+}
 
 private const val MIN_RANGE_CHUNK_BYTES = 64L * 1024L
 private const val MAX_RANGE_CHUNK_BYTES = 1024L * 1024L
+private const val TOKENLESS_MAX_RANGE_CHUNK_BYTES = 256L * 1024L
 
 internal suspend fun <T> withSabrDownloadControl(
     control: AudioDownloadControl?,
@@ -886,6 +898,23 @@ class AudioCacheManager(
             downloadDirectory().absolutePath
         }
 
+    /**
+     * One-time Eminem Music migration to YMusic-style file downloads:
+     * new downloads are published as visible audio files under
+     * Music/Eminem Music in internal storage. A custom folder chosen by
+     * Diego is respected. After this migration he can still choose the
+     * private internal location in settings and it will not be forced back.
+     * Songs already downloaded privately stay playable where they are;
+     * removing and downloading again saves them as visible files.
+     */
+    private fun ensureFileDownloadLocation() {
+        if (Settings.shared.fileDownloadsMigrated) return
+        if (Settings.shared.downloadLocation == LOCATION_INTERNAL) {
+            Settings.shared.downloadLocation = LOCATION_SHARED_MEDIA
+        }
+        Settings.shared.fileDownloadsMigrated = true
+    }
+
     suspend fun downloadSong(
         song: SongItem,
         resource: PlaybackResource,
@@ -894,6 +923,7 @@ class AudioCacheManager(
         onProgress: (downloadedBytes: Long, totalBytes: Long?) -> Unit = { _, _ -> },
     ) = withContext(Dispatchers.IO) {
         requireDownloadableAudioResource(resource)
+        ensureFileDownloadLocation()
         synchronized(activeUserDownloads) { activeUserDownloads.add(song.id) }
         try {
             storageLock.song(song.id) {
@@ -1199,8 +1229,11 @@ class AudioCacheManager(
         maxBytes: Long = MAX_AUDIO_BYTES,
     ): String {
         val contentLength =
-            resource.contentLengthBytes
-                ?: if (resource.requireBoundedRange) probeRange(resource, control)?.totalBytes else null
+            if (resource.requireBoundedRange) {
+                probeRange(resource, control)?.totalBytes ?: resource.contentLengthBytes
+            } else {
+                resource.contentLengthBytes
+            }
         val boundedRange =
             if (resource.requireBoundedRange && contentLength != null && contentLength > 0L) {
                 "bytes=0-${contentLength - 1}"
@@ -1215,17 +1248,21 @@ class AudioCacheManager(
         return withCancellableAudioCall(client.newCall(buildRequest(resource, boundedRange)), control) { response ->
             if (!response.isSuccessful) throw DownloadHttpStatusException(response.code)
             val body = response.body
-            val totalBytes = contentLength ?: body.contentLength().takeIf { it > 0L }
-            if (response.code == 206) {
-                val range =
-                    CONTENT_RANGE.matchEntire(response.header("Content-Range").orEmpty())
-                        ?: error("Invalid Content-Range")
-                check(
-                    range.groupValues[1].toLong() == 0L &&
-                        range.groupValues[2].toLong() + 1 == totalBytes &&
-                        range.groupValues[3].toLong() == totalBytes,
-                ) { "Incomplete audio response" }
-            }
+            val rangeTotal =
+                if (response.code == 206) {
+                    val range =
+                        CONTENT_RANGE.matchEntire(response.header("Content-Range").orEmpty())
+                            ?: throw IncompleteAudioDownloadException("Incomplete range response")
+                    check(range.groupValues[1].toLong() == 0L) { "Incomplete audio response" }
+                    range.groupValues[3].toLong().also { total ->
+                        check(range.groupValues[2].toLong() + 1 == total) { "Incomplete audio response" }
+                    }
+                } else {
+                    null
+                }
+            // The server's actual total wins over extraction metadata,
+            // which can describe a different representation of the song.
+            val totalBytes = rangeTotal ?: body.contentLength().takeIf { it > 0L } ?: contentLength
             totalBytes?.let {
                 check(it <= maxBytes) { "Audio exceeds cache budget" }
                 validateDownloadSize(tempFile, it)
@@ -1350,7 +1387,10 @@ class AudioCacheManager(
                 Timber.tag(TAG).w(error, "sequential range download failed videoId=%s", resource.videoId)
                 error
             }
-        if (resource.requireBoundedRange && sequentialFailure != null) throw sequentialFailure
+        val rangeIgnored =
+            sequentialFailure is DownloadHttpStatusException &&
+                sequentialFailure.playbackHttpStatusCode == 200
+        if (resource.requireBoundedRange && sequentialFailure != null && !rangeIgnored) throw sequentialFailure
         return downloadSingleStream(resource, tempFile, control, onProgress, maxBytes)
     }
 
@@ -1365,19 +1405,23 @@ class AudioCacheManager(
     ): String? {
         var currentResource = resource
         var renewals = 0
-        val probe = if (resource.contentLengthBytes == null) probeRange(resource, control) else null
-        val totalBytes = resource.contentLengthBytes ?: probe?.totalBytes ?: return null
+        // Trust the server's range total over extraction metadata: the
+        // metadata can describe another representation, and exact checks
+        // against it rejected complete files as incomplete.
+        val probe = probeRange(resource, control)
+        var totalBytes = probe?.totalBytes ?: resource.contentLengthBytes ?: return null
         if (totalBytes <= 0L) return null
         check(totalBytes <= maxBytes) { "Audio exceeds cache budget" }
         validateDownloadSize(tempFile, totalBytes)
 
-        val maxChunkBytes = downloadRangeChunkSizeBytes(resource)
+        var maxChunkBytes = downloadRangeChunkSizeBytes(resource)
         var nextChunkBytes = minOf(MIN_RANGE_CHUNK_BYTES, maxChunkBytes)
         var downloadedBytes = 0L
         var lastProgressBytes = 0L
         var mimeType = probe?.mimeType
         val spaceBudget = DownloadSpaceBudget(MIN_FREE_SPACE_BYTES) { tempFile.parentFile?.usableSpace ?: 0L }
-        tempFile.outputStream().use { output ->
+        RandomAccessFile(tempFile, "rw").use { output ->
+            output.setLength(0L)
             while (downloadedBytes < totalBytes) {
                 currentCoroutineContext().ensureActive()
                 control?.awaitIfPaused()
@@ -1386,6 +1430,7 @@ class AudioCacheManager(
                 val end = minOf(start + nextChunkBytes - 1L, totalBytes - 1L)
                 val expectedBytes = end - start + 1L
                 var attempts = 0
+                var restartedWithFreshResource = false
                 while (true) {
                     attempts++
                     try {
@@ -1395,11 +1440,18 @@ class AudioCacheManager(
                                 control,
                             ) { response ->
                                 if (response.code != 206) throw DownloadHttpStatusException(response.code)
-                                val contentRange = response.header("Content-Range") ?: error("Missing Content-Range")
-                                val rangeMatch = CONTENT_RANGE.matchEntire(contentRange) ?: error("Invalid Content-Range")
-                                check(rangeMatch.groupValues[1].toLong() == start)
-                                check(rangeMatch.groupValues[2].toLong() == end)
-                                check(rangeMatch.groupValues[3].toLong() == totalBytes)
+                                val contentRange =
+                                    response.header("Content-Range")
+                                        ?: throw IncompleteAudioDownloadException("Incomplete range response")
+                                val rangeMatch =
+                                    CONTENT_RANGE.matchEntire(contentRange)
+                                        ?: throw IncompleteAudioDownloadException("Incomplete range response")
+                                if (rangeMatch.groupValues[1].toLong() != start ||
+                                    rangeMatch.groupValues[2].toLong() != end ||
+                                    rangeMatch.groupValues[3].toLong() != totalBytes
+                                ) {
+                                    throw IncompleteAudioDownloadException("Incomplete range response")
+                                }
                                 val body = response.body
                                 check(body.contentLength().let { it < 0L || it <= expectedBytes }) {
                                     "Range response exceeded requested size"
@@ -1423,6 +1475,7 @@ class AudioCacheManager(
                                 chunk.toByteArray() to body.contentType()?.toString()?.substringBefore(';')
                             }
                         spaceBudget.beforeWrite(bytes.size)
+                        output.seek(start)
                         output.write(bytes)
                         if (mimeType == null) mimeType = type
                         break
@@ -1431,9 +1484,10 @@ class AudioCacheManager(
                         currentCoroutineContext().ensureActive()
                         val linkCut =
                             (error is DownloadHttpStatusException &&
-                                error.playbackHttpStatusCode in setOf(401, 403, 410)) ||
+                                error.playbackHttpStatusCode in setOf(401, 403, 410, 416, 429, 500, 502, 503, 504)) ||
+                                error is IncompleteAudioDownloadException ||
                                 error.message?.contains("Incomplete range") == true
-                        if (linkCut && renewDirectResource != null && renewals < 12 &&
+                        if (linkCut && renewDirectResource != null && renewals < 24 &&
                             control?.isCancelled != true
                         ) {
                             renewals++
@@ -1446,16 +1500,40 @@ class AudioCacheManager(
                                     Timber.tag(TAG).w(renewFailure, "direct download renewal failed")
                                     null
                                 }
-                            if (fresh != null && !fresh.isSabr && fresh.isDirectFile &&
-                                (fresh.contentLengthBytes == null || fresh.contentLengthBytes == totalBytes) &&
-                                (fresh.itag == null || currentResource.itag == null || fresh.itag == currentResource.itag)
-                            ) {
-                                // Resume from the same byte with a fresh
-                                // link instead of restarting and being cut
-                                // at the same place.
-                                currentResource = fresh
-                                nextChunkBytes = minOf(MIN_RANGE_CHUNK_BYTES, maxChunkBytes)
-                                continue
+                            if (fresh != null && !fresh.isSabr && fresh.isDirectFile) {
+                                val freshProbe = probeRange(fresh, control)
+                                val freshTotal = freshProbe?.totalBytes ?: fresh.contentLengthBytes
+                                val sameRepresentation =
+                                    freshTotal == totalBytes &&
+                                        (fresh.itag == null || currentResource.itag == null || fresh.itag == currentResource.itag)
+                                if (sameRepresentation) {
+                                    // Resume from the same byte with a fresh
+                                    // link instead of restarting and being cut
+                                    // at the same place.
+                                    currentResource = fresh
+                                    maxChunkBytes = downloadRangeChunkSizeBytes(fresh)
+                                    nextChunkBytes = minOf(MIN_RANGE_CHUNK_BYTES, maxChunkBytes)
+                                    continue
+                                }
+                                if (freshTotal != null && freshTotal > 0L && freshTotal <= maxBytes) {
+                                    // A different representation cannot be
+                                    // appended to the partial file, but it
+                                    // can still deliver the complete song
+                                    // from zero. Rejecting it here was a
+                                    // hard download failure.
+                                    validateDownloadSize(tempFile, freshTotal)
+                                    currentResource = fresh
+                                    totalBytes = freshTotal
+                                    downloadedBytes = 0L
+                                    lastProgressBytes = 0L
+                                    mimeType = freshProbe?.mimeType ?: fresh.mimeType?.substringBefore(';')
+                                    maxChunkBytes = downloadRangeChunkSizeBytes(fresh)
+                                    nextChunkBytes = minOf(MIN_RANGE_CHUNK_BYTES, maxChunkBytes)
+                                    output.setLength(0L)
+                                    output.seek(0L)
+                                    restartedWithFreshResource = true
+                                    break
+                                }
                             }
                         }
                         if (error !is IOException) throw error
@@ -1468,6 +1546,7 @@ class AudioCacheManager(
                         }
                     }
                 }
+                if (restartedWithFreshResource) continue
                 downloadedBytes = end + 1L
                 nextChunkBytes = minOf(maxChunkBytes, nextChunkBytes * 2L)
                 if (downloadedBytes - lastProgressBytes >= PROGRESS_STEP_BYTES || downloadedBytes == totalBytes) {
@@ -1477,7 +1556,7 @@ class AudioCacheManager(
             }
         }
         check(downloadedBytes == totalBytes) { "Incomplete audio response" }
-        return mimeType ?: resource.mimeType?.substringBefore(';') ?: "application/octet-stream"
+        return mimeType ?: currentResource.mimeType?.substringBefore(';') ?: "application/octet-stream"
     }
 
     private suspend fun probeRange(
@@ -1935,7 +2014,7 @@ class AudioCacheManager(
                 }
             }.getOrDefault(uriString)
 
-        private const val SHARED_DOWNLOAD_RELATIVE_DIR = "Metrolist/Downloads"
+        private const val SHARED_DOWNLOAD_RELATIVE_DIR = "Eminem Music"
         private const val DOWNLOAD_BUFFER_BYTES = 64 * 1024
         private const val PARALLEL_RANGE_DOWNLOADS = 4
         private const val MAX_RANGE_ATTEMPTS = 3

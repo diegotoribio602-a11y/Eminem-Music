@@ -580,7 +580,10 @@ class Settings(
     var maxSongCacheSize by preference(1024)
     var maxImageCacheSize by preference(512)
     var audioCacheLocation by preference("INTERNAL")
-    var downloadLocation by preference("INTERNAL")
+    // Eminem Music only: Diego asked for YMusic-style downloads saved as
+    // visible audio files in internal storage, not app-cache files.
+    var downloadLocation by preference("SHARED_MEDIA")
+    var fileDownloadsMigrated by preference(false)
     var customDownloadPath by preference("")
     var autoDownloadOnLike by preference(false)
     var autoDownloadSavedCollections by preference(false)
